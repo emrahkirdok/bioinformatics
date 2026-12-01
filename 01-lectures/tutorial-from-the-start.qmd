@@ -87,7 +87,10 @@ Create the scripts folder:
 
 ```bash
 mkdir scripts
+mkdir logs
 ```
+
+If you don't create the logs folder, scripts will not start.
 
 Download the quality control script:
 
