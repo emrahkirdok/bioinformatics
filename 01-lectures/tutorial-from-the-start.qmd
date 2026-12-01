@@ -81,9 +81,26 @@ wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR307/006/ERR3079326/ERR3079326_1.fastq
 wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR307/006/ERR3079326/ERR3079326_2.fastq.gz -P data/fastq/
 ```
 
+## Quality control part
+
+Create the scripts folder:
+
+```bash
+mkdir scripts
+```
+
+Download the quality control script:
+
+```bash
+wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/09-scripts/02-sbatch-scripts/quality-control-and-cutadapt-tutorial.sh -P scripts/
+```
+
+THen run the script:
 
 
-
+```bash
+sbatch scripts/quality-control-and-cutadapt-tutorial.sh
+```
 
 
 
