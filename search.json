@@ -601,6 +601,17 @@
     ]
   },
   {
+    "objectID": "01-lectures/tutorial-from-the-start.html#download-the-data",
+    "href": "01-lectures/tutorial-from-the-start.html#download-the-data",
+    "title": "13  Alignment tutorial from the start",
+    "section": "13.2 Download the data",
+    "text": "13.2 Download the data\nCreate the data folder first:\nmkdir -p data/ref\nmkdir -p data/fastq\nFirst download the reference data.\nwget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/014/205/GCF_000014205.1_ASM1420v1/GCF_000014205.1_ASM1420v1_genomic.fna.gz -P data/ref\ngunzip data/ref/GCF_000014205.1_ASM1420v1_genomic.fna.gz\nAlso we need to download the genome annotation file:\nwget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/014/205/GCF_000014205.1_ASM1420v1/GCF_000014205.1_ASM1420v1_genomic.gtf.gz -P data/ref\ngunzip data/ref/GCF_000014205.1_ASM1420v1_genomic.gtf.gz\nAt last download the fastq file:\nwget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR307/006/ERR3079326/ERR3079326_1.fastq.gz -P data/fastq/\nwget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR307/006/ERR3079326/ERR3079326_2.fastq.gz -P data/fastq/",
+    "crumbs": [
+      "Dersler",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Alignment tutorial from the start</span>"
+    ]
+  },
+  {
     "objectID": "02-practice/01-variant-practice.html",
     "href": "02-practice/01-variant-practice.html",
     "title": "14  Varyant çağırma pratiği",
