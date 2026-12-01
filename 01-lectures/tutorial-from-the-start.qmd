@@ -9,8 +9,7 @@ This page will summarize these steps:
 - Alignment
 - Variant calling
 
-
-## Setting up the system
+## Setting up the system
 
 First go to the scratch folder:
 
@@ -24,6 +23,37 @@ Create a folder:
 mkdir Tutorial
 cd Tutorial
 ```
+
+Download the containers:
+
+First make a google search for containers and find the proper link. Then download like this:
+
+```bash
+mkdir -p containers
+cd containers
+```
+
+Download them like this:
+
+```bash
+singularity pull fastqc_0.13.0.sif   docker://quay.io/biocontainers/fastqc:0.13.0--hdfd78af_0
+singularity pull cutadapt_5.2.sif    docker://quay.io/biocontainers/cutadapt:5.2--py313hd978853_2
+singularity pull bwa_0.7.19.sif      docker://quay.io/biocontainers/bwa:0.7.19--h577a1d6_1
+singularity pull samtools_1.25.sif   docker://quay.io/biocontainers/samtools:1.25--h9dcdb79_0
+singularity pull bcftools_1.25.sif   docker://quay.io/biocontainers/bcftools:1.25--h118bc1c_1
+```
+
+Then go one directory up:
+
+```bash
+cd ..
+```
+
+
+
+
+
+
 
 
 
