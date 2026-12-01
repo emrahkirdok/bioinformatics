@@ -49,6 +49,42 @@ Then go one directory up:
 cd ..
 ```
 
+## Download the data
+
+Create the data folder first:
+
+```bash
+mkdir -p data/ref
+mkdir -p data/fastq
+
+```
+
+First download the reference data.
+
+```bash
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/014/205/GCF_000014205.1_ASM1420v1/GCF_000014205.1_ASM1420v1_genomic.fna.gz -P data/ref
+gunzip data/ref/GCF_000014205.1_ASM1420v1_genomic.fna.gz
+```
+
+Also we need to download the genome annotation file:
+
+
+```bash
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/014/205/GCF_000014205.1_ASM1420v1/GCF_000014205.1_ASM1420v1_genomic.gtf.gz -P data/ref
+gunzip data/ref/GCF_000014205.1_ASM1420v1_genomic.gtf.gz
+```
+
+At last download the fastq file:
+
+```bash
+wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR307/006/ERR3079326/ERR3079326_1.fastq.gz -P data/fastq/
+wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR307/006/ERR3079326/ERR3079326_2.fastq.gz -P data/fastq/
+```
+
+
+
+
+
 
 
 
