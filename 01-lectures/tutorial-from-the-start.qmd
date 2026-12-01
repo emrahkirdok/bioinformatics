@@ -105,6 +105,20 @@ THen run the script:
 sbatch scripts/quality-control-and-cutadapt-tutorial.sh
 ```
 
+## Alignment to reference genome
+
+Download the script:
+
+```bash
+wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/09-scripts/02-sbatch-scripts/alignment-tutorial.sh -P scripts
+```
+
+Run the script:
+
+```bash
+sbatch scripts/alignment-tutorial.sh
+```
+
 
 
 
