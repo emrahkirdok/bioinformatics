@@ -616,7 +616,7 @@
     "href": "01-lectures/tutorial-from-the-start.html#quality-control-part",
     "title": "13  Alignment tutorial from the start",
     "section": "13.3 Quality control part",
-    "text": "13.3 Quality control part\nCreate the scripts folder:\nmkdir scripts\nDownload the quality control script:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/09-scripts/02-sbatch-scripts/quality-control-and-cutadapt-tutorial.sh -P scripts/\nTHen run the script:\nsbatch scripts/quality-control-and-cutadapt-tutorial.sh",
+    "text": "13.3 Quality control part\nCreate the scripts folder:\nmkdir scripts\nmkdir logs\nIf you don’t create the logs folder, scripts will not start.\nDownload the quality control script:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/09-scripts/02-sbatch-scripts/quality-control-and-cutadapt-tutorial.sh -P scripts/\nTHen run the script:\nsbatch scripts/quality-control-and-cutadapt-tutorial.sh",
     "crumbs": [
       "Dersler",
       "<span class='chapter-number'>13</span>  <span class='chapter-title'>Alignment tutorial from the start</span>"
