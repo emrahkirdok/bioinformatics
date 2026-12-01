@@ -583,7 +583,18 @@
     "href": "01-lectures/tutorial-from-the-start.html",
     "title": "13  Alignment tutorial from the start",
     "section": "",
-    "text": "This page will summarize these steps:\n\nDownloading containers\nQuality control\nAlignment\nVariant calling\n\n## Setting up the system\nFirst go to the scratch folder:\ncd /arf/scratch/${USERNAME}/Lectures\nCreate a folder:\nmkdir Tutorial\ncd Tutorial",
+    "text": "13.1 Setting up the system\nThis page will summarize these steps:\nFirst go to the scratch folder:\nCreate a folder:\nDownload the containers:\nFirst make a google search for containers and find the proper link. Then download like this:\nDownload them like this:\nThen go one directory up:",
+    "crumbs": [
+      "Dersler",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Alignment tutorial from the start</span>"
+    ]
+  },
+  {
+    "objectID": "01-lectures/tutorial-from-the-start.html#setting-up-the-system",
+    "href": "01-lectures/tutorial-from-the-start.html#setting-up-the-system",
+    "title": "13  Alignment tutorial from the start",
+    "section": "",
+    "text": "cd /arf/scratch/${USERNAME}/Lectures\n\nmkdir Tutorial\ncd Tutorial\n\n\nmkdir -p containers\ncd containers\n\nsingularity pull fastqc_0.13.0.sif   docker://quay.io/biocontainers/fastqc:0.13.0--hdfd78af_0\nsingularity pull cutadapt_5.2.sif    docker://quay.io/biocontainers/cutadapt:5.2--py313hd978853_2\nsingularity pull bwa_0.7.19.sif      docker://quay.io/biocontainers/bwa:0.7.19--h577a1d6_1\nsingularity pull samtools_1.25.sif   docker://quay.io/biocontainers/samtools:1.25--h9dcdb79_0\nsingularity pull bcftools_1.25.sif   docker://quay.io/biocontainers/bcftools:1.25--h118bc1c_1\n\ncd ..",
     "crumbs": [
       "Dersler",
       "<span class='chapter-number'>13</span>  <span class='chapter-title'>Alignment tutorial from the start</span>"
