@@ -1,0 +1,29 @@
+# Alignment tutorial from the start
+
+
+This page will summarize these steps:
+
+
+- Downloading containers
+- Quality control
+- Alignment
+- Variant calling
+
+
+## Setting up the system
+
+First go to the scratch folder:
+
+```bash
+cd /arf/scratch/${USERNAME}/Lectures
+```
+
+Create a folder:
+
+```bash
+mkdir Tutorial
+cd Tutorial
+```
+
+
+
