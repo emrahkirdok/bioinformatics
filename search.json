@@ -579,124 +579,135 @@
     ]
   },
   {
+    "objectID": "01-lectures/tutorial-from-the-start.html",
+    "href": "01-lectures/tutorial-from-the-start.html",
+    "title": "13  Alignment tutorial from the start",
+    "section": "",
+    "text": "This page will summarize these steps:\n\nDownloading containers\nQuality control\nAlignment\nVariant calling\n\n## Setting up the system\nFirst go to the scratch folder:\ncd /arf/scratch/${USERNAME}/Lectures\nCreate a folder:\nmkdir Tutorial\ncd Tutorial",
+    "crumbs": [
+      "Dersler",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Alignment tutorial from the start</span>"
+    ]
+  },
+  {
     "objectID": "02-practice/01-variant-practice.html",
     "href": "02-practice/01-variant-practice.html",
-    "title": "13  Varyant çağırma pratiği",
+    "title": "14  Varyant çağırma pratiği",
     "section": "",
-    "text": "13.1 Referans genom indeksleme\nŞu klasörü kendi çalışma alanınıza kopyalayınız:\nBu klasör içerisinde aşağıdaki dosyalar bulunmaktadır:\nBu pratik kapsamında, farklı klinik Streptococcus sanguinis örnekleri üzerinde varyant çağırma çalışması gerçekleştireceğiz. Sonrasında, elimizdeki varyantları kullanarak filogenetik ağaçlar oluşturacğız.\nBu fast dosyalarının elde edildiği makale aşağıdadır:\nBu makalenin SRA biyoproje numarası ise:\nKlasörde verilen, protokol.sh dosyasını kullanarak; data klasöründeki fastq dosyalarını işleyin ve her dosyadan varyant çağırın.\nÖncelikle kopyaladığımız klasör içerisinde girelim\nŞimdi ls komutu ile, klasör içerisinde index.sh, protokol.sh, protokol_otomatik.sh dosyalarının olup olmadıklarına bakalım:\nBu betikleri incelersek, index.sh referans genomumuzu indekslemek için kullandığımız betik olacak. Diğer betik protokol.sh ise, örnek dosyalarımızı referans genoma hizalama ve varyant çağırma için kullanacağımız betik olacak.\nBu işlem için öncelikle referenans genomu indekslemeniz gerekecektir. Bu işlemi bir kere yapmanız yeterli olacaktır.\nBu işlemin bitip bitmediğini, squeue komutu ile kontrol edelim:\nBurada egitim kullanıcı adını siz kendi kullanıcı isminizle değiştirmelisiniz.\nBu adım tamamlandıktan sonra data klasörü içinde indeks dosyaları oluşmuş mu onları kontrol edelim:\nİndeks dosyaları oluşmuşsa, bir sonraki adıma geçebiliriz.",
+    "text": "14.1 Referans genom indeksleme\nŞu klasörü kendi çalışma alanınıza kopyalayınız:\nBu klasör içerisinde aşağıdaki dosyalar bulunmaktadır:\nBu pratik kapsamında, farklı klinik Streptococcus sanguinis örnekleri üzerinde varyant çağırma çalışması gerçekleştireceğiz. Sonrasında, elimizdeki varyantları kullanarak filogenetik ağaçlar oluşturacğız.\nBu fast dosyalarının elde edildiği makale aşağıdadır:\nBu makalenin SRA biyoproje numarası ise:\nKlasörde verilen, protokol.sh dosyasını kullanarak; data klasöründeki fastq dosyalarını işleyin ve her dosyadan varyant çağırın.\nÖncelikle kopyaladığımız klasör içerisinde girelim\nŞimdi ls komutu ile, klasör içerisinde index.sh, protokol.sh, protokol_otomatik.sh dosyalarının olup olmadıklarına bakalım:\nBu betikleri incelersek, index.sh referans genomumuzu indekslemek için kullandığımız betik olacak. Diğer betik protokol.sh ise, örnek dosyalarımızı referans genoma hizalama ve varyant çağırma için kullanacağımız betik olacak.\nBu işlem için öncelikle referenans genomu indekslemeniz gerekecektir. Bu işlemi bir kere yapmanız yeterli olacaktır.\nBu işlemin bitip bitmediğini, squeue komutu ile kontrol edelim:\nBurada egitim kullanıcı adını siz kendi kullanıcı isminizle değiştirmelisiniz.\nBu adım tamamlandıktan sonra data klasörü içinde indeks dosyaları oluşmuş mu onları kontrol edelim:\nİndeks dosyaları oluşmuşsa, bir sonraki adıma geçebiliriz.",
     "crumbs": [
       "Pratikler",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Varyant çağırma pratiği</span>"
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Varyant çağırma pratiği</span>"
     ]
   },
   {
     "objectID": "02-practice/01-variant-practice.html#referans-genom-indeksleme",
     "href": "02-practice/01-variant-practice.html#referans-genom-indeksleme",
-    "title": "13  Varyant çağırma pratiği",
+    "title": "14  Varyant çağırma pratiği",
     "section": "",
     "text": "sbatch index.sh\n\nsqueue -u egitim\n\n\nls data",
     "crumbs": [
       "Pratikler",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Varyant çağırma pratiği</span>"
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Varyant çağırma pratiği</span>"
     ]
   },
   {
     "objectID": "02-practice/01-variant-practice.html#örneklerle-varyant-analizi",
     "href": "02-practice/01-variant-practice.html#örneklerle-varyant-analizi",
-    "title": "13  Varyant çağırma pratiği",
-    "section": "13.2 Örneklerle varyant analizi",
-    "text": "13.2 Örneklerle varyant analizi\nBu adımıda ise protokol.sh betiğini kullanacağız. Bu betiği nano isimli programla açarak, SAMPLE değişkenini örnek isimleriyle değiştirmemiz gereklidir.\nBunu her örnek için tekrar etmeliyiz.\nÖrnek vermek gerekirse, öncelikle ERR3079333 için bu adımı gerçekleştirelim:\n\nprotokol.sh dosyasını aç\nSAMPLE değişkenini değiştir\nsbatch protokol.sh ile protokolu çalıştır.\n\nArdından bu işlemi her örnek için gerçekleştirelim.",
+    "title": "14  Varyant çağırma pratiği",
+    "section": "14.2 Örneklerle varyant analizi",
+    "text": "14.2 Örneklerle varyant analizi\nBu adımıda ise protokol.sh betiğini kullanacağız. Bu betiği nano isimli programla açarak, SAMPLE değişkenini örnek isimleriyle değiştirmemiz gereklidir.\nBunu her örnek için tekrar etmeliyiz.\nÖrnek vermek gerekirse, öncelikle ERR3079333 için bu adımı gerçekleştirelim:\n\nprotokol.sh dosyasını aç\nSAMPLE değişkenini değiştir\nsbatch protokol.sh ile protokolu çalıştır.\n\nArdından bu işlemi her örnek için gerçekleştirelim.",
     "crumbs": [
       "Pratikler",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Varyant çağırma pratiği</span>"
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Varyant çağırma pratiği</span>"
     ]
   },
   {
     "objectID": "02-practice/01-variant-practice.html#döngüler-ile-otomatizasyon",
     "href": "02-practice/01-variant-practice.html#döngüler-ile-otomatizasyon",
-    "title": "13  Varyant çağırma pratiği",
-    "section": "13.3 Döngüler ile otomatizasyon",
-    "text": "13.3 Döngüler ile otomatizasyon\nBunu istersek otomatize edebiliriz. Her örnek için bir protokol gönderebiliriz. Bunun için protokol_otomatik.sh isimli betiğe bakalım.\nBu betiğin içindeki tek değişiklik şu:\nSAMPLE=$1\nBurada, biz betiğe komut satırı üzerinden bir opsiyon atıyoruz. Bu sayede sürekli dosyayı değiştirmekten kurtuluyoruz. Yani sürekli SAMPLE değişkenini değiştirmektense, sbatch protokol_otomatize.sh ERR3079326 yazdığımızda, SAMPLE değişkenine otomatik olarak ERR3079326 değeri atanmış oluyor.\nTabii bir for dongüsü yazarak, bunu tamamen otomatize edebiliriz:\nSAMPLES=\"ERR3079326 ERR3079327 ERR3079328 ERR3079329 ERR3079331 ERR3079333\"\nfor SAMPLE in ${SAMPLES}\ndo\n    sbatch protokol_otomatik.sh ${SAMPLE}\ndone\nBu işlemi yaptığımızda, SAMPLES içerisindeki bütün örnek isimleri için, protokol_otomatik.sh betiği çalıştırılacaktır.",
+    "title": "14  Varyant çağırma pratiği",
+    "section": "14.3 Döngüler ile otomatizasyon",
+    "text": "14.3 Döngüler ile otomatizasyon\nBunu istersek otomatize edebiliriz. Her örnek için bir protokol gönderebiliriz. Bunun için protokol_otomatik.sh isimli betiğe bakalım.\nBu betiğin içindeki tek değişiklik şu:\nSAMPLE=$1\nBurada, biz betiğe komut satırı üzerinden bir opsiyon atıyoruz. Bu sayede sürekli dosyayı değiştirmekten kurtuluyoruz. Yani sürekli SAMPLE değişkenini değiştirmektense, sbatch protokol_otomatize.sh ERR3079326 yazdığımızda, SAMPLE değişkenine otomatik olarak ERR3079326 değeri atanmış oluyor.\nTabii bir for dongüsü yazarak, bunu tamamen otomatize edebiliriz:\nSAMPLES=\"ERR3079326 ERR3079327 ERR3079328 ERR3079329 ERR3079331 ERR3079333\"\nfor SAMPLE in ${SAMPLES}\ndo\n    sbatch protokol_otomatik.sh ${SAMPLE}\ndone\nBu işlemi yaptığımızda, SAMPLES içerisindeki bütün örnek isimleri için, protokol_otomatik.sh betiği çalıştırılacaktır.",
     "crumbs": [
       "Pratikler",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Varyant çağırma pratiği</span>"
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Varyant çağırma pratiği</span>"
     ]
   },
   {
     "objectID": "02-practice/02-rnaseq-project.html",
     "href": "02-practice/02-rnaseq-project.html",
-    "title": "14  RNA Dizileme Proje Örneği",
+    "title": "15  RNA Dizileme Proje Örneği",
     "section": "",
-    "text": "14.1 Klasör yapısı\nBu proje kapsamında, RNA dizileme veri analizi çalışması yapılacaktır. Projeyi aşağıdaki şekilde şematize edebiliriz (?fig-graph-4):\nVerilerini kullanacağımız makaleye aşağıdaki bağlantıdan ulaşabilirsiniz:\nYapacağınız çalışmada aşağıdaki klasör yapısını korumanız sizin için kullanışlı olur:\n## Veri\nProje kapsamında kullanılacak veri:\nVeriyi indirmek için öncelikle aşağıda bulunan belgeye bakalım. Bu belgede kullancağımız örnekler ve bu örneklerin metaveri bilgileri bulunmaktadır:\nhttps://github.com/emrahkirdok/rnaseq/blob/main/data.txt\nBu belgeye göre aşağıdaki tabloya bakalım:\nÖncelikle Proje dosyamızı oluşturalım. İlk olarak hangi klasördeyiz ona bakalım, rastgele bir yere proje dosyası oluşturmayalım:\nTercihen ev klasörümüze gelelim ve yeni bir proje klasörü oluşturalım:\nArtık kendimize bir data klasörü oluşturalım ve bu klasör içinde de raw isimli başka bir klasör olsun:\nbu klasör içine girelim ve çalışacağımız dosyaları indirelim:\nAşağıdaki satırları tek tek yazarak çalışacağımız dosyaları indirebiliriz. Burada kullanılan wget komutu, uzaktaki bir sunucudan dosyaları indirmek için kullanılmaktadır.\nİşlem bittiğinde ls -ltrh ile kontrol edelim.\nDaha sonra proje klasörümüze geri dönüp, referans genom dosyaları için kullancağımız klasörü oluşturalım:\nReferans genom dosyalarını, son dersimzideki klasörden alabilirsiniz.\nSon olarak diğer klasörlerimizi oluşturalım. Sonuçları bu klasörler içerisinde depolayacağız:",
+    "text": "15.1 Klasör yapısı\nBu proje kapsamında, RNA dizileme veri analizi çalışması yapılacaktır. Projeyi aşağıdaki şekilde şematize edebiliriz (?fig-graph-4):\nVerilerini kullanacağımız makaleye aşağıdaki bağlantıdan ulaşabilirsiniz:\nYapacağınız çalışmada aşağıdaki klasör yapısını korumanız sizin için kullanışlı olur:\n## Veri\nProje kapsamında kullanılacak veri:\nVeriyi indirmek için öncelikle aşağıda bulunan belgeye bakalım. Bu belgede kullancağımız örnekler ve bu örneklerin metaveri bilgileri bulunmaktadır:\nhttps://github.com/emrahkirdok/rnaseq/blob/main/data.txt\nBu belgeye göre aşağıdaki tabloya bakalım:\nÖncelikle Proje dosyamızı oluşturalım. İlk olarak hangi klasördeyiz ona bakalım, rastgele bir yere proje dosyası oluşturmayalım:\nTercihen ev klasörümüze gelelim ve yeni bir proje klasörü oluşturalım:\nArtık kendimize bir data klasörü oluşturalım ve bu klasör içinde de raw isimli başka bir klasör olsun:\nbu klasör içine girelim ve çalışacağımız dosyaları indirelim:\nAşağıdaki satırları tek tek yazarak çalışacağımız dosyaları indirebiliriz. Burada kullanılan wget komutu, uzaktaki bir sunucudan dosyaları indirmek için kullanılmaktadır.\nİşlem bittiğinde ls -ltrh ile kontrol edelim.\nDaha sonra proje klasörümüze geri dönüp, referans genom dosyaları için kullancağımız klasörü oluşturalım:\nReferans genom dosyalarını, son dersimzideki klasörden alabilirsiniz.\nSon olarak diğer klasörlerimizi oluşturalım. Sonuçları bu klasörler içerisinde depolayacağız:",
     "crumbs": [
       "Pratikler",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>RNA Dizileme Proje Örneği</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>RNA Dizileme Proje Örneği</span>"
     ]
   },
   {
     "objectID": "02-practice/02-rnaseq-project.html#klasör-yapısı",
     "href": "02-practice/02-rnaseq-project.html#klasör-yapısı",
-    "title": "14  RNA Dizileme Proje Örneği",
+    "title": "15  RNA Dizileme Proje Örneği",
     "section": "",
     "text": "Project\n    |\n    |\n    |-- data\n    |    |\n    |    |--- raw\n    |    |--- ref\n    |\n    |-- results\n         |\n         |--- processed\n         |--- alignment\n         |--- counts\n\n\n\n\n\n\n\n\n\nÖrnek ID\nKoşul\n\n\n\n\nSRR7029607\ncontrol\n\n\nSRR7029605\ncontrol\n\n\nSRR7405887\nzinc\n\n\nSRR7405886\nzinc\n\n\n\n\npwd\n\ncd\nmkdir Proje\ncd Proje\n\nmkdir data/raw\n\ncd data/raw\n\nwget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR702/007/SRR7029607/SRR7029607.fastq.gz\nwget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR702/005/SRR7029605/SRR7029605.fastq.gz\nwget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR740/007/SRR7405887/SRR7405887.fastq.gz\nwget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR740/006/SRR7405886/SRR7405886.fastq.gz\n\n\ncd ../../\nmkdir data/raw\n\n\nmkdir -p results/processed\nmkdir -p results/alignment\nmkdir -p results/counts",
     "crumbs": [
       "Pratikler",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>RNA Dizileme Proje Örneği</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>RNA Dizileme Proje Örneği</span>"
     ]
   },
   {
     "objectID": "02-practice/02-rnaseq-project.html#proje-kapsamında-eklenmesi-gerekenler",
     "href": "02-practice/02-rnaseq-project.html#proje-kapsamında-eklenmesi-gerekenler",
-    "title": "14  RNA Dizileme Proje Örneği",
-    "section": "14.2 Proje kapsamında eklenmesi gerekenler",
-    "text": "14.2 Proje kapsamında eklenmesi gerekenler\nProjeniz aşağıda belirtilen adımları içermelidir:\n\n14.2.1 Fastq dosyası kalite kontrol sonuçları\nİlk olarak ham ve işlenmiş fastq dosyalarına ait FastQC raporlarını oluşturun. Bu dosyalar içerisinden aşağıdaki kısımlara odakalanabilirsiniz:\n\nNucleotide quality per base\nAdapter content\n\n\n\n14.2.2 Hizalama sonuçları\nBurada derste yaptığımız gibi bam dosyaları elde etmeniz gerekmektedir.\n\n\n14.2.3 RNAseq sayı matirisleri\nBu kısımda ise, results/counts klasörü içerisinde, incelediğimiz 4 farklı dosyaya ait count matrisler olmalı.",
+    "title": "15  RNA Dizileme Proje Örneği",
+    "section": "15.2 Proje kapsamında eklenmesi gerekenler",
+    "text": "15.2 Proje kapsamında eklenmesi gerekenler\nProjeniz aşağıda belirtilen adımları içermelidir:\n\n15.2.1 Fastq dosyası kalite kontrol sonuçları\nİlk olarak ham ve işlenmiş fastq dosyalarına ait FastQC raporlarını oluşturun. Bu dosyalar içerisinden aşağıdaki kısımlara odakalanabilirsiniz:\n\nNucleotide quality per base\nAdapter content\n\n\n\n15.2.2 Hizalama sonuçları\nBurada derste yaptığımız gibi bam dosyaları elde etmeniz gerekmektedir.\n\n\n15.2.3 RNAseq sayı matirisleri\nBu kısımda ise, results/counts klasörü içerisinde, incelediğimiz 4 farklı dosyaya ait count matrisler olmalı.",
     "crumbs": [
       "Pratikler",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>RNA Dizileme Proje Örneği</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>RNA Dizileme Proje Örneği</span>"
     ]
   },
   {
     "objectID": "02-practice/03-metagenomics.html",
     "href": "02-practice/03-metagenomics.html",
-    "title": "15  Metagenomik pratik",
+    "title": "16  Metagenomik pratik",
     "section": "",
-    "text": "15.1 Proje klasörünün kurulumu\nÖncelikle çalışmada kullanacağımız kodları indirmek için depoyu çalışma alanımza klonlayalım:\nArdından kodlarımızın bulunduğu klasöre gidelim:\nÇalışma kapsamında kulanacağımız R kodlarını çalıştırmak için öncelikle conda ile R paketlerinin olduğu çevreyi kuralım. Ancak Metaphlan3 programı bu paket içerisinde yok. O programı siz sunucu üzerinde kurmalısınız. Conda paketi kurulumu için Bölüm A.1 kısmına bakabilirsiniz.\nÇalışma kapsamında kullanacağımız veri setini aşağıda https://zenodo.org/records/1025296 bağlantısından indirebilirsiniz. Bu veri setini indirin ve proje klasörü içerisinde Data olarak kaydediniz.\nBununla birlikte, Metaphlan programını çalıştırmak için gerekli olan ham fastq dosyaları ve ara adımlara ait bam ve Metaphlan dosyaları ise ayrı bir bağlantı olarak verilecektir.\nSon olarak çalışmada kullanacağımız çıktıları depolayacağımız klasörleri oluşturalım:",
+    "text": "16.1 Proje klasörünün kurulumu\nÖncelikle çalışmada kullanacağımız kodları indirmek için depoyu çalışma alanımza klonlayalım:\nArdından kodlarımızın bulunduğu klasöre gidelim:\nÇalışma kapsamında kulanacağımız R kodlarını çalıştırmak için öncelikle conda ile R paketlerinin olduğu çevreyi kuralım. Ancak Metaphlan3 programı bu paket içerisinde yok. O programı siz sunucu üzerinde kurmalısınız. Conda paketi kurulumu için Bölüm A.1 kısmına bakabilirsiniz.\nÇalışma kapsamında kullanacağımız veri setini aşağıda https://zenodo.org/records/1025296 bağlantısından indirebilirsiniz. Bu veri setini indirin ve proje klasörü içerisinde Data olarak kaydediniz.\nBununla birlikte, Metaphlan programını çalıştırmak için gerekli olan ham fastq dosyaları ve ara adımlara ait bam ve Metaphlan dosyaları ise ayrı bir bağlantı olarak verilecektir.\nSon olarak çalışmada kullanacağımız çıktıları depolayacağımız klasörleri oluşturalım:",
     "crumbs": [
       "Pratikler",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Metagenomik pratik</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Metagenomik pratik</span>"
     ]
   },
   {
     "objectID": "02-practice/03-metagenomics.html#proje-klasörünün-kurulumu",
     "href": "02-practice/03-metagenomics.html#proje-klasörünün-kurulumu",
-    "title": "15  Metagenomik pratik",
+    "title": "16  Metagenomik pratik",
     "section": "",
     "text": "git clone https://github.com/emrahkirdok/bioinformatics.git\n\ncd bioinformatics/02-practice/ancient-metagenomics\n\nconda create --file env/environment.yml\nconda activate harpix\n\n\n\nmkdir -p Results/metaphlan\nmkdir -p Results/BetaDiversity",
     "crumbs": [
       "Pratikler",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Metagenomik pratik</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Metagenomik pratik</span>"
     ]
   },
   {
     "objectID": "02-practice/03-metagenomics.html#metaphlan3-ile-analiz",
     "href": "02-practice/03-metagenomics.html#metaphlan3-ile-analiz",
-    "title": "15  Metagenomik pratik",
-    "section": "15.2 Metaphlan3 ile analiz",
-    "text": "15.2 Metaphlan3 ile analiz\nBu programı çalıştırmak için öncelikle elinizde Metaphlan3 veri tabanının olması gereklidir. Programı indirdikten sonra ilk çalıştırmanızda bu veri tabanı otomatik bir şekilde kuruluyor.\nBu kısımda kullanılacak koda bağlantıdan ulaşabilirsiniz.\nEn basit şekilde Metaphlan3 programını aşağıdaki şekilde çalıştırabilirsiniz:\nmetaphlan \n    --input_type fastq data/ble004-b1e1l1p1_ACCAACT_L003_ARmerged.180518_ST-E00201_0274_AHLCM3CCXY.all_unmapped.fastq.gz \n    -s Results/metaphlan/ble004-b1e1l1p1_ACCAACT_L003_ARmerged.180518_ST-E00201_0274_AHLCM3CCXY.all.sam \n    --nproc 20\n    --bowtie2out Results/metaphlan/le004-b1e1l1p1_ACCAACT_L003_ARmerged.180518_ST-E00201_0274_AHLCM3CCXY.all.bowtie2out \\\n    --bowtie2db ${DB} \n    -x ${DBNAME} &gt; Results/metaphlan/${BASE}_metaphlan.txt\n    \nEğer elimizde aynı örneğe ait olan birden fazla fastq dosyası varsa, bir for döngüsü yazabiliriz. Sakız makalesinde de bu süreç uygulandı. Önce her örneğe ait fastq dosyaları analiz edildi, daha elde edilen sam dosyaları birleştirilerek son bir analiz yapıldı:\nml bioinfo-tools MetaPhlAn3 samtools\n\n# Database location\nDB=/sw/bioinfo/MetaPhlAn3/3.0.8/rackham/lib/python3.8/site-packages/metaphlan/metaphlan_databases\n# Database name\nDBNAME=mpa_v30_CHOCOPhlAn_201901\n\nID=ble004\nFILES=sequences.txt\nTHREADS=10\n\n# Run metaphlan for every fastq file of a specific sample\nfor FASTQ in $(grep ${ID} ${FILES})\ndo\n    BASE=$(basename $FASTQ _unmapped.fastq.gz)\n    metaphlan --input_type fastq ${FASTQ} -s Results/metaphlan/${BASE}.sam --nproc ${THREADS} --bowtie2out Results/metaphlan/${BASE}.bowtie2out --bowtie2db ${DB} -x ${DBNAME} &gt; Results/metaphlan/${BASE}_metaphlan.txt\n\n    # Convert sam files to a bam file, and sort\n    # This makes the process fast   \n    samtools view -Sb Results/metaphlan/${BASE}.sam &gt; Results/metaphlan/${BASE}.bam\n    samtools sort Results/metaphlan/${BASE}.bam &gt; Results/metaphlan/${BASE}.sorted.bam\ndone\nDaha sonra bütün örneklere ait bam dosyalarını birleştirelim:\n# Collect all bam files for a specific sample   \nBAMS=\"\"\n\nfor FASTQ in $(grep ${ID} ${FILES})\ndo\n    BASE=$(basename $FASTQ _unmapped.fastq.gz)\n    BAMS=\"${BAMS} Results/metaphlan/${BASE}.sorted.bam\"\ndone\n\n# Merge all bam files that belongs to the specific sample\nsamtools merge -o Results/metaphlan/${ID}.bam ${BAMS}\nsamtools sort Results/metaphlan/${ID}.bam &gt; Results/metaphlan/${ID}.sorted.bam\n\n# Mark duplicates\nsamtools markdup -r Results/metaphlan/${ID}.sorted.bam  Results/metaphlan/${ID}.sorted.rmdup.bam\n\n# Metaphlan3 can read sam files. But it has to be a sam file, so convert it to a sam file\nsamtools view -h Results/metaphlan/${ID}.sorted.rmdup.bam &gt; Results/metaphlan/${ID}.sorted.rmdup.sam\n\n# Run metaphlan3 for the sam file\nmetaphlan --input_type sam Results/metaphlan/${ID}.sorted.rmdup.sam \\\n    -s ${ID}.sam --nproc ${THREADS} \\\n    --bowtie2out Results/metaphlan/${ID}.bowtie2out \\\n    --bowtie2db ${DB} -x ${DBNAME} &gt;  Results/metaphlan/${ID}_metaphlan.txt\nHer örneğe ait olan Metaphlan dosyalarını birleştirelim. Aşağıda gösterilen merge_metaphlan_tables.py kodu, metaphlan ile gelmekte. Ancak her zaman PATH içerisinde olmuyor:\nmerge_metaphlan_tables.py  Results/metaphlan/ble*_metaphlan.txt  Results/metaphlan/ble007_metaphlan.txt Results/metaphlan/ble008_metaphlan.txt &gt; Results/metaphlan/ble.txt\nSon olarak bu örnekler içerisindeki tür profillerini elde edelim:\ngrep -E \"s__|clade\" Results/metaphlan/ble.txt | sed 's/^.*s__//g' |cut -f1,3-8 | sed -e 's/clade_name/body_site/g' &gt; Results/metaphlan/ble.txt\nBu tür profillerini hclust2.py programı ile bir ısı grafiğine çevirelim. Burada opsiyonları değiştirin, her zaman güzel grafikler oluşmuyor. Ayrıca bu programı ayrıca kurmanız gereklidir:\n hclust2.py -i Results/metaphlan/ble.txt -o Results/metaphlan/abundance_heatmap_species.png --f_dist_f braycurtis --s_dist_f braycurtis --cell_aspect_ratio 0.5 -l --flabel_size 10 --slabel_size 10 --max_flabel_len 100 --max_slabel_len 100 --minv 0.1 --dpi 300",
+    "title": "16  Metagenomik pratik",
+    "section": "16.2 Metaphlan3 ile analiz",
+    "text": "16.2 Metaphlan3 ile analiz\nBu programı çalıştırmak için öncelikle elinizde Metaphlan3 veri tabanının olması gereklidir. Programı indirdikten sonra ilk çalıştırmanızda bu veri tabanı otomatik bir şekilde kuruluyor.\nBu kısımda kullanılacak koda bağlantıdan ulaşabilirsiniz.\nEn basit şekilde Metaphlan3 programını aşağıdaki şekilde çalıştırabilirsiniz:\nmetaphlan \n    --input_type fastq data/ble004-b1e1l1p1_ACCAACT_L003_ARmerged.180518_ST-E00201_0274_AHLCM3CCXY.all_unmapped.fastq.gz \n    -s Results/metaphlan/ble004-b1e1l1p1_ACCAACT_L003_ARmerged.180518_ST-E00201_0274_AHLCM3CCXY.all.sam \n    --nproc 20\n    --bowtie2out Results/metaphlan/le004-b1e1l1p1_ACCAACT_L003_ARmerged.180518_ST-E00201_0274_AHLCM3CCXY.all.bowtie2out \\\n    --bowtie2db ${DB} \n    -x ${DBNAME} &gt; Results/metaphlan/${BASE}_metaphlan.txt\n    \nEğer elimizde aynı örneğe ait olan birden fazla fastq dosyası varsa, bir for döngüsü yazabiliriz. Sakız makalesinde de bu süreç uygulandı. Önce her örneğe ait fastq dosyaları analiz edildi, daha elde edilen sam dosyaları birleştirilerek son bir analiz yapıldı:\nml bioinfo-tools MetaPhlAn3 samtools\n\n# Database location\nDB=/sw/bioinfo/MetaPhlAn3/3.0.8/rackham/lib/python3.8/site-packages/metaphlan/metaphlan_databases\n# Database name\nDBNAME=mpa_v30_CHOCOPhlAn_201901\n\nID=ble004\nFILES=sequences.txt\nTHREADS=10\n\n# Run metaphlan for every fastq file of a specific sample\nfor FASTQ in $(grep ${ID} ${FILES})\ndo\n    BASE=$(basename $FASTQ _unmapped.fastq.gz)\n    metaphlan --input_type fastq ${FASTQ} -s Results/metaphlan/${BASE}.sam --nproc ${THREADS} --bowtie2out Results/metaphlan/${BASE}.bowtie2out --bowtie2db ${DB} -x ${DBNAME} &gt; Results/metaphlan/${BASE}_metaphlan.txt\n\n    # Convert sam files to a bam file, and sort\n    # This makes the process fast   \n    samtools view -Sb Results/metaphlan/${BASE}.sam &gt; Results/metaphlan/${BASE}.bam\n    samtools sort Results/metaphlan/${BASE}.bam &gt; Results/metaphlan/${BASE}.sorted.bam\ndone\nDaha sonra bütün örneklere ait bam dosyalarını birleştirelim:\n# Collect all bam files for a specific sample   \nBAMS=\"\"\n\nfor FASTQ in $(grep ${ID} ${FILES})\ndo\n    BASE=$(basename $FASTQ _unmapped.fastq.gz)\n    BAMS=\"${BAMS} Results/metaphlan/${BASE}.sorted.bam\"\ndone\n\n# Merge all bam files that belongs to the specific sample\nsamtools merge -o Results/metaphlan/${ID}.bam ${BAMS}\nsamtools sort Results/metaphlan/${ID}.bam &gt; Results/metaphlan/${ID}.sorted.bam\n\n# Mark duplicates\nsamtools markdup -r Results/metaphlan/${ID}.sorted.bam  Results/metaphlan/${ID}.sorted.rmdup.bam\n\n# Metaphlan3 can read sam files. But it has to be a sam file, so convert it to a sam file\nsamtools view -h Results/metaphlan/${ID}.sorted.rmdup.bam &gt; Results/metaphlan/${ID}.sorted.rmdup.sam\n\n# Run metaphlan3 for the sam file\nmetaphlan --input_type sam Results/metaphlan/${ID}.sorted.rmdup.sam \\\n    -s ${ID}.sam --nproc ${THREADS} \\\n    --bowtie2out Results/metaphlan/${ID}.bowtie2out \\\n    --bowtie2db ${DB} -x ${DBNAME} &gt;  Results/metaphlan/${ID}_metaphlan.txt\nHer örneğe ait olan Metaphlan dosyalarını birleştirelim. Aşağıda gösterilen merge_metaphlan_tables.py kodu, metaphlan ile gelmekte. Ancak her zaman PATH içerisinde olmuyor:\nmerge_metaphlan_tables.py  Results/metaphlan/ble*_metaphlan.txt  Results/metaphlan/ble007_metaphlan.txt Results/metaphlan/ble008_metaphlan.txt &gt; Results/metaphlan/ble.txt\nSon olarak bu örnekler içerisindeki tür profillerini elde edelim:\ngrep -E \"s__|clade\" Results/metaphlan/ble.txt | sed 's/^.*s__//g' |cut -f1,3-8 | sed -e 's/clade_name/body_site/g' &gt; Results/metaphlan/ble.txt\nBu tür profillerini hclust2.py programı ile bir ısı grafiğine çevirelim. Burada opsiyonları değiştirin, her zaman güzel grafikler oluşmuyor. Ayrıca bu programı ayrıca kurmanız gereklidir:\n hclust2.py -i Results/metaphlan/ble.txt -o Results/metaphlan/abundance_heatmap_species.png --f_dist_f braycurtis --s_dist_f braycurtis --cell_aspect_ratio 0.5 -l --flabel_size 10 --slabel_size 10 --max_flabel_len 100 --max_slabel_len 100 --minv 0.1 --dpi 300",
     "crumbs": [
       "Pratikler",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Metagenomik pratik</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Metagenomik pratik</span>"
     ]
   },
   {
     "objectID": "02-practice/03-metagenomics.html#alfa-ve-beta-çeşitlilik-analizleri",
     "href": "02-practice/03-metagenomics.html#alfa-ve-beta-çeşitlilik-analizleri",
-    "title": "15  Metagenomik pratik",
-    "section": "15.3 Alfa ve Beta çeşitlilik analizleri",
-    "text": "15.3 Alfa ve Beta çeşitlilik analizleri\nÖrneklerimizde bulunan mikrobiyal içeriği incelemeye başlayabiliriz. Bunun için öncelikle iki tane dosyaya ihtiyacımız olacaktır:\n\nData/microbial-profile.txt: Antik diş taşları, diğer antik sakızlar, ve insan mikrobiyota projesinden elde edilmiş Metaphlan3 sonuçları\nData/microbial-metadata.txt: Bu örneklere ait metabilgiler\n\nGelin bu dosyaları inceleyelim:\nless -S Data/microbial-profile.txt\nless -S Data/microbial-metadata.txt\nİlk olarak örneklerde bulunan Phylum içeriklerine bakalım. Bu şekli oluşturmak için aşağıdaki komutu çalıştırmalısınız:\nRscript scripts/Figure-S1.R --profile Data/microbial-profile.txt --metadata Data/microbial-metadata.txt --out Results/BetaDiversity/Figure-S1.pdf\nBu işlemin sonucunda Şekil 15.1’de gösterilen şekil oluşmalı.\n\n\n\n\n\n\nŞekil 15.1: Antik sakız örnekleri ve karşılaştırma verisinin filum içerikleri\n\n\n\nÖrneklerin arasındaki Bray-Curtis uzaklıklarına bakalım şimdi. Bunun için aşağıdaki kodu çalıştıralım:\nRscript workflow/scripts/distance_plots.R --profile Data/microbial-profile.txt --metadata Data/microbial-metadata.txt --out1 Results/BetaDiversity/Bray_Curtis.pdf --out2 Results/BetaDiversity/Figure-S3.pdf\nBu kodu çalıştırdığımızda iki farklı şekil oluşacak. Şekil 15.2 bize, her örneğin sahip olduğu bray curtis uzaklıklarını vermektedir. Şekil 15.3 ise sadece sakız örneklerinin, diğer karşılaştırma örneklerine olan uzaklıklarını göstermektedir.\n\n\n\n\n\n\nŞekil 15.2: Çalışma kapsamında kullanıan bütün örneklerin sahip oldukları tipik Bray Curtis uzaklıkları\n\n\n\n\n\n\n\n\n\nŞekil 15.3: Sadece sakız örneklerinin, diğer karşılaştırma örneklerine olan uzaklıkları\n\n\n\nAncak bu şekiller çok rahat okunmuyor. Bir görselleştirme yöntemi olan Non-metric multidimensional scaling metodunu kullanarak, elimizdeki Bray-Curtis matrisini görselleştrelim (?fig-nmds). Aşağıdaki kodu çalıştırmamız gereklidir:\nRscript scripts/Figure-1.R --profile data/microbial-profile.txt --metadata data/microbial-metadata.txt --out Results/BetaDiversity/Figure-1.pdf\n\n\n\nNMDS yöntemi ile görselleştirilmiş Bray Curtis uzaklık matrisi",
+    "title": "16  Metagenomik pratik",
+    "section": "16.3 Alfa ve Beta çeşitlilik analizleri",
+    "text": "16.3 Alfa ve Beta çeşitlilik analizleri\nÖrneklerimizde bulunan mikrobiyal içeriği incelemeye başlayabiliriz. Bunun için öncelikle iki tane dosyaya ihtiyacımız olacaktır:\n\nData/microbial-profile.txt: Antik diş taşları, diğer antik sakızlar, ve insan mikrobiyota projesinden elde edilmiş Metaphlan3 sonuçları\nData/microbial-metadata.txt: Bu örneklere ait metabilgiler\n\nGelin bu dosyaları inceleyelim:\nless -S Data/microbial-profile.txt\nless -S Data/microbial-metadata.txt\nİlk olarak örneklerde bulunan Phylum içeriklerine bakalım. Bu şekli oluşturmak için aşağıdaki komutu çalıştırmalısınız:\nRscript scripts/Figure-S1.R --profile Data/microbial-profile.txt --metadata Data/microbial-metadata.txt --out Results/BetaDiversity/Figure-S1.pdf\nBu işlemin sonucunda Şekil 16.1’de gösterilen şekil oluşmalı.\n\n\n\n\n\n\nŞekil 16.1: Antik sakız örnekleri ve karşılaştırma verisinin filum içerikleri\n\n\n\nÖrneklerin arasındaki Bray-Curtis uzaklıklarına bakalım şimdi. Bunun için aşağıdaki kodu çalıştıralım:\nRscript workflow/scripts/distance_plots.R --profile Data/microbial-profile.txt --metadata Data/microbial-metadata.txt --out1 Results/BetaDiversity/Bray_Curtis.pdf --out2 Results/BetaDiversity/Figure-S3.pdf\nBu kodu çalıştırdığımızda iki farklı şekil oluşacak. Şekil 16.2 bize, her örneğin sahip olduğu bray curtis uzaklıklarını vermektedir. Şekil 16.3 ise sadece sakız örneklerinin, diğer karşılaştırma örneklerine olan uzaklıklarını göstermektedir.\n\n\n\n\n\n\nŞekil 16.2: Çalışma kapsamında kullanıan bütün örneklerin sahip oldukları tipik Bray Curtis uzaklıkları\n\n\n\n\n\n\n\n\n\nŞekil 16.3: Sadece sakız örneklerinin, diğer karşılaştırma örneklerine olan uzaklıkları\n\n\n\nAncak bu şekiller çok rahat okunmuyor. Bir görselleştirme yöntemi olan Non-metric multidimensional scaling metodunu kullanarak, elimizdeki Bray-Curtis matrisini görselleştrelim (?fig-nmds). Aşağıdaki kodu çalıştırmamız gereklidir:\nRscript scripts/Figure-1.R --profile data/microbial-profile.txt --metadata data/microbial-metadata.txt --out Results/BetaDiversity/Figure-1.pdf\n\n\n\nNMDS yöntemi ile görselleştirilmiş Bray Curtis uzaklık matrisi",
     "crumbs": [
       "Pratikler",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Metagenomik pratik</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Metagenomik pratik</span>"
     ]
   },
   {
