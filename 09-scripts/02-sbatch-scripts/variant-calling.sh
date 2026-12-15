@@ -13,7 +13,7 @@
 
 # define containers
 
-BCFTOOLS=/arf/home/egitimg14/Containers/bcftools:1.21--h3a4d415_1
+BCFTOOLS=containers/bcftools_1.25.sif
 
 # create folders
 

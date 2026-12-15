@@ -6,6 +6,12 @@ Varyant çağırma işlemi için dosyamızı indirelim:
  wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/09-scripts/02-sbatch-scripts/variant-calling.sh -P scripts/
 ```
 
+Kullanacağımız `bcftools` aracının konteyneri indirdiğimize emin olalım:
+
+```bash
+singularity pull bcftools_1.25.sif   docker://quay.io/biocontainers/bcftools:1.25--h118bc1c_1
+```
+
 Şimdi işimizi gönderelim:
 
 ```bash
