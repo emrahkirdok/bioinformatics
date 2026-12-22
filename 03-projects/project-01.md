@@ -62,7 +62,8 @@ Create the output folders:
 
 ```bash
 mkdir -p logs
-mkdir -p results/qc results/trimmed results/bam results/vcf
+mkdir -p scripts
+mkdir -p results/qc results/trimmed results/bam results/vcf 
 ```
 
 The `logs` folder must exist before you submit a job, because Slurm writes its messages there.
@@ -80,7 +81,17 @@ Commands such as `awk`, `sort` and `grep` are already on the system and do not n
 ### How to submit a job
 
 Short commands that only look at a file can be typed in the terminal. The analysis steps are
-submitted as jobs. Each step below names its job file. Submit it like this:
+submitted as jobs. Each step below names its job file. 
+
+
+First download the script:
+
+```bash
+wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/01_trimming.sh -P scripts/
+```
+
+
+Submit it like this:
 
 ```bash
 sbatch sbatch/01_trimming.sh
