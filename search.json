@@ -768,45 +768,45 @@
   {
     "objectID": "03-projects/set-up-containers.html",
     "href": "03-projects/set-up-containers.html",
-    "title": "18  Downloading Containers",
+    "title": "18  Setup the system for Project 1",
     "section": "",
-    "text": "18.1 Download the containers\nThe README and the job files in sbatch/ use these containers. Run all commands from the project root.",
+    "text": "18.1 Download the containers\nFirst let’s go to your scratch folder and create project dir:\nCheck if you have Lectures folder\nNow download the data:",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Downloading Containers</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Setup the system for Project 1</span>"
     ]
   },
   {
     "objectID": "03-projects/set-up-containers.html#download-the-containers",
     "href": "03-projects/set-up-containers.html#download-the-containers",
-    "title": "18  Downloading Containers",
+    "title": "18  Setup the system for Project 1",
     "section": "",
     "text": "mkdir -p containers\n\nsingularity pull containers/fastp_0.23.4.sif   docker://quay.io/biocontainers/fastp:0.23.4--h125f33a_5\nsingularity pull containers/bwa_0.7.17.sif     docker://quay.io/biocontainers/bwa:0.7.17--he4a0461_11\nsingularity pull containers/samtools_1.19.sif  docker://quay.io/biocontainers/samtools:1.19--h50ea8bc_0\nsingularity pull containers/bcftools_1.19.sif  docker://quay.io/biocontainers/bcftools:1.19--h8b25389_1\nsingularity pull containers/seqkit_2.3.1.sif   docker://quay.io/biocontainers/seqkit:2.3.1--h9ee0642_0",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Downloading Containers</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Setup the system for Project 1</span>"
     ]
   },
   {
     "objectID": "03-projects/set-up-containers.html#check-the-containers",
     "href": "03-projects/set-up-containers.html#check-the-containers",
-    "title": "18  Downloading Containers",
+    "title": "18  Setup the system for Project 1",
     "section": "18.2 Check the containers",
     "text": "18.2 Check the containers\nsingularity exec containers/fastp_0.23.4.sif fastp --version\nsingularity exec containers/bwa_0.7.17.sif bwa\nsingularity exec containers/samtools_1.19.sif samtools --version\nsingularity exec containers/bcftools_1.19.sif bcftools --version\nsingularity exec containers/seqkit_2.3.1.sif seqkit version\nbwa has no version option. It prints its version in the help text.",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Downloading Containers</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Setup the system for Project 1</span>"
     ]
   },
   {
     "objectID": "03-projects/set-up-containers.html#use-the-containers",
     "href": "03-projects/set-up-containers.html#use-the-containers",
-    "title": "18  Downloading Containers",
+    "title": "18  Setup the system for Project 1",
     "section": "18.3 Use the containers",
     "text": "18.3 Use the containers\nWrite singularity exec, the container path, and then the command:\nsingularity exec containers/bwa_0.7.17.sif bwa index data/reference/CBF_locus.fa\nIn a pipe, do this for each tool:\nsingularity exec containers/bcftools_1.19.sif bcftools view -H results/vcf/raw.vcf.gz | wc -l\nCommands such as awk, sort, wc and zcat are already on the system and do not need a container.\nThe complete solution, scripts/run_all.sh, uses these containers.",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Downloading Containers</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Setup the system for Project 1</span>"
     ]
   },
   {
