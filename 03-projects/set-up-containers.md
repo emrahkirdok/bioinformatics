@@ -1,7 +1,21 @@
-# Downloading Containers
+# Setup the system for Project 1
 
-The README and the job files in `sbatch/` use these containers.
-Run all commands from the project root.
+First let's go to your scratch folder and create project dir:
+
+Check if you have Lectures folder
+
+```bash
+cd /arc/scratch/{USER}/Lectures
+mkdir Project01
+cd Project01
+```
+
+Now download the data:
+
+```bash
+wget https://github.com/emrahkirdok/bioinformatics/raw/refs/heads/main/03-projects/project-01/data.tar.gz
+tar -xzf data.tar.gz
+```
 
 ## Download the containers
 
