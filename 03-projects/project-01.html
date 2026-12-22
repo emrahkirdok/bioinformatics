@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="tr" xml:lang="tr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>19&nbsp; Project 1 — Variant calling in a plant: the cold-tolerance locus of Arabidopsis thaliana – Biyoinformatik</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../references.html" rel="next">
+<link href="../03-projects/set-up-containers.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-ea54efd37137131c605d6835cba269c2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Sonuç yok",
+    "search-matching-documents-text": "eşleşen belgeler",
+    "search-copy-link-title": "Aramak için bağlantıyı kopyalayın",
+    "search-hide-matches-text": "Ek eşleşmeleri gizle",
+    "search-more-match-text": "bu belgede bir tane daha eşleşme",
+    "search-more-matches-text": "bu belgede daha fazla eşleşme",
+    "search-clear-button-title": "Temizle",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "İptal et",
+    "search-submit-button-title": "Gönder",
+    "search-label": "Ara"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Araç çubuğu">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Kenar çubuğunu değiştir" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Yol"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../03-projects/project-info.html">Projects</a></li><li class="breadcrumb-item"><a href="../03-projects/project-01.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Project 1 — Variant calling in a plant: the cold-tolerance locus of <em>Arabidopsis thaliana</em></span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Ara" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Internet sitesi">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Biyoinformatik</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/emrahkirdok/bioinformatics/" title="Kaynak Kodu" class="quarto-navigation-tool px-1" aria-label="Kaynak Kodu"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Okuyucu modunu değiştir">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Ara"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Önsöz</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../CONTRIBUTING.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Katkı Sağlama</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Derse Hazırlık</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../00-setup/01-truba.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Truba</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../00-setup/02-system.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sistem kurulumu</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../00-setup/03-command-line.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Komut satırı kullanımı</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../00-setup/04-markdown-kullanim.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Markdown Kullanımı</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Dersler</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-lectures/01-ynd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Yeni Nesil Dizileme Teknolojileri</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-lectures/02-fastq-quality-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Fastq kalite kontrol</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-lectures/04-alignment-variant-calling-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Hizalama</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-lectures/05-alignment-variant-calling-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Varyant Çağırma</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-lectures/07-rnaseq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">RNA Dizileme</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-lectures/09-rnaseq-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">RNA dizileme veri analizi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-lectures/08-metagenomics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Metagenomik</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-lectures/06-bash-scripting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bash ile betik oluşturma</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-lectures/tutorial-from-the-start.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Alignment tutorial from the start</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Pratikler</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../02-practice/01-variant-practice.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Varyant çağırma pratiği</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../02-practice/02-rnaseq-project.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">RNA Dizileme Proje Örneği</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../02-practice/03-metagenomics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Metagenomik pratik</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Projects</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../03-projects/project-info.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Applied Projects</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../03-projects/set-up-containers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Downloading Containers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../03-projects/project-01.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Project 1 — Variant calling in a plant: the cold-tolerance locus of <em>Arabidopsis thaliana</em></span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Kaynakça</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Ekler</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../10-appendices/software-used.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kullanılan Programlar</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">İçindekiler</h2>
+   
+  <ul>
+  <li><a href="#the-biological-question" id="toc-the-biological-question" class="nav-link active" data-scroll-target="#the-biological-question"><span class="header-section-number">19.1</span> 1. The biological question</a></li>
+  <li><a href="#the-data" id="toc-the-data" class="nav-link" data-scroll-target="#the-data"><span class="header-section-number">19.2</span> 2. The data</a></li>
+  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup"><span class="header-section-number">19.3</span> 3. Setup</a>
+  <ul class="collapse">
+  <li><a href="#how-to-run-a-tool" id="toc-how-to-run-a-tool" class="nav-link" data-scroll-target="#how-to-run-a-tool"><span class="header-section-number">19.3.1</span> How to run a tool</a></li>
+  <li><a href="#how-to-submit-a-job" id="toc-how-to-submit-a-job" class="nav-link" data-scroll-target="#how-to-submit-a-job"><span class="header-section-number">19.3.2</span> How to submit a job</a></li>
+  </ul></li>
+  <li><a href="#step-1-look-at-the-data-before-you-touch-it" id="toc-step-1-look-at-the-data-before-you-touch-it" class="nav-link" data-scroll-target="#step-1-look-at-the-data-before-you-touch-it"><span class="header-section-number">19.4</span> Step 1 — Look at the data before you touch it</a></li>
+  <li><a href="#step-2-quality-control-and-trimming" id="toc-step-2-quality-control-and-trimming" class="nav-link" data-scroll-target="#step-2-quality-control-and-trimming"><span class="header-section-number">19.5</span> Step 2 — Quality control and trimming</a></li>
+  <li><a href="#step-3-index-the-reference-and-map-the-reads" id="toc-step-3-index-the-reference-and-map-the-reads" class="nav-link" data-scroll-target="#step-3-index-the-reference-and-map-the-reads"><span class="header-section-number">19.6</span> Step 3 — Index the reference and map the reads</a></li>
+  <li><a href="#step-4-call-variants" id="toc-step-4-call-variants" class="nav-link" data-scroll-target="#step-4-call-variants"><span class="header-section-number">19.7</span> Step 4 — Call variants</a></li>
+  <li><a href="#step-5-filter" id="toc-step-5-filter" class="nav-link" data-scroll-target="#step-5-filter"><span class="header-section-number">19.8</span> Step 5 — Filter</a></li>
+  <li><a href="#step-6-from-a-vcf-to-a-table" id="toc-step-6-from-a-vcf-to-a-table" class="nav-link" data-scroll-target="#step-6-from-a-vcf-to-a-table"><span class="header-section-number">19.9</span> Step 6 — From a VCF to a table</a></li>
+  <li><a href="#step-7-find-the-variants-that-follow-the-phenotype" id="toc-step-7-find-the-variants-that-follow-the-phenotype" class="nav-link" data-scroll-target="#step-7-find-the-variants-that-follow-the-phenotype"><span class="header-section-number">19.10</span> Step 7 — Find the variants that follow the phenotype</a></li>
+  <li><a href="#step-8-predict-the-consequence-of-each-candidate" id="toc-step-8-predict-the-consequence-of-each-candidate" class="nav-link" data-scroll-target="#step-8-predict-the-consequence-of-each-candidate"><span class="header-section-number">19.11</span> Step 8 — Predict the consequence of each candidate</a></li>
+  <li><a href="#step-9-always-look-at-the-reads" id="toc-step-9-always-look-at-the-reads" class="nav-link" data-scroll-target="#step-9-always-look-at-the-reads"><span class="header-section-number">19.12</span> Step 9 — Always look at the reads</a></li>
+  <li><a href="#challenges" id="toc-challenges" class="nav-link" data-scroll-target="#challenges"><span class="header-section-number">19.13</span> Challenges</a></li>
+  <li><a href="#files-for-the-instructor" id="toc-files-for-the-instructor" class="nav-link" data-scroll-target="#files-for-the-instructor"><span class="header-section-number">19.14</span> Files for the instructor</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Yol"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../03-projects/project-info.html">Projects</a></li><li class="breadcrumb-item"><a href="../03-projects/project-01.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Project 1 — Variant calling in a plant: the cold-tolerance locus of <em>Arabidopsis thaliana</em></span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Project 1 — Variant calling in a plant: the cold-tolerance locus of <em>Arabidopsis thaliana</em></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Applied Bioinformatics — command-line tutorial project</strong> Time: about 2–3 hours. Compute: a cluster with Slurm and Singularity (every step is short).</p>
+<section id="the-biological-question" class="level2" data-number="19.1">
+<h2 data-number="19.1" class="anchored" data-anchor-id="the-biological-question"><span class="header-section-number">19.1</span> 1. The biological question</h2>
+<p><em>Arabidopsis thaliana</em> grows from northern Scandinavia to North Africa. Northern accessions survive freezing; many southern accessions do not. A large part of this difference maps to a small region on chromosome 4 that carries three tandemly duplicated transcription factor genes: <strong>CBF1, CBF2 and CBF3</strong> (also called DREB1B, DREB1C, DREB1A). CBF proteins switch on the cold-acclimation programme, and natural loss-of-function alleles of <em>CBF2</em> have been found in accessions from warm climates.</p>
+<p>You are given short-read sequencing data for four accessions:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Sample</th>
+<th>Origin (fictional)</th>
+<th>Freezing tolerance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N1</td>
+<td>northern</td>
+<td>tolerant</td>
+</tr>
+<tr class="even">
+<td>N2</td>
+<td>northern</td>
+<td>tolerant</td>
+</tr>
+<tr class="odd">
+<td>S1</td>
+<td>southern</td>
+<td>sensitive</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>southern</td>
+<td>sensitive</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your task:</strong> find the DNA variants in the CBF region, and decide which variant is the most likely cause of the freezing sensitivity of S1 and S2.</p>
+<p>Background reading:</p>
+<ul>
+<li>Gehan et al.&nbsp;(2015) <em>Plant Journal</em> 84:682–693 — natural variation in the CBF pathway and local adaptation.</li>
+<li>Monroe et al.&nbsp;(2016) <em>Molecular Ecology</em> 25:3632–3644 — repeated evolution of CBF loss-of-function alleles in warm climates.</li>
+<li>Oakley et al.&nbsp;(2014) <em>Molecular Ecology</em> 23:4304–4315 — QTL for freezing tolerance and fitness.</li>
+</ul>
+</section>
+<section id="the-data" class="level2" data-number="19.2">
+<h2 data-number="19.2" class="anchored" data-anchor-id="the-data"><span class="header-section-number">19.2</span> 2. The data</h2>
+<pre><code>data/
+├── reference/
+│   ├── CBF_locus.fa      40 kb of the real TAIR10 reference, chromosome 4: 13,000,001–13,040,000
+│   └── CBF_locus.gff3    Ensembl Plants gene annotation for the same region
+└── reads/
+    └── {N1,N2,S1,S2}_R{1,2}.fastq.gz   paired-end Illumina-style reads, 2 x 100 bp</code></pre>
+<p>Two things to know:</p>
+<ul>
+<li>The reference and the annotation are <strong>real</strong> (TAIR10 / Ensembl Plants release 63). Coordinates were shifted so the region starts at 1: <code>TAIR10 position = position + 13,000,000</code>.</li>
+<li>The reads are <strong>simulated</strong>. The four accessions and their variants were designed for teaching; they are inspired by the published biology but are not real genotypes. The reads include realistic problems: base quality that drops towards the 3’ end, adapter read-through, a few contaminant reads, and reads from a paralogous sequence that is not in the reference.</li>
+</ul>
+</section>
+<section id="setup" class="level2" data-number="19.3">
+<h2 data-number="19.3" class="anchored" data-anchor-id="setup"><span class="header-section-number">19.3</span> 3. Setup</h2>
+<p>The tools run from Singularity containers, and the steps run as Slurm jobs on the cluster. All commands are run from the project root (the directory that contains this README).</p>
+<p>Download the containers with the commands in <a href="CONTAINERS.md">CONTAINERS.md</a>. You do this only once.</p>
+<p>Create the output folders:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> logs</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> results/qc results/trimmed results/bam results/vcf</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <code>logs</code> folder must exist before you submit a job, because Slurm writes its messages there.</p>
+<section id="how-to-run-a-tool" class="level3" data-number="19.3.1">
+<h3 data-number="19.3.1" class="anchored" data-anchor-id="how-to-run-a-tool"><span class="header-section-number">19.3.1</span> How to run a tool</h3>
+<p>Every tool is started with <code>singularity exec</code>, the container, and then the command:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/seqkit_2.3.1.sif seqkit version</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Commands such as <code>awk</code>, <code>sort</code> and <code>grep</code> are already on the system and do not need a container.</p>
+</section>
+<section id="how-to-submit-a-job" class="level3" data-number="19.3.2">
+<h3 data-number="19.3.2" class="anchored" data-anchor-id="how-to-submit-a-job"><span class="header-section-number">19.3.2</span> How to submit a job</h3>
+<p>Short commands that only look at a file can be typed in the terminal. The analysis steps are submitted as jobs. Each step below names its job file. Submit it like this:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> sbatch/01_trimming.sh</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If the job file is not in your copy of the project, write it yourself: copy the <code>#SBATCH</code> lines from <code>../sbatch-example.sh</code> without changing them, and add the commands of the step.</p>
+<p>Check your jobs, and read the messages when a job is finished:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">squeue</span> <span class="at">-u</span> <span class="va">$USER</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> logs</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Each step needs the results of the step before it. Wait until a job is finished before you submit the next one, and look at its <code>.err</code> file if a result is missing.</p>
+</section>
+</section>
+<section id="step-1-look-at-the-data-before-you-touch-it" class="level2" data-number="19.4">
+<h2 data-number="19.4" class="anchored" data-anchor-id="step-1-look-at-the-data-before-you-touch-it"><span class="header-section-number">19.4</span> Step 1 — Look at the data before you touch it</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-lh</span> data/reads</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">zcat</span> data/reads/N1_R1.fastq.gz <span class="kw">|</span> <span class="fu">head</span> <span class="at">-8</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A FASTQ record has four lines, so the number of reads is the number of lines divided by 4:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> data/reads/<span class="pp">*</span>_R1.fastq.gz<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">"</span><span class="va">$f</span><span class="st"> </span><span class="va">$((</span> <span class="va">$(</span><span class="fu">zcat</span> <span class="va">$f</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span><span class="va">)</span> <span class="op">/</span> <span class="dv">4</span> <span class="va">))</span><span class="st">"</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>seqkit</code> does the same and more:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/seqkit_2.3.1.sif seqkit stats data/reads/<span class="pp">*</span>.fastq.gz</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Now the reference and the annotation:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="st">'&gt;'</span> data/reference/CBF_locus.fa</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-v</span> <span class="st">'&gt;'</span> data/reference/CBF_locus.fa <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-d</span> <span class="st">'\n'</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-c</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-v</span> <span class="st">'^#'</span> data/reference/CBF_locus.gff3 <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-f3</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">uniq</span> <span class="at">-c</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co"># a readable gene list: start, end, strand, name</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span><span class="st">'\t'</span> <span class="at">-v</span> OFS=<span class="st">'\t'</span> <span class="st">'$3=="gene" {match($9, /Name=[^;]+/); print $4, $5, $7, substr($9, RSTART+5, RLENGTH-5)}'</span> <span class="dt">\</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    data/reference/CBF_locus.gff3</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Questions</strong> 1. How many read pairs does each sample have? With 2 x 100 bp reads and a 40 kb reference, what coverage do you expect? 2. How many protein-coding genes are in the region? On which strand are the three CBF genes? 3. Note that <em>CBF3</em> appears under its other name. Which one?</p>
+</section>
+<section id="step-2-quality-control-and-trimming" class="level2" data-number="19.5">
+<h2 data-number="19.5" class="anchored" data-anchor-id="step-2-quality-control-and-trimming"><span class="header-section-number">19.5</span> Step 2 — Quality control and trimming</h2>
+<p>Job file: <code>sbatch/01_trimming.sh</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/fastp_0.23.4.sif fastp <span class="dt">\</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">-i</span> data/reads/N1_R1.fastq.gz <span class="at">-I</span> data/reads/N1_R2.fastq.gz <span class="dt">\</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">-o</span> results/trimmed/N1_R1.trim.fastq.gz <span class="at">-O</span> results/trimmed/N1_R2.trim.fastq.gz <span class="dt">\</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">--detect_adapter_for_pe</span> <span class="at">--cut_tail</span> <span class="at">--cut_mean_quality</span> 20 <span class="at">--length_required</span> 50 <span class="dt">\</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">--html</span> results/qc/N1.fastp.html <span class="at">--json</span> results/qc/N1.fastp.json <span class="dt">\</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="dv">2</span><span class="op">&gt;</span> results/qc/N1.fastp.log</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Read <code>results/qc/N1.fastp.log</code> and open the HTML report in a browser (copy it to your own computer first).</p>
+<p>Typing this four times is error-prone. Use a loop:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> s <span class="kw">in</span> N1 N2 S1 S2<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="ex">singularity</span> exec containers/fastp_0.23.4.sif fastp <span class="dt">\</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">-i</span> data/reads/<span class="va">${s}</span>_R1.fastq.gz <span class="at">-I</span> data/reads/<span class="va">${s}</span>_R2.fastq.gz <span class="dt">\</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">-o</span> results/trimmed/<span class="va">${s}</span>_R1.trim.fastq.gz <span class="at">-O</span> results/trimmed/<span class="va">${s}</span>_R2.trim.fastq.gz <span class="dt">\</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">--detect_adapter_for_pe</span> <span class="at">--cut_tail</span> <span class="at">--cut_mean_quality</span> 20 <span class="at">--length_required</span> 50 <span class="dt">\</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">--html</span> results/qc/<span class="va">${s}</span>.fastp.html <span class="at">--json</span> results/qc/<span class="va">${s}</span>.fastp.json <span class="dt">\</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>        <span class="dv">2</span><span class="op">&gt;</span> results/qc/<span class="va">${s}</span>.fastp.log</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-H</span> <span class="at">-E</span> <span class="st">'adapter trimmed|too short'</span> results/qc/<span class="pp">*</span>.log</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Questions</strong> 4. Where in the read is base quality lowest? Why is that typical for Illumina data? 5. How many reads had adapters? Why does adapter sequence appear at the 3’ end of a read at all?</p>
+</section>
+<section id="step-3-index-the-reference-and-map-the-reads" class="level2" data-number="19.6">
+<h2 data-number="19.6" class="anchored" data-anchor-id="step-3-index-the-reference-and-map-the-reads"><span class="header-section-number">19.6</span> Step 3 — Index the reference and map the reads</h2>
+<p>Job files: <code>sbatch/02_index_reference.sh</code>, <code>sbatch/03_mapping.sh</code>, <code>sbatch/04_mapping_summary.sh</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bwa_0.7.17.sif bwa index data/reference/CBF_locus.fa</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/samtools_1.19.sif samtools faidx data/reference/CBF_locus.fa</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Map, convert to BAM and sort in one pipe. No intermediate SAM file is written to disk. The <code>-R</code> option adds a read group; the <code>SM</code> tag is how the variant caller will know which reads belong to which sample.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> s <span class="kw">in</span> N1 N2 S1 S2<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="ex">singularity</span> exec containers/bwa_0.7.17.sif bwa mem <span class="at">-R</span> <span class="st">"@RG\tID:</span><span class="va">${s}</span><span class="st">\tSM:</span><span class="va">${s}</span><span class="st">\tPL:ILLUMINA"</span> data/reference/CBF_locus.fa <span class="dt">\</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>        results/trimmed/<span class="va">${s}</span>_R1.trim.fastq.gz results/trimmed/<span class="va">${s}</span>_R2.trim.fastq.gz <span class="dt">\</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>        <span class="dv">2</span><span class="op">&gt;</span> results/bam/<span class="va">${s}</span>.bwa.log <span class="dt">\</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>      <span class="kw">|</span> <span class="ex">singularity</span> exec containers/samtools_1.19.sif samtools sort <span class="at">-o</span> results/bam/<span class="va">${s}</span>.sorted.bam <span class="at">-</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="ex">singularity</span> exec containers/samtools_1.19.sif samtools index results/bam/<span class="va">${s}</span>.sorted.bam</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Inspect the result:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/samtools_1.19.sif samtools view <span class="at">-H</span> results/bam/N1.sorted.bam          <span class="co"># header</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/samtools_1.19.sif samtools view results/bam/N1.sorted.bam <span class="kw">|</span> <span class="fu">head</span> <span class="at">-3</span>   <span class="co"># first alignments</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/samtools_1.19.sif samtools flagstat results/bam/N1.sorted.bam</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/samtools_1.19.sif samtools coverage results/bam/N1.sorted.bam</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A compact summary for all samples:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> s <span class="kw">in</span> N1 N2 S1 S2<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="ex">singularity</span> exec containers/samtools_1.19.sif samtools coverage results/bam/<span class="va">${s}</span>.sorted.bam <span class="dt">\</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>      <span class="kw">|</span> <span class="fu">awk</span> <span class="at">-v</span> s=<span class="va">$s</span> <span class="st">'NR==2 {print s, "reads="$4, "breadth="$6"%", "meandepth="$7, "meanMAPQ="$9}'</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span> <span class="kw">|</span> <span class="ex">column</span> <span class="at">-t</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Questions</strong> 6. What percentage of reads mapped? What could the unmapped reads be? (Hint: extract a few with <code>samtools view -f 4</code> and think about how you would identify them.) 7. Is the mean depth what you predicted in Question 1? If not, where did the bases go?</p>
+</section>
+<section id="step-4-call-variants" class="level2" data-number="19.7">
+<h2 data-number="19.7" class="anchored" data-anchor-id="step-4-call-variants"><span class="header-section-number">19.7</span> Step 4 — Call variants</h2>
+<p>Job file: <code>sbatch/05_variant_calling.sh</code></p>
+<p><code>bcftools mpileup</code> summarises the evidence at every position; <code>bcftools call</code> decides where the samples differ from the reference. Giving all four BAM files at once produces one multi-sample VCF.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools mpileup <span class="at">-f</span> data/reference/CBF_locus.fa <span class="at">-a</span> AD,DP <span class="at">-q</span> 20 <span class="at">-Q</span> 20 <span class="dt">\</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    results/bam/<span class="pp">*</span>.sorted.bam <span class="at">-Ou</span> <span class="dt">\</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">|</span> <span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools call <span class="at">-mv</span> <span class="at">-Oz</span> <span class="at">-o</span> results/vcf/raw.vcf.gz</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools index results/vcf/raw.vcf.gz</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Look at the VCF:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools view <span class="at">-h</span> results/vcf/raw.vcf.gz <span class="kw">|</span> <span class="fu">tail</span> <span class="at">-5</span>    <span class="co"># end of the header, with the sample names</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools view <span class="at">-H</span> results/vcf/raw.vcf.gz <span class="kw">|</span> <span class="fu">head</span> <span class="at">-5</span>    <span class="co"># first records</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools view <span class="at">-H</span> results/vcf/raw.vcf.gz <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools view <span class="at">-H</span> <span class="at">-v</span> snps   results/vcf/raw.vcf.gz <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools view <span class="at">-H</span> <span class="at">-v</span> indels results/vcf/raw.vcf.gz <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Questions</strong> 8. What do <code>-q 20</code> and <code>-Q 20</code> do? What do <code>-m</code> and <code>-v</code> do in <code>bcftools call</code>? 9. How many raw variants are there? How many SNPs and how many indels?</p>
+</section>
+<section id="step-5-filter" class="level2" data-number="19.8">
+<h2 data-number="19.8" class="anchored" data-anchor-id="step-5-filter"><span class="header-section-number">19.8</span> Step 5 — Filter</h2>
+<p>Job file: <code>sbatch/06_filtering.sh</code></p>
+<p>Not every call is real. Start by looking at the distribution of the quality values:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools query <span class="at">-f</span> <span class="st">'%POS\t%QUAL\t%INFO/DP[\t%GT:%AD]\n'</span> results/vcf/raw.vcf.gz <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-k2,2g</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-20</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Look at the genotypes of the low-quality calls. <em>A. thaliana</em> is a selfing species, so natural accessions are almost completely homozygous. A heterozygous call (<code>0/1</code>) with a low alternative-allele count is far more likely to be an artefact than a real variant.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1) flag low-quality sites</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools filter <span class="at">-e</span> <span class="st">'QUAL&lt;30 || INFO/DP&lt;20'</span> <span class="at">-s</span> LowQual <span class="at">-Oz</span> <span class="at">-o</span> results/vcf/flagged.vcf.gz results/vcf/raw.vcf.gz</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2) keep PASS sites and drop sites where any sample is heterozygous</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools view <span class="at">-f</span> PASS <span class="at">-e</span> <span class="st">'GT="het"'</span> <span class="at">-Oz</span> <span class="at">-o</span> results/vcf/filtered.vcf.gz results/vcf/flagged.vcf.gz</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools index results/vcf/filtered.vcf.gz</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools stats results/vcf/filtered.vcf.gz <span class="kw">|</span> <span class="fu">grep</span> <span class="st">'^SN'</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Questions</strong> 10. How many variants were removed by each of the two filters? 11. The removed heterozygous calls cluster in three places. Print them and find the three clusters. What kind of sequence could produce clusters of low-frequency mismatches? (Remember that CBF1, CBF2 and CBF3 are themselves duplicates of each other.) 12. One of the removed heterozygous sites looks different from the others. Find it with <code>singularity exec containers/bcftools_1.19.sif bcftools query -f '%POS\t%QUAL[\t%GT:%AD]\n' -i 'GT="het"' results/vcf/flagged.vcf.gz</code> and look at the allele depths. Was it right to remove it? What does this tell you about hard filters?</p>
+</section>
+<section id="step-6-from-a-vcf-to-a-table" class="level2" data-number="19.9">
+<h2 data-number="19.9" class="anchored" data-anchor-id="step-6-from-a-vcf-to-a-table"><span class="header-section-number">19.9</span> Step 6 — From a VCF to a table</h2>
+<p>Job file: <code>sbatch/07_genotype_table.sh</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span> <span class="bu">echo</span> <span class="at">-e</span> <span class="st">"CHROM\tPOS\tREF\tALT\tQUAL\tN1\tN2\tS1\tS2"</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools query <span class="at">-f</span> <span class="st">'%CHROM\t%POS\t%REF\t%ALT\t%QUAL[\t%GT]\n'</span> results/vcf/filtered.vcf.gz</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="kw">)</span> <span class="op">&gt;</span> results/vcf/genotypes.tsv</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="ex">column</span> <span class="at">-t</span> results/vcf/genotypes.tsv <span class="kw">|</span> <span class="fu">less</span> <span class="at">-S</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>How are the variants shared between accessions?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools query <span class="at">-f</span> <span class="st">'[%GT ]\n'</span> results/vcf/filtered.vcf.gz <span class="kw">|</span> <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">uniq</span> <span class="at">-c</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-k1,1nr</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Question</strong> 13. How many variants are private to one accession? How many are shared by all four? What does a variant shared by all four samples tell you about the reference accession (Col-0)?</p>
+</section>
+<section id="step-7-find-the-variants-that-follow-the-phenotype" class="level2" data-number="19.10">
+<h2 data-number="19.10" class="anchored" data-anchor-id="step-7-find-the-variants-that-follow-the-phenotype"><span class="header-section-number">19.10</span> Step 7 — Find the variants that follow the phenotype</h2>
+<p>Job file: <code>sbatch/08_candidates.sh</code></p>
+<p>A causal variant for freezing sensitivity must be present in both sensitive accessions and absent from both tolerant ones. Samples are numbered from 0 in the order of the VCF header (N1=0, N2=1, S1=2, S2=3).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools view <span class="at">-i</span> <span class="st">'GT[0]="RR" &amp;&amp; GT[1]="RR" &amp;&amp; GT[2]="AA" &amp;&amp; GT[3]="AA"'</span> <span class="dt">\</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">-Oz</span> <span class="at">-o</span> results/vcf/candidates.vcf.gz results/vcf/filtered.vcf.gz</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools index results/vcf/candidates.vcf.gz</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools view <span class="at">-H</span> results/vcf/candidates.vcf.gz <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-f1,2,4,5,6</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The same can be done with <code>awk</code> on the table from Step 6:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span><span class="st">'\t'</span> <span class="st">'NR==1 || ($6=="0/0" &amp;&amp; $7=="0/0" &amp;&amp; $8=="1/1" &amp;&amp; $9=="1/1")'</span> results/vcf/genotypes.tsv</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="step-8-predict-the-consequence-of-each-candidate" class="level2" data-number="19.11">
+<h2 data-number="19.11" class="anchored" data-anchor-id="step-8-predict-the-consequence-of-each-candidate"><span class="header-section-number">19.11</span> Step 8 — Predict the consequence of each candidate</h2>
+<p>Job file: <code>sbatch/09_consequences.sh</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools csq <span class="at">-f</span> data/reference/CBF_locus.fa <span class="at">-g</span> data/reference/CBF_locus.gff3 <span class="at">-p</span> a <span class="dt">\</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">-Oz</span> <span class="at">-o</span> results/vcf/candidates.csq.vcf.gz results/vcf/candidates.vcf.gz</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools query <span class="at">-f</span> <span class="st">'%POS\t%REF\t%ALT\t%INFO/BCSQ\n'</span> results/vcf/candidates.csq.vcf.gz <span class="dt">\</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">|</span> <span class="fu">tr</span> <span class="st">','</span> <span class="st">'\n'</span> <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-c1-100</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <code>BCSQ</code> field reads <code>consequence|gene|transcript|biotype|strand|amino-acid change|DNA change</code>. A <code>.</code> means the variant is not inside any annotated transcript.</p>
+<p><strong>Questions</strong> 14. Make a table of the candidates: position, gene, consequence. Which one would you test first in the lab, and why? 15. What is the TAIR10 chromosome 4 coordinate of that variant? 16. Describe what happens to the protein. How long is the normal protein, and where does the mutant one end? 17. One candidate lies about 200 bp upstream of <em>CBF3/DREB1A</em>. Can you exclude it as the causal variant with these data? What experiment or additional data would help? 18. Four accessions are a very small sample. Why can’t this analysis prove causality, and how many of the candidates would you expect to remain if you sequenced 100 accessions?</p>
+</section>
+<section id="step-9-always-look-at-the-reads" class="level2" data-number="19.12">
+<h2 data-number="19.12" class="anchored" data-anchor-id="step-9-always-look-at-the-reads"><span class="header-section-number">19.12</span> Step 9 — Always look at the reads</h2>
+<p>Never trust a variant you have not seen. Open the candidate in the text alignment viewer (<code>q</code> to quit, <code>?</code> for help):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/samtools_1.19.sif samtools tview <span class="at">-p</span> CBF_locus:15900 results/bam/S1.sorted.bam data/reference/CBF_locus.fa</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/samtools_1.19.sif samtools tview <span class="at">-p</span> CBF_locus:15900 results/bam/N1.sorted.bam data/reference/CBF_locus.fa</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Or without the interactive viewer:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/samtools_1.19.sif samtools tview <span class="at">-d</span> T <span class="at">-p</span> CBF_locus:15900 results/bam/S1.sorted.bam data/reference/CBF_locus.fa <span class="kw">|</span> <span class="fu">head</span> <span class="at">-15</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="challenges" class="level2" data-number="19.13">
+<h2 data-number="19.13" class="anchored" data-anchor-id="challenges"><span class="header-section-number">19.13</span> Challenges</h2>
+<ul>
+<li><strong>A.</strong> Write the whole analysis as one script, <code>my_pipeline.sh</code>, that takes the sample names from a text file. Compare it with <code>scripts/run_all.sh</code>.</li>
+<li><strong>B.</strong> Run <code>bcftools csq</code> on all filtered variants and count the consequence types with <code>cut</code>, <code>sort</code> and <code>uniq -c</code>. Which genes carry missense variants?</li>
+<li><strong>C.</strong> Use <code>bcftools consensus</code> to build the <em>CBF2</em> sequence of S1, and translate it with <code>seqkit translate</code> (the gene is on the minus strand).</li>
+<li><strong>D.</strong> Subsample N1 to 25 % of its reads with <code>seqkit sample -p 0.25 -s 11</code> (use the same seed for R1 and R2) and repeat the calling for that sample. Which variants are lost first?</li>
+<li><strong>E.</strong> Repeat Step 5 with <code>QUAL&lt;100</code>. How many true variants do you lose? <code>answers/planted_variants.tsv</code> lists the variants that were put into the data.</li>
+</ul>
+</section>
+<section id="files-for-the-instructor" class="level2" data-number="19.14">
+<h2 data-number="19.14" class="anchored" data-anchor-id="files-for-the-instructor"><span class="header-section-number">19.14</span> Files for the instructor</h2>
+<p><code>answers/</code> contains the planted variants, the expected genotype table, the expected candidate list, and the script that simulated the reads. <code>scripts/run_all.sh</code> is the complete solution, and <code>sbatch/</code> has the same solution as one job file per step. Remove all three before giving the project to students if you want them to work blind.</p>
+<p>Expected numbers (bwa 0.7.17, samtools/bcftools 1.19, fastp 0.23.4; other versions may differ by a call or two): 93 raw variants → 82 after the quality filter → 75 after removing heterozygous sites (66 SNPs, 9 indels); 76 variants were planted; 7 candidates follow the phenotype.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopyalandı");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopyalandı");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/emrahkirdok\.github\.io\/bioinformatics\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kaydırılabilir kod","output":"Kaydırılabilir çıktı"};
+  </script>
+<nav class="page-navigation" aria-label="Sayfa">
+  <div class="nav-page nav-page-previous">
+      <a href="../03-projects/set-up-containers.html" class="pagination-link" aria-label="Downloading Containers">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Downloading Containers</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../references.html" class="pagination-link" aria-label="Kaynakça">
+        <span class="nav-page-text">Kaynakça</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Biyoinformatik Emrah Kırdök, Ph.D.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Bu kitap lisans üstü seviyede verilen İleri Biyoinformatik dersi için kaynak olarak kullanılacaktır.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
