@@ -51,6 +51,11 @@ book:
         - 02-practice/01-variant-practice.qmd
         - 02-practice/02-rnaseq-project.qmd
         - 02-practice/03-metagenomics.qmd
+    - part: "Projects"
+      chapters: 
+        - 03-projects/project-info.qmd
+        - 03-projects/set-up-containers.md
+        - 03-projects/project-01.md
       
     - references.qmd
   appendices:

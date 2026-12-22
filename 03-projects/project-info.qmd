@@ -1,0 +1,5 @@
+# Applied Projects
+
+This section contains two projects that we generated throguh the lecture. The idea comes from the course, but all the data was generated using Claude Opus. 
+
+The first project is based on Arabidopsis thaliana
