@@ -1,6 +1,6 @@
-# Project 1 — Variant calling in a plant: the cold-tolerance locus of *Arabidopsis thaliana*
+# Project 1 
 
-**Applied Bioinformatics — command-line tutorial project**
+Project Name: Variant calling in a plant: the cold-tolerance locus of *Arabidopsis thaliana*
 Time: about 2–3 hours. Compute: a cluster with Slurm and Singularity (every step is short).
 
 ## 1. The biological question
@@ -80,16 +80,15 @@ Commands such as `awk`, `sort` and `grep` are already on the system and do not n
 
 ### How to submit a job
 
-Short commands that only look at a file can be typed in the terminal. The analysis steps are
-submitted as jobs. Each step below names its job file. 
+Short commands that only look at a file can be typed in the terminal. The analysis steps are submitted as jobs. Each step below names its job file. 
 
-
-First download the script:
+Let's look at the script for the first step:
 
 ```bash
 wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/01_trimming.sh -P scripts/
 ```
 
+Plese don't forget, you need to add `#SBATCH -A egitimg24` to run the jobs using the lecture quota!
 
 Submit it like this:
 
@@ -97,18 +96,19 @@ Submit it like this:
 sbatch sbatch/01_trimming.sh
 ```
 
-If the job file is not in your copy of the project, write it yourself: copy the `#SBATCH` lines
-from `../sbatch-example.sh` without changing them, and add the commands of the step.
-
-Check your jobs, and read the messages when a job is finished:
+Always chec the status of the jobs:
 
 ```bash
 squeue -u $USER
+```
+
+Always check if you have the log output of the jobs:
+
+```bash
 ls logs
 ```
 
-Each step needs the results of the step before it. Wait until a job is finished before you
-submit the next one, and look at its `.err` file if a result is missing.
+Each step needs the results of the step before it. Wait until a job is finished before you submit the next one and look at its `.err` file if a result is missing.
 
 ## Step 1 — Look at the data before you touch it
 
@@ -151,7 +151,13 @@ awk -F'\t' -v OFS='\t' '$3=="gene" {match($9, /Name=[^;]+/); print $4, $5, $7, s
 
 ## Step 2 — Quality control and trimming
 
-Job file: `sbatch/01_trimming.sh`
+Job file: `sbatch/01_trimming.sh` Download it like this and run using sbatch command:
+
+```bash
+wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/01_trimming.sh -P scripts/
+```
+
+What does it do?
 
 ```bash
 singularity exec containers/fastp_0.23.4.sif fastp \
@@ -185,6 +191,14 @@ grep -H -E 'adapter trimmed|too short' results/qc/*.log
 5. How many reads had adapters? Why does adapter sequence appear at the 3' end of a read at all?
 
 ## Step 3 — Index the reference and map the reads
+
+Download the scripts like this:
+
+```bash
+wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/02_index_reference.sh -P scripts/
+wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/03_mapping.sh -P scripts/
+wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/04_mapping_summary.sh -P scripts/
+```
 
 Job files: `sbatch/02_index_reference.sh`, `sbatch/03_mapping.sh`, `sbatch/04_mapping_summary.sh`
 
@@ -231,6 +245,13 @@ done | column -t
 
 ## Step 4 — Call variants
 
+Download the script like this:
+
+```bash
+wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/05_variant_calling.sh -P scripts/
+```
+
+
 Job file: `sbatch/05_variant_calling.sh`
 
 `bcftools mpileup` summarises the evidence at every position; `bcftools call` decides where
@@ -259,6 +280,10 @@ singularity exec containers/bcftools_1.19.sif bcftools view -H -v indels results
 9. How many raw variants are there? How many SNPs and how many indels?
 
 ## Step 5 — Filter
+
+```bash
+wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/06_filtering.sh -P scripts/
+```
 
 Job file: `sbatch/06_filtering.sh`
 
@@ -292,6 +317,12 @@ singularity exec containers/bcftools_1.19.sif bcftools stats results/vcf/filtere
 
 ## Step 6 — From a VCF to a table
 
+Download like this:
+
+```bash
+wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/07_genotype_table.sh -P scripts/
+```
+
 Job file: `sbatch/07_genotype_table.sh`
 
 ```bash
@@ -312,6 +343,12 @@ singularity exec containers/bcftools_1.19.sif bcftools query -f '[%GT ]\n' resul
 13. How many variants are private to one accession? How many are shared by all four? What does a variant shared by all four samples tell you about the reference accession (Col-0)?
 
 ## Step 7 — Find the variants that follow the phenotype
+
+Download like this:
+
+```bash
+wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/08_candidates.sh -P scripts/
+```
 
 Job file: `sbatch/08_candidates.sh`
 
@@ -334,6 +371,12 @@ awk -F'\t' 'NR==1 || ($6=="0/0" && $7=="0/0" && $8=="1/1" && $9=="1/1")' results
 ```
 
 ## Step 8 — Predict the consequence of each candidate
+
+Download like this:
+
+```bash
+wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/09_consequences.sh -P scripts/
+```
 
 Job file: `sbatch/09_consequences.sh`
 
