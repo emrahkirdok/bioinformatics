@@ -368,7 +368,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#step-8-predict-the-consequence-of-each-candidate" id="toc-step-8-predict-the-consequence-of-each-candidate" class="nav-link" data-scroll-target="#step-8-predict-the-consequence-of-each-candidate"><span class="header-section-number">19.11</span> Step 8 — Predict the consequence of each candidate</a></li>
   <li><a href="#step-9-always-look-at-the-reads" id="toc-step-9-always-look-at-the-reads" class="nav-link" data-scroll-target="#step-9-always-look-at-the-reads"><span class="header-section-number">19.12</span> Step 9 — Always look at the reads</a></li>
   <li><a href="#challenges" id="toc-challenges" class="nav-link" data-scroll-target="#challenges"><span class="header-section-number">19.13</span> Challenges</a></li>
-  <li><a href="#files-for-the-instructor" id="toc-files-for-the-instructor" class="nav-link" data-scroll-target="#files-for-the-instructor"><span class="header-section-number">19.14</span> Files for the instructor</a></li>
   </ul>
 </nav>
     </div>
@@ -650,11 +649,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>D.</strong> Subsample N1 to 25 % of its reads with <code>seqkit sample -p 0.25 -s 11</code> (use the same seed for R1 and R2) and repeat the calling for that sample. Which variants are lost first?</li>
 <li><strong>E.</strong> Repeat Step 5 with <code>QUAL&lt;100</code>. How many true variants do you lose? <code>answers/planted_variants.tsv</code> lists the variants that were put into the data.</li>
 </ul>
-</section>
-<section id="files-for-the-instructor" class="level2" data-number="19.14">
-<h2 data-number="19.14" class="anchored" data-anchor-id="files-for-the-instructor"><span class="header-section-number">19.14</span> Files for the instructor</h2>
-<p><code>answers/</code> contains the planted variants, the expected genotype table, the expected candidate list, and the script that simulated the reads. <code>scripts/run_all.sh</code> is the complete solution, and <code>sbatch/</code> has the same solution as one job file per step. Remove all three before giving the project to students if you want them to work blind.</p>
-<p>Expected numbers (bwa 0.7.17, samtools/bcftools 1.19, fastp 0.23.4; other versions may differ by a call or two): 93 raw variants → 82 after the quality filter → 75 after removing heterozygous sites (66 SNPs, 9 indels); 76 variants were planted; 7 candidates follow the phenotype.</p>
 
 
 </section>

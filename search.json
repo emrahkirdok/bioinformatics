@@ -964,17 +964,6 @@
     ]
   },
   {
-    "objectID": "03-projects/project-01.html#files-for-the-instructor",
-    "href": "03-projects/project-01.html#files-for-the-instructor",
-    "title": "19  Project 1",
-    "section": "19.14 Files for the instructor",
-    "text": "19.14 Files for the instructor\nanswers/ contains the planted variants, the expected genotype table, the expected candidate list, and the script that simulated the reads. scripts/run_all.sh is the complete solution, and sbatch/ has the same solution as one job file per step. Remove all three before giving the project to students if you want them to work blind.\nExpected numbers (bwa 0.7.17, samtools/bcftools 1.19, fastp 0.23.4; other versions may differ by a call or two): 93 raw variants → 82 after the quality filter → 75 after removing heterozygous sites (66 SNPs, 9 indels); 76 variants were planted; 7 candidates follow the phenotype.",
-    "crumbs": [
-      "Projects",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Project 1</span>"
-    ]
-  },
-  {
     "objectID": "03-projects/project-02.html",
     "href": "03-projects/project-02.html",
     "title": "20  Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)",
