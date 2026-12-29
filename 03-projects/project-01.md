@@ -93,7 +93,7 @@ Plese don't forget, you need to add `#SBATCH -A egitimg24` to run the jobs using
 Submit it like this:
 
 ```bash
-sbatch sbatch/01_trimming.sh
+sbatch scripts/01_trimming.sh
 ```
 
 Always chec the status of the jobs:
@@ -252,7 +252,7 @@ wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/mai
 ```
 
 
-Job file: `sbatch/05_variant_calling.sh`
+Job file: `scripts/05_variant_calling.sh`
 
 `bcftools mpileup` summarises the evidence at every position; `bcftools call` decides where
 the samples differ from the reference. Giving all four BAM files at once produces one
@@ -285,7 +285,7 @@ singularity exec containers/bcftools_1.19.sif bcftools view -H -v indels results
 wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/06_filtering.sh -P scripts/
 ```
 
-Job file: `sbatch/06_filtering.sh`
+Job file: `scripts/06_filtering.sh`
 
 Not every call is real. Start by looking at the distribution of the quality values:
 
