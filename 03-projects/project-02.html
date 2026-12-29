@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="tr" xml:lang="tr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>20&nbsp; Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs) – Biyoinformatik</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../references.html" rel="next">
+<link href="../03-projects/project-01.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-04daf51db720d4d8139c5fc7133cbf19.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Sonuç yok",
+    "search-matching-documents-text": "eşleşen belgeler",
+    "search-copy-link-title": "Aramak için bağlantıyı kopyalayın",
+    "search-hide-matches-text": "Ek eşleşmeleri gizle",
+    "search-more-match-text": "bu belgede bir tane daha eşleşme",
+    "search-more-matches-text": "bu belgede daha fazla eşleşme",
+    "search-clear-button-title": "Temizle",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "İptal et",
+    "search-submit-button-title": "Gönder",
+    "search-label": "Ara"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Araç çubuğu">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Kenar çubuğunu değiştir" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Yol"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../03-projects/project-info.html">Projects</a></li><li class="breadcrumb-item"><a href="../03-projects/project-02.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Ara" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Internet sitesi">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Biyoinformatik</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/emrahkirdok/bioinformatics/" title="Kaynak Kodu" class="quarto-navigation-tool px-1" aria-label="Kaynak Kodu"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Okuyucu modunu değiştir">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Ara"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Önsöz</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../CONTRIBUTING.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Katkı Sağlama</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Derse Hazırlık</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../00-setup/01-truba.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Truba</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../00-setup/02-system.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sistem kurulumu</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../00-setup/03-command-line.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Komut satırı kullanımı</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../00-setup/04-markdown-kullanim.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Markdown Kullanımı</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Dersler</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-lectures/01-ynd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Yeni Nesil Dizileme Teknolojileri</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-lectures/02-fastq-quality-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Fastq kalite kontrol</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-lectures/04-alignment-variant-calling-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Hizalama</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-lectures/05-alignment-variant-calling-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Varyant Çağırma</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-lectures/07-rnaseq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">RNA Dizileme</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-lectures/09-rnaseq-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">RNA dizileme veri analizi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-lectures/08-metagenomics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Metagenomik</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-lectures/06-bash-scripting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bash ile betik oluşturma</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-lectures/tutorial-from-the-start.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Alignment tutorial from the start</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Pratikler</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../02-practice/01-variant-practice.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Varyant çağırma pratiği</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../02-practice/02-rnaseq-project.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">RNA Dizileme Proje Örneği</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../02-practice/03-metagenomics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Metagenomik pratik</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Projects</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../03-projects/project-info.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Applied Projects</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../03-projects/set-up-containers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Setting up the system</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../03-projects/project-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Project 1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../03-projects/project-02.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Kaynakça</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Ekler</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../10-appendices/software-used.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kullanılan Programlar</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">İçindekiler</h2>
+   
+  <ul>
+  <li><a href="#the-biological-question" id="toc-the-biological-question" class="nav-link active" data-scroll-target="#the-biological-question"><span class="header-section-number">20.1</span> 1. The biological question</a></li>
+  <li><a href="#the-data" id="toc-the-data" class="nav-link" data-scroll-target="#the-data"><span class="header-section-number">20.2</span> 2. The data</a></li>
+  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup"><span class="header-section-number">20.3</span> 3. Setup</a>
+  <ul class="collapse">
+  <li><a href="#how-to-run-a-tool" id="toc-how-to-run-a-tool" class="nav-link" data-scroll-target="#how-to-run-a-tool"><span class="header-section-number">20.3.1</span> How to run a tool</a></li>
+  <li><a href="#how-to-submit-a-job" id="toc-how-to-submit-a-job" class="nav-link" data-scroll-target="#how-to-submit-a-job"><span class="header-section-number">20.3.2</span> How to submit a job</a></li>
+  </ul></li>
+  <li><a href="#step-1-get-to-know-the-mags" id="toc-step-1-get-to-know-the-mags" class="nav-link" data-scroll-target="#step-1-get-to-know-the-mags"><span class="header-section-number">20.4</span> Step 1 — Get to know the MAGs</a></li>
+  <li><a href="#step-2-predict-genes" id="toc-step-2-predict-genes" class="nav-link" data-scroll-target="#step-2-predict-genes"><span class="header-section-number">20.5</span> Step 2 — Predict genes</a></li>
+  <li><a href="#step-3-search-for-the-marker-proteins" id="toc-step-3-search-for-the-marker-proteins" class="nav-link" data-scroll-target="#step-3-search-for-the-marker-proteins"><span class="header-section-number">20.6</span> Step 3 — Search for the marker proteins</a></li>
+  <li><a href="#step-4-one-best-hit-per-marker-per-mag" id="toc-step-4-one-best-hit-per-marker-per-mag" class="nav-link" data-scroll-target="#step-4-one-best-hit-per-marker-per-mag"><span class="header-section-number">20.7</span> Step 4 — One best hit per marker per MAG</a></li>
+  <li><a href="#step-5-collect-the-sequences-one-file-per-marker" id="toc-step-5-collect-the-sequences-one-file-per-marker" class="nav-link" data-scroll-target="#step-5-collect-the-sequences-one-file-per-marker"><span class="header-section-number">20.8</span> Step 5 — Collect the sequences, one file per marker</a></li>
+  <li><a href="#step-6-align-and-trim" id="toc-step-6-align-and-trim" class="nav-link" data-scroll-target="#step-6-align-and-trim"><span class="header-section-number">20.9</span> Step 6 — Align and trim</a></li>
+  <li><a href="#step-7-concatenate-into-a-supermatrix" id="toc-step-7-concatenate-into-a-supermatrix" class="nav-link" data-scroll-target="#step-7-concatenate-into-a-supermatrix"><span class="header-section-number">20.10</span> Step 7 — Concatenate into a supermatrix</a></li>
+  <li><a href="#step-8-infer-the-tree" id="toc-step-8-infer-the-tree" class="nav-link" data-scroll-target="#step-8-infer-the-tree"><span class="header-section-number">20.11</span> Step 8 — Infer the tree</a></li>
+  <li><a href="#step-9-root-the-tree" id="toc-step-9-root-the-tree" class="nav-link" data-scroll-target="#step-9-root-the-tree"><span class="header-section-number">20.12</span> Step 9 — Root the tree</a></li>
+  <li><a href="#step-10-reveal-the-names" id="toc-step-10-reveal-the-names" class="nav-link" data-scroll-target="#step-10-reveal-the-names"><span class="header-section-number">20.13</span> Step 10 — Reveal the names</a></li>
+  <li><a href="#challenges" id="toc-challenges" class="nav-link" data-scroll-target="#challenges"><span class="header-section-number">20.14</span> Challenges</a></li>
+  <li><a href="#files-for-the-instructor" id="toc-files-for-the-instructor" class="nav-link" data-scroll-target="#files-for-the-instructor"><span class="header-section-number">20.15</span> Files for the instructor</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Yol"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../03-projects/project-info.html">Projects</a></li><li class="breadcrumb-item"><a href="../03-projects/project-02.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Applied Bioinformatics — command-line tutorial project</strong> Time: about 3 hours. Compute: a cluster with Slurm and Singularity (every step is short).</p>
+<section id="the-biological-question" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="the-biological-question"><span class="header-section-number">20.1</span> 1. The biological question</h2>
+<p>A metagenome is sequenced, assembled into contigs, and the contigs are sorted (“binned”) into draft genomes: <strong>metagenome-assembled genomes</strong>, MAGs. A MAG has no name. The first question is always <em>what is it?</em>, and the most robust answer comes from a phylogenetic tree built from many conserved genes.</p>
+<p>You are given 14 anonymous MAGs, <code>MAG_01</code> … <code>MAG_14</code>, all recovered from <strong>human oral metagenomes</strong> (saliva, dental plaque, dental calculus). You will:</p>
+<ol type="1">
+<li>predict the genes of every MAG,</li>
+<li>find 16 universal ribosomal proteins in each of them with profile HMMs,</li>
+<li>align each protein, trim the alignments and concatenate them,</li>
+<li>infer a maximum-likelihood tree, root it and read it,</li>
+<li>compare your tree with the taxonomy that the submitters assigned.</li>
+</ol>
+<p>Using a concatenated set of ribosomal proteins is the approach of Hug et al.&nbsp;(2016) <em>Nature Microbiology</em> 1:16048, “A new view of the tree of life”; tools such as GTDB-Tk and PhyloPhlAn automate the same idea with larger marker sets. Here you do it by hand, so you see every step.</p>
+</section>
+<section id="the-data" class="level2" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="the-data"><span class="header-section-number">20.2</span> 2. The data</h2>
+<pre><code>data/
+├── mags/MAG_01.fna.gz … MAG_14.fna.gz   14 real MAGs downloaded from NCBI GenBank (complete, unmodified)
+└── markers/
+    ├── ribosomal_16.hmm                 16 Pfam profile HMMs of ribosomal proteins
+    └── marker_list.txt                  their names</code></pre>
+<p>The MAGs are real public assemblies. Their accessions, source studies and assigned taxonomy are in <code>answers/mag_metadata.tsv</code>. <strong>Do not open that file until Step 10.</strong></p>
+</section>
+<section id="setup" class="level2" data-number="20.3">
+<h2 data-number="20.3" class="anchored" data-anchor-id="setup"><span class="header-section-number">20.3</span> 3. Setup</h2>
+<p>The tools run from Singularity containers, and the steps run as Slurm jobs on the cluster. All commands are run from the project root (the directory that contains this README).</p>
+<p>Download the containers with the commands in <a href="CONTAINERS.md">CONTAINERS.md</a>. You do this only once.</p>
+<p>Create the output folders:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> logs</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> results/genomes results/proteins results/hmm results/markers results/aln results/tree</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <code>logs</code> folder must exist before you submit a job, because Slurm writes its messages there.</p>
+<section id="how-to-run-a-tool" class="level3" data-number="20.3.1">
+<h3 data-number="20.3.1" class="anchored" data-anchor-id="how-to-run-a-tool"><span class="header-section-number">20.3.1</span> How to run a tool</h3>
+<p>Every tool is started with <code>singularity exec</code>, the container, and then the command:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/seqkit_2.3.1.sif seqkit version</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Commands such as <code>awk</code>, <code>sort</code> and <code>grep</code> are already on the system and do not need a container.</p>
+</section>
+<section id="how-to-submit-a-job" class="level3" data-number="20.3.2">
+<h3 data-number="20.3.2" class="anchored" data-anchor-id="how-to-submit-a-job"><span class="header-section-number">20.3.2</span> How to submit a job</h3>
+<p>Short commands that only look at a file can be typed in the terminal. The analysis steps are submitted as jobs. Each step below names its job file. Submit it like this:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> sbatch/01_prepare_mags.sh</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If the job file is not in your copy of the project, write it yourself: copy the <code>#SBATCH</code> lines from <code>../sbatch-example.sh</code> without changing them, and add the commands of the step.</p>
+<p>Check your jobs, and read the messages when a job is finished:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">squeue</span> <span class="at">-u</span> <span class="va">$USER</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> logs</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Each step needs the results of the step before it. Wait until a job is finished before you submit the next one, and look at its <code>.err</code> file if a result is missing.</p>
+</section>
+</section>
+<section id="step-1-get-to-know-the-mags" class="level2" data-number="20.4">
+<h2 data-number="20.4" class="anchored" data-anchor-id="step-1-get-to-know-the-mags"><span class="header-section-number">20.4</span> Step 1 — Get to know the MAGs</h2>
+<p>Job file: <code>sbatch/01_prepare_mags.sh</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> data/mags/<span class="pp">*</span>.fna.gz<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">gunzip</span> <span class="at">-c</span> <span class="va">$f</span> <span class="op">&gt;</span> results/genomes/<span class="va">$(</span><span class="fu">basename</span> <span class="va">$f</span> .gz<span class="va">)</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">'&gt;'</span> results/genomes/<span class="pp">*</span>.fna</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/seqkit_2.3.1.sif seqkit stats <span class="at">-a</span> <span class="at">-T</span> results/genomes/<span class="pp">*</span>.fna <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-f1,4,5,13,16</span> <span class="kw">|</span> <span class="ex">column</span> <span class="at">-t</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Questions</strong> 1. Which MAG is the most fragmented? Which is the most contiguous? Which statistic tells you? 2. GC content ranges widely. Group the MAGs by GC content. Do you expect MAGs with similar GC to be related? Keep your guess and check it at the end.</p>
+</section>
+<section id="step-2-predict-genes" class="level2" data-number="20.5">
+<h2 data-number="20.5" class="anchored" data-anchor-id="step-2-predict-genes"><span class="header-section-number">20.5</span> Step 2 — Predict genes</h2>
+<p>Job file: <code>sbatch/02_gene_prediction.sh</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/prodigal_2.6.3.sif prodigal <span class="at">-i</span> results/genomes/MAG_01.fna <span class="at">-a</span> results/proteins/MAG_01.faa <span class="at">-p</span> single <span class="at">-q</span> <span class="at">-o</span> /dev/null</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">'&gt;'</span> results/proteins/MAG_01.faa</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-2</span> results/proteins/MAG_01.faa</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The protein names are <code>contigname_genenumber</code>. Now all of them:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> results/genomes/<span class="pp">*</span>.fna<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">m</span><span class="op">=</span><span class="va">$(</span><span class="fu">basename</span> <span class="va">$f</span> .fna<span class="va">)</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">singularity</span> exec containers/prodigal_2.6.3.sif prodigal <span class="at">-i</span> <span class="va">$f</span> <span class="at">-a</span> results/proteins/<span class="va">$m</span>.faa <span class="at">-p</span> single <span class="at">-q</span> <span class="at">-o</span> /dev/null</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">'&gt;'</span> results/proteins/<span class="pp">*</span>.faa</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Question</strong> 3. Roughly how many genes per megabase do you find? Is this what you expect for prokaryotes?</p>
+</section>
+<section id="step-3-search-for-the-marker-proteins" class="level2" data-number="20.6">
+<h2 data-number="20.6" class="anchored" data-anchor-id="step-3-search-for-the-marker-proteins"><span class="header-section-number">20.6</span> Step 3 — Search for the marker proteins</h2>
+<p>Job file: <code>sbatch/03_marker_search.sh</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> data/markers/marker_list.txt</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-E</span> <span class="st">'^(NAME|ACC|LENG|GA)'</span> data/markers/ribosomal_16.hmm <span class="kw">|</span> <span class="fu">head</span> <span class="at">-8</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> results/proteins/<span class="pp">*</span>.faa<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">m</span><span class="op">=</span><span class="va">$(</span><span class="fu">basename</span> <span class="va">$f</span> .faa<span class="va">)</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="ex">singularity</span> exec containers/hmmer_3.4.sif hmmsearch <span class="at">--cut_ga</span> <span class="at">--tblout</span> results/hmm/<span class="va">$m</span>.tbl data/markers/ribosomal_16.hmm <span class="va">$f</span> <span class="op">&gt;</span> /dev/null</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-v</span> <span class="st">'^#'</span> results/hmm/MAG_01.tbl <span class="kw">|</span> <span class="fu">awk</span> <span class="st">'{print $3, $1, $5, $6}'</span> <span class="kw">|</span> <span class="ex">column</span> <span class="at">-t</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Columns printed: marker, protein, E-value, bit score. <code>--cut_ga</code> uses the curated “gathering” threshold stored in each Pfam model instead of an arbitrary E-value.</p>
+</section>
+<section id="step-4-one-best-hit-per-marker-per-mag" class="level2" data-number="20.7">
+<h2 data-number="20.7" class="anchored" data-anchor-id="step-4-one-best-hit-per-marker-per-mag"><span class="header-section-number">20.7</span> Step 4 — One best hit per marker per MAG</h2>
+<p>Job files: <code>sbatch/04_best_hits.sh</code>, <code>sbatch/05_marker_counts.sh</code></p>
+<p>A marker can hit more than one protein in a genome. Look at <code>Ribosomal_L1</code> in <code>MAG_03</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-v</span> <span class="st">'^#'</span> results/hmm/MAG_03.tbl <span class="kw">|</span> <span class="fu">awk</span> <span class="st">'$3=="Ribosomal_L1" {print $1, $5, $6}'</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We keep only the best-scoring protein. The trick: sort by MAG, marker and descending score, then keep the first line of each (MAG, marker) pair.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> results/hmm/<span class="pp">*</span>.tbl<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">m</span><span class="op">=</span><span class="va">$(</span><span class="fu">basename</span> <span class="va">$t</span> .tbl<span class="va">)</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">grep</span> <span class="at">-v</span> <span class="st">'^#'</span> <span class="va">$t</span> <span class="kw">|</span> <span class="fu">awk</span> <span class="at">-v</span> m=<span class="va">$m</span> <span class="st">'{print m"\t"$3"\t"$1"\t"$6}'</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-k1,1</span> <span class="at">-k2,2</span> <span class="at">-k4,4gr</span> <span class="kw">|</span> <span class="fu">awk</span> <span class="st">'!seen[$1,$2]++'</span> <span class="op">&gt;</span> results/best_hits.tsv</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> results/best_hits.tsv</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Count the markers per MAG:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span> <span class="bu">echo</span> <span class="at">-e</span> <span class="st">"MAG\tn_markers"</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> f <span class="kw">in</span> results/genomes/<span class="pp">*</span>.fna<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>      <span class="va">m</span><span class="op">=</span><span class="va">$(</span><span class="fu">basename</span> <span class="va">$f</span> .fna<span class="va">)</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>      <span class="bu">echo</span> <span class="at">-e</span> <span class="st">"</span><span class="va">$m</span><span class="st">\t</span><span class="va">$(</span><span class="fu">awk</span> <span class="at">-v</span> m=<span class="va">$m</span> <span class="st">'$1==m'</span> results/best_hits.tsv <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">done</span> <span class="kw">)</span> <span class="op">&gt;</span> results/marker_counts.tsv</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/marker_counts.tsv</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Questions</strong> 4. Which markers are missing from which MAGs? (Hint: <code>cut -f2 results/best_hits.tsv | sort | uniq -c</code>.) 5. One MAG has no marker at all, although it has more than 1,600 predicted genes. Look at its assembly statistics from Step 1. Why are ribosomal protein genes (and rRNA genes) so often missing from MAGs? What does this mean for a tree-based classification of that MAG? 6. Explain what <code>awk '!seen[$1,$2]++'</code> does.</p>
+<p>MAGs with too few markers cannot be placed reliably. Keep those with at least 8:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="st">'NR&gt;1 &amp;&amp; $2&gt;=8 {print $1}'</span> results/marker_counts.tsv <span class="op">&gt;</span> results/mags_kept.txt</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/mags_kept.txt</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="step-5-collect-the-sequences-one-file-per-marker" class="level2" data-number="20.8">
+<h2 data-number="20.8" class="anchored" data-anchor-id="step-5-collect-the-sequences-one-file-per-marker"><span class="header-section-number">20.8</span> Step 5 — Collect the sequences, one file per marker</h2>
+<p>Job file: <code>sbatch/06_marker_sequences.sh</code></p>
+<p>For the tree, every sequence must carry the name of its MAG, not of its protein.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="va">$(</span><span class="fu">cat</span> data/markers/marker_list.txt<span class="va">)</span><span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">:</span> <span class="op">&gt;</span> results/markers/<span class="va">$k</span>.faa                  <span class="co"># create / empty the file</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> m <span class="kw">in</span> <span class="va">$(</span><span class="fu">cat</span> results/mags_kept.txt<span class="va">)</span><span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">p</span><span class="op">=</span><span class="va">$(</span><span class="fu">awk</span> <span class="at">-v</span> m=<span class="va">$m</span> <span class="at">-v</span> k=<span class="va">$k</span> <span class="st">'$1==m &amp;&amp; $2==k {print $3}'</span> results/best_hits.tsv<span class="va">)</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">[</span> <span class="ot">-n</span> <span class="st">"</span><span class="va">$p</span><span class="st">"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>            <span class="ex">singularity</span> exec containers/seqkit_2.3.1.sif seqkit grep <span class="at">-p</span> <span class="st">"</span><span class="va">$p</span><span class="st">"</span> results/proteins/<span class="va">$m</span>.faa <span class="dt">\</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>              <span class="kw">|</span> <span class="ex">singularity</span> exec containers/seqkit_2.3.1.sif seqkit replace <span class="at">-p</span> <span class="st">'.+'</span> <span class="at">-r</span> <span class="st">"</span><span class="va">$m</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>              <span class="kw">|</span> <span class="fu">sed</span> <span class="st">'s/\*$//'</span> <span class="op">&gt;&gt;</span> results/markers/<span class="va">$k</span>.faa</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">fi</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">done</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">'&gt;'</span> results/markers/<span class="pp">*</span>.faa</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="step-6-align-and-trim" class="level2" data-number="20.9">
+<h2 data-number="20.9" class="anchored" data-anchor-id="step-6-align-and-trim"><span class="header-section-number">20.9</span> Step 6 — Align and trim</h2>
+<p>Job file: <code>sbatch/07_align_and_trim.sh</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="va">$(</span><span class="fu">cat</span> data/markers/marker_list.txt<span class="va">)</span><span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="ex">singularity</span> exec containers/mafft_7.505.sif mafft <span class="at">--auto</span> <span class="at">--quiet</span> results/markers/<span class="va">$k</span>.faa <span class="op">&gt;</span> results/aln/<span class="va">$k</span>.aln.faa</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">singularity</span> exec containers/trimal_1.5.0.sif trimal <span class="at">-in</span> results/aln/<span class="va">$k</span>.aln.faa <span class="at">-out</span> results/aln/<span class="va">$k</span>.trim.faa <span class="at">-gappyout</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sed</span> <span class="at">-i</span> <span class="st">'s/ .*//'</span> results/aln/<span class="va">$k</span>.trim.faa     <span class="co"># trimal adds the length to the header; remove it</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/seqkit_2.3.1.sif seqkit stats results/aln/<span class="pp">*</span>.aln.faa <span class="kw">|</span> <span class="ex">column</span> <span class="at">-t</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/seqkit_2.3.1.sif seqkit stats results/aln/<span class="pp">*</span>.trim.faa <span class="kw">|</span> <span class="ex">column</span> <span class="at">-t</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Look at one alignment in the terminal:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/seqkit_2.3.1.sif seqkit fx2tab results/aln/Ribosomal_S19.trim.faa <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-f1,2</span> <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-c1-110</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Questions</strong> 7. How many columns did trimming remove from each alignment? Why remove columns at all? 8. Which MAG looks most different from the others in the S19 alignment?</p>
+</section>
+<section id="step-7-concatenate-into-a-supermatrix" class="level2" data-number="20.10">
+<h2 data-number="20.10" class="anchored" data-anchor-id="step-7-concatenate-into-a-supermatrix"><span class="header-section-number">20.10</span> Step 7 — Concatenate into a supermatrix</h2>
+<p>Job file: <code>sbatch/08_concatenate.sh</code></p>
+<p>Every MAG gets one long sequence: marker 1 + marker 2 + … + marker 16. When a MAG lacks a marker, it gets gaps (<code>-</code>) of the right length. First put everything into one long table (marker, MAG, aligned sequence), then let <code>awk</code> build the matrix.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="va">$(</span><span class="fu">cat</span> data/markers/marker_list.txt<span class="va">)</span><span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="ex">singularity</span> exec containers/seqkit_2.3.1.sif seqkit fx2tab results/aln/<span class="va">$k</span>.trim.faa <span class="kw">|</span> <span class="fu">awk</span> <span class="at">-v</span> k=<span class="va">$k</span> <span class="st">'{print k"\t"$1"\t"$2}'</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span> <span class="op">&gt;</span> results/aln/all_markers.tsv</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span><span class="st">'\t'</span> <span class="st">'</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="st">    NR==FNR { mags[++n]=$1; next }                       # 1st file: list of MAGs</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="st">    { seq[$1,$2]=$3; len[$1]=length($3)                  # 2nd file: the long table</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="st">      if (!($1 in seen)) { seen[$1]; order[++nk]=$1 } }</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="st">    END {</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="st">      for (i=1; i&lt;=n; i++) {</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="st">        s=""</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="st">        for (j=1; j&lt;=nk; j++) {</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a><span class="st">          k=order[j]</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a><span class="st">          if ((k,mags[i]) in seq) s = s seq[k,mags[i]]</span></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a><span class="st">          else { g=sprintf("%*s", len[k], ""); gsub(/ /,"-",g); s = s g }</span></span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a><span class="st">        }</span></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a><span class="st">        print "&gt;" mags[i] "\n" s</span></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a><span class="st">      }</span></span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a><span class="st">    }'</span> results/mags_kept.txt results/aln/all_markers.tsv <span class="op">&gt;</span> results/aln/concatenated.faa</span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/seqkit_2.3.1.sif seqkit stats results/aln/concatenated.faa</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Questions</strong> 9. How long is the supermatrix? Check that it equals the sum of the 16 trimmed alignment lengths, using one command line. 10. What fraction of each MAG’s row is gaps? (Hint: <code>seqkit fx2tab -n -B -</code> reports the percentage of a given character.)</p>
+</section>
+<section id="step-8-infer-the-tree" class="level2" data-number="20.11">
+<h2 data-number="20.11" class="anchored" data-anchor-id="step-8-infer-the-tree"><span class="header-section-number">20.11</span> Step 8 — Infer the tree</h2>
+<p>Job file: <code>sbatch/09_tree.sh</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/fasttree_2.1.11.sif FastTree <span class="at">-lg</span> <span class="at">-gamma</span> results/aln/concatenated.faa <span class="op">&gt;</span> results/tree/mags.fasttree.nwk</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/tree/mags.fasttree.nwk</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/newick_utils_1.6.sif nw_display results/tree/mags.fasttree.nwk</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The Newick file is the tree; the numbers after the closing brackets are local support values (0–1), the numbers after the colons are branch lengths in substitutions per site. (<code>nw_display</code> shows underscores as spaces.)</p>
+</section>
+<section id="step-9-root-the-tree" class="level2" data-number="20.12">
+<h2 data-number="20.12" class="anchored" data-anchor-id="step-9-root-the-tree"><span class="header-section-number">20.12</span> Step 9 — Root the tree</h2>
+<p>The job of Step 8, <code>sbatch/09_tree.sh</code>, also roots the tree. The commands below show how it is done.</p>
+<p>FastTree’s output is unrooted; the drawing just starts somewhere. One leaf sits on a very long branch, far from everything else. Find it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/newick_utils_1.6.sif nw_distance <span class="at">-n</span> <span class="at">-m</span> p results/tree/mags.fasttree.nwk <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-k2,2gr</span> <span class="kw">|</span> <span class="fu">head</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Go back to its S19 alignment row, its GC content, and its <code>hmmsearch</code> scores. This MAG is not a bacterium. An archaeon among bacteria is a natural <strong>outgroup</strong>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/newick_utils_1.6.sif nw_reroot results/tree/mags.fasttree.nwk MAG_12 <span class="op">&gt;</span> results/tree/mags.rooted.nwk</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/newick_utils_1.6.sif nw_display results/tree/mags.rooted.nwk</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Questions</strong> 11. Which groups of MAGs have strong support (≥ 0.95)? Which branches are poorly supported, and where in the tree are they — near the tips or deep? 12. Propose how many phyla are present, based only on the tree.</p>
+</section>
+<section id="step-10-reveal-the-names" class="level2" data-number="20.13">
+<h2 data-number="20.13" class="anchored" data-anchor-id="step-10-reveal-the-names"><span class="header-section-number">20.13</span> Step 10 — Reveal the names</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">column</span> <span class="at">-t</span> <span class="at">-s</span> <span class="st">$'</span><span class="dt">\t</span><span class="st">'</span> answers/mag_metadata.tsv <span class="kw">|</span> <span class="fu">less</span> <span class="at">-S</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/newick_utils_1.6.sif nw_rename results/tree/mags.rooted.nwk answers/leaf_names.tsv <span class="kw">|</span> <span class="ex">singularity</span> exec containers/newick_utils_1.6.sif nw_display <span class="at">-w</span> 110 <span class="at">-</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Questions</strong> 13. Does every well-supported clade correspond to one phylum? List the clades and their phyla. 14. <em>Porphyromonas gingivalis</em>, <em>Tannerella forsythia</em> and <em>Treponema denticola</em> form the “red complex” of periodontal disease. Are they a clade? What does that tell you about the difference between an ecological group and a phylogenetic group? 15. Was your GC-content guess from Question 2 right? Find one pair of MAGs with similar GC that are unrelated, and one related pair with different GC. 16. The relationships <em>between</em> phyla have low support. Give two reasons why 2,485 amino-acid positions from 13 genomes cannot resolve them. 17. <code>MAG_14</code> was labelled by its submitter but could not enter our tree. Suggest two other ways to check its identity from the command line.</p>
+</section>
+<section id="challenges" class="level2" data-number="20.14">
+<h2 data-number="20.14" class="anchored" data-anchor-id="challenges"><span class="header-section-number">20.14</span> Challenges</h2>
+<ul>
+<li><strong>A.</strong> Change the threshold in Step 4 from 8 to 16 markers (complete data only) and rebuild the tree. Does the topology change?</li>
+<li><strong>B.</strong> Build 16 single-gene trees in a loop and compare them with the concatenated tree using <code>nw_topology</code> and <code>diff</code>. Which markers disagree, and why is a single short protein a weak marker?</li>
+<li><strong>C.</strong> Use the IQ-TREE container from <code>CONTAINERS.md</code>: <code>singularity exec containers/iqtree_2.3.6.sif iqtree2 -s results/aln/concatenated.faa -m MFP -B 1000</code>. Compare the ultrafast bootstrap values with FastTree’s local supports.</li>
+<li><strong>D.</strong> Download two reference genomes of your choice from NCBI (for example an <em>Escherichia coli</em> and a <em>Bacillus subtilis</em>), add them to <code>results/genomes/</code> and rerun everything. This is where your loop-based scripts pay off.</li>
+<li><strong>E.</strong> Write the whole analysis as one script and compare it with <code>scripts/run_all.sh</code>.</li>
+</ul>
+</section>
+<section id="files-for-the-instructor" class="level2" data-number="20.15">
+<h2 data-number="20.15" class="anchored" data-anchor-id="files-for-the-instructor"><span class="header-section-number">20.15</span> Files for the instructor</h2>
+<p><code>answers/</code> contains the MAG metadata (accession, organism, phylum, BioProject, source, CheckM values), a leaf-renaming table, the expected marker counts and the expected rooted tree. <code>scripts/run_all.sh</code> is the complete solution, and <code>sbatch/</code> has the same solution as one job file per step. Remove <code>scripts/</code> and <code>sbatch/</code> before giving the project to students if you want them to write the pipeline themselves; they need <code>answers/</code> only from Step 10.</p>
+<p>Tested with Prodigal 2.6.3, HMMER 3.4, MAFFT 7.505, trimAl 1.5, FastTree 2.1.11, seqkit 2.3 and newick_utils 1.6. Support values and branch lengths can differ slightly between versions; the supported clades should not.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopyalandı");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopyalandı");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/emrahkirdok\.github\.io\/bioinformatics\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kaydırılabilir kod","output":"Kaydırılabilir çıktı"};
+  </script>
+<nav class="page-navigation" aria-label="Sayfa">
+  <div class="nav-page nav-page-previous">
+      <a href="../03-projects/project-01.html" class="pagination-link" aria-label="Project 1">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Project 1</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../references.html" class="pagination-link" aria-label="Kaynakça">
+        <span class="nav-page-text">Kaynakça</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Biyoinformatik Emrah Kırdök, Ph.D.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Bu kitap lisans üstü seviyede verilen İleri Biyoinformatik dersi için kaynak olarak kullanılacaktır.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

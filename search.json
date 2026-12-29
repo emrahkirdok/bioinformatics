@@ -975,6 +975,182 @@
     ]
   },
   {
+    "objectID": "03-projects/project-02.html",
+    "href": "03-projects/project-02.html",
+    "title": "20  Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)",
+    "section": "",
+    "text": "20.1 1. The biological question\nApplied Bioinformatics — command-line tutorial project Time: about 3 hours. Compute: a cluster with Slurm and Singularity (every step is short).\nA metagenome is sequenced, assembled into contigs, and the contigs are sorted (“binned”) into draft genomes: metagenome-assembled genomes, MAGs. A MAG has no name. The first question is always what is it?, and the most robust answer comes from a phylogenetic tree built from many conserved genes.\nYou are given 14 anonymous MAGs, MAG_01 … MAG_14, all recovered from human oral metagenomes (saliva, dental plaque, dental calculus). You will:\nUsing a concatenated set of ribosomal proteins is the approach of Hug et al. (2016) Nature Microbiology 1:16048, “A new view of the tree of life”; tools such as GTDB-Tk and PhyloPhlAn automate the same idea with larger marker sets. Here you do it by hand, so you see every step.",
+    "crumbs": [
+      "Projects",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)</span>"
+    ]
+  },
+  {
+    "objectID": "03-projects/project-02.html#the-biological-question",
+    "href": "03-projects/project-02.html#the-biological-question",
+    "title": "20  Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)",
+    "section": "",
+    "text": "predict the genes of every MAG,\nfind 16 universal ribosomal proteins in each of them with profile HMMs,\nalign each protein, trim the alignments and concatenate them,\ninfer a maximum-likelihood tree, root it and read it,\ncompare your tree with the taxonomy that the submitters assigned.",
+    "crumbs": [
+      "Projects",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)</span>"
+    ]
+  },
+  {
+    "objectID": "03-projects/project-02.html#the-data",
+    "href": "03-projects/project-02.html#the-data",
+    "title": "20  Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)",
+    "section": "20.2 2. The data",
+    "text": "20.2 2. The data\ndata/\n├── mags/MAG_01.fna.gz … MAG_14.fna.gz   14 real MAGs downloaded from NCBI GenBank (complete, unmodified)\n└── markers/\n    ├── ribosomal_16.hmm                 16 Pfam profile HMMs of ribosomal proteins\n    └── marker_list.txt                  their names\nThe MAGs are real public assemblies. Their accessions, source studies and assigned taxonomy are in answers/mag_metadata.tsv. Do not open that file until Step 10.",
+    "crumbs": [
+      "Projects",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)</span>"
+    ]
+  },
+  {
+    "objectID": "03-projects/project-02.html#setup",
+    "href": "03-projects/project-02.html#setup",
+    "title": "20  Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)",
+    "section": "20.3 3. Setup",
+    "text": "20.3 3. Setup\nThe tools run from Singularity containers, and the steps run as Slurm jobs on the cluster. All commands are run from the project root (the directory that contains this README).\nDownload the containers with the commands in CONTAINERS.md. You do this only once.\nCreate the output folders:\nmkdir -p logs\nmkdir -p results/genomes results/proteins results/hmm results/markers results/aln results/tree\nThe logs folder must exist before you submit a job, because Slurm writes its messages there.\n\n20.3.1 How to run a tool\nEvery tool is started with singularity exec, the container, and then the command:\nsingularity exec containers/seqkit_2.3.1.sif seqkit version\nCommands such as awk, sort and grep are already on the system and do not need a container.\n\n\n20.3.2 How to submit a job\nShort commands that only look at a file can be typed in the terminal. The analysis steps are submitted as jobs. Each step below names its job file. Submit it like this:\nsbatch sbatch/01_prepare_mags.sh\nIf the job file is not in your copy of the project, write it yourself: copy the #SBATCH lines from ../sbatch-example.sh without changing them, and add the commands of the step.\nCheck your jobs, and read the messages when a job is finished:\nsqueue -u $USER\nls logs\nEach step needs the results of the step before it. Wait until a job is finished before you submit the next one, and look at its .err file if a result is missing.",
+    "crumbs": [
+      "Projects",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)</span>"
+    ]
+  },
+  {
+    "objectID": "03-projects/project-02.html#step-1-get-to-know-the-mags",
+    "href": "03-projects/project-02.html#step-1-get-to-know-the-mags",
+    "title": "20  Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)",
+    "section": "20.4 Step 1 — Get to know the MAGs",
+    "text": "20.4 Step 1 — Get to know the MAGs\nJob file: sbatch/01_prepare_mags.sh\nfor f in data/mags/*.fna.gz; do\n    gunzip -c $f &gt; results/genomes/$(basename $f .gz)\ndone\n\ngrep -c '&gt;' results/genomes/*.fna\nsingularity exec containers/seqkit_2.3.1.sif seqkit stats -a -T results/genomes/*.fna | cut -f1,4,5,13,16 | column -t\nQuestions 1. Which MAG is the most fragmented? Which is the most contiguous? Which statistic tells you? 2. GC content ranges widely. Group the MAGs by GC content. Do you expect MAGs with similar GC to be related? Keep your guess and check it at the end.",
+    "crumbs": [
+      "Projects",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)</span>"
+    ]
+  },
+  {
+    "objectID": "03-projects/project-02.html#step-2-predict-genes",
+    "href": "03-projects/project-02.html#step-2-predict-genes",
+    "title": "20  Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)",
+    "section": "20.5 Step 2 — Predict genes",
+    "text": "20.5 Step 2 — Predict genes\nJob file: sbatch/02_gene_prediction.sh\nsingularity exec containers/prodigal_2.6.3.sif prodigal -i results/genomes/MAG_01.fna -a results/proteins/MAG_01.faa -p single -q -o /dev/null\ngrep -c '&gt;' results/proteins/MAG_01.faa\nhead -2 results/proteins/MAG_01.faa\nThe protein names are contigname_genenumber. Now all of them:\nfor f in results/genomes/*.fna; do\n    m=$(basename $f .fna)\n    singularity exec containers/prodigal_2.6.3.sif prodigal -i $f -a results/proteins/$m.faa -p single -q -o /dev/null\ndone\n\ngrep -c '&gt;' results/proteins/*.faa\nQuestion 3. Roughly how many genes per megabase do you find? Is this what you expect for prokaryotes?",
+    "crumbs": [
+      "Projects",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)</span>"
+    ]
+  },
+  {
+    "objectID": "03-projects/project-02.html#step-3-search-for-the-marker-proteins",
+    "href": "03-projects/project-02.html#step-3-search-for-the-marker-proteins",
+    "title": "20  Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)",
+    "section": "20.6 Step 3 — Search for the marker proteins",
+    "text": "20.6 Step 3 — Search for the marker proteins\nJob file: sbatch/03_marker_search.sh\ncat data/markers/marker_list.txt\ngrep -E '^(NAME|ACC|LENG|GA)' data/markers/ribosomal_16.hmm | head -8\n\nfor f in results/proteins/*.faa; do\n    m=$(basename $f .faa)\n    singularity exec containers/hmmer_3.4.sif hmmsearch --cut_ga --tblout results/hmm/$m.tbl data/markers/ribosomal_16.hmm $f &gt; /dev/null\ndone\n\ngrep -v '^#' results/hmm/MAG_01.tbl | awk '{print $3, $1, $5, $6}' | column -t\nColumns printed: marker, protein, E-value, bit score. --cut_ga uses the curated “gathering” threshold stored in each Pfam model instead of an arbitrary E-value.",
+    "crumbs": [
+      "Projects",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)</span>"
+    ]
+  },
+  {
+    "objectID": "03-projects/project-02.html#step-4-one-best-hit-per-marker-per-mag",
+    "href": "03-projects/project-02.html#step-4-one-best-hit-per-marker-per-mag",
+    "title": "20  Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)",
+    "section": "20.7 Step 4 — One best hit per marker per MAG",
+    "text": "20.7 Step 4 — One best hit per marker per MAG\nJob files: sbatch/04_best_hits.sh, sbatch/05_marker_counts.sh\nA marker can hit more than one protein in a genome. Look at Ribosomal_L1 in MAG_03:\ngrep -v '^#' results/hmm/MAG_03.tbl | awk '$3==\"Ribosomal_L1\" {print $1, $5, $6}'\nWe keep only the best-scoring protein. The trick: sort by MAG, marker and descending score, then keep the first line of each (MAG, marker) pair.\nfor t in results/hmm/*.tbl; do\n    m=$(basename $t .tbl)\n    grep -v '^#' $t | awk -v m=$m '{print m\"\\t\"$3\"\\t\"$1\"\\t\"$6}'\ndone | sort -k1,1 -k2,2 -k4,4gr | awk '!seen[$1,$2]++' &gt; results/best_hits.tsv\n\nhead results/best_hits.tsv\nCount the markers per MAG:\n( echo -e \"MAG\\tn_markers\"\n  for f in results/genomes/*.fna; do\n      m=$(basename $f .fna)\n      echo -e \"$m\\t$(awk -v m=$m '$1==m' results/best_hits.tsv | wc -l)\"\n  done ) &gt; results/marker_counts.tsv\n\ncat results/marker_counts.tsv\nQuestions 4. Which markers are missing from which MAGs? (Hint: cut -f2 results/best_hits.tsv | sort | uniq -c.) 5. One MAG has no marker at all, although it has more than 1,600 predicted genes. Look at its assembly statistics from Step 1. Why are ribosomal protein genes (and rRNA genes) so often missing from MAGs? What does this mean for a tree-based classification of that MAG? 6. Explain what awk '!seen[$1,$2]++' does.\nMAGs with too few markers cannot be placed reliably. Keep those with at least 8:\nawk 'NR&gt;1 && $2&gt;=8 {print $1}' results/marker_counts.tsv &gt; results/mags_kept.txt\ncat results/mags_kept.txt",
+    "crumbs": [
+      "Projects",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)</span>"
+    ]
+  },
+  {
+    "objectID": "03-projects/project-02.html#step-5-collect-the-sequences-one-file-per-marker",
+    "href": "03-projects/project-02.html#step-5-collect-the-sequences-one-file-per-marker",
+    "title": "20  Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)",
+    "section": "20.8 Step 5 — Collect the sequences, one file per marker",
+    "text": "20.8 Step 5 — Collect the sequences, one file per marker\nJob file: sbatch/06_marker_sequences.sh\nFor the tree, every sequence must carry the name of its MAG, not of its protein.\nfor k in $(cat data/markers/marker_list.txt); do\n    : &gt; results/markers/$k.faa                  # create / empty the file\n    for m in $(cat results/mags_kept.txt); do\n        p=$(awk -v m=$m -v k=$k '$1==m && $2==k {print $3}' results/best_hits.tsv)\n        if [ -n \"$p\" ]; then\n            singularity exec containers/seqkit_2.3.1.sif seqkit grep -p \"$p\" results/proteins/$m.faa \\\n              | singularity exec containers/seqkit_2.3.1.sif seqkit replace -p '.+' -r \"$m\" \\\n              | sed 's/\\*$//' &gt;&gt; results/markers/$k.faa\n        fi\n    done\ndone\n\ngrep -c '&gt;' results/markers/*.faa",
+    "crumbs": [
+      "Projects",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)</span>"
+    ]
+  },
+  {
+    "objectID": "03-projects/project-02.html#step-6-align-and-trim",
+    "href": "03-projects/project-02.html#step-6-align-and-trim",
+    "title": "20  Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)",
+    "section": "20.9 Step 6 — Align and trim",
+    "text": "20.9 Step 6 — Align and trim\nJob file: sbatch/07_align_and_trim.sh\nfor k in $(cat data/markers/marker_list.txt); do\n    singularity exec containers/mafft_7.505.sif mafft --auto --quiet results/markers/$k.faa &gt; results/aln/$k.aln.faa\n    singularity exec containers/trimal_1.5.0.sif trimal -in results/aln/$k.aln.faa -out results/aln/$k.trim.faa -gappyout\n    sed -i 's/ .*//' results/aln/$k.trim.faa     # trimal adds the length to the header; remove it\ndone\n\nsingularity exec containers/seqkit_2.3.1.sif seqkit stats results/aln/*.aln.faa | column -t\nsingularity exec containers/seqkit_2.3.1.sif seqkit stats results/aln/*.trim.faa | column -t\nLook at one alignment in the terminal:\nsingularity exec containers/seqkit_2.3.1.sif seqkit fx2tab results/aln/Ribosomal_S19.trim.faa | cut -f1,2 | cut -c1-110\nQuestions 7. How many columns did trimming remove from each alignment? Why remove columns at all? 8. Which MAG looks most different from the others in the S19 alignment?",
+    "crumbs": [
+      "Projects",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)</span>"
+    ]
+  },
+  {
+    "objectID": "03-projects/project-02.html#step-7-concatenate-into-a-supermatrix",
+    "href": "03-projects/project-02.html#step-7-concatenate-into-a-supermatrix",
+    "title": "20  Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)",
+    "section": "20.10 Step 7 — Concatenate into a supermatrix",
+    "text": "20.10 Step 7 — Concatenate into a supermatrix\nJob file: sbatch/08_concatenate.sh\nEvery MAG gets one long sequence: marker 1 + marker 2 + … + marker 16. When a MAG lacks a marker, it gets gaps (-) of the right length. First put everything into one long table (marker, MAG, aligned sequence), then let awk build the matrix.\nfor k in $(cat data/markers/marker_list.txt); do\n    singularity exec containers/seqkit_2.3.1.sif seqkit fx2tab results/aln/$k.trim.faa | awk -v k=$k '{print k\"\\t\"$1\"\\t\"$2}'\ndone &gt; results/aln/all_markers.tsv\n\nawk -F'\\t' '\n    NR==FNR { mags[++n]=$1; next }                       # 1st file: list of MAGs\n    { seq[$1,$2]=$3; len[$1]=length($3)                  # 2nd file: the long table\n      if (!($1 in seen)) { seen[$1]; order[++nk]=$1 } }\n    END {\n      for (i=1; i&lt;=n; i++) {\n        s=\"\"\n        for (j=1; j&lt;=nk; j++) {\n          k=order[j]\n          if ((k,mags[i]) in seq) s = s seq[k,mags[i]]\n          else { g=sprintf(\"%*s\", len[k], \"\"); gsub(/ /,\"-\",g); s = s g }\n        }\n        print \"&gt;\" mags[i] \"\\n\" s\n      }\n    }' results/mags_kept.txt results/aln/all_markers.tsv &gt; results/aln/concatenated.faa\n\nsingularity exec containers/seqkit_2.3.1.sif seqkit stats results/aln/concatenated.faa\nQuestions 9. How long is the supermatrix? Check that it equals the sum of the 16 trimmed alignment lengths, using one command line. 10. What fraction of each MAG’s row is gaps? (Hint: seqkit fx2tab -n -B - reports the percentage of a given character.)",
+    "crumbs": [
+      "Projects",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)</span>"
+    ]
+  },
+  {
+    "objectID": "03-projects/project-02.html#step-8-infer-the-tree",
+    "href": "03-projects/project-02.html#step-8-infer-the-tree",
+    "title": "20  Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)",
+    "section": "20.11 Step 8 — Infer the tree",
+    "text": "20.11 Step 8 — Infer the tree\nJob file: sbatch/09_tree.sh\nsingularity exec containers/fasttree_2.1.11.sif FastTree -lg -gamma results/aln/concatenated.faa &gt; results/tree/mags.fasttree.nwk\ncat results/tree/mags.fasttree.nwk\nsingularity exec containers/newick_utils_1.6.sif nw_display results/tree/mags.fasttree.nwk\nThe Newick file is the tree; the numbers after the closing brackets are local support values (0–1), the numbers after the colons are branch lengths in substitutions per site. (nw_display shows underscores as spaces.)",
+    "crumbs": [
+      "Projects",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)</span>"
+    ]
+  },
+  {
+    "objectID": "03-projects/project-02.html#step-9-root-the-tree",
+    "href": "03-projects/project-02.html#step-9-root-the-tree",
+    "title": "20  Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)",
+    "section": "20.12 Step 9 — Root the tree",
+    "text": "20.12 Step 9 — Root the tree\nThe job of Step 8, sbatch/09_tree.sh, also roots the tree. The commands below show how it is done.\nFastTree’s output is unrooted; the drawing just starts somewhere. One leaf sits on a very long branch, far from everything else. Find it:\nsingularity exec containers/newick_utils_1.6.sif nw_distance -n -m p results/tree/mags.fasttree.nwk | sort -k2,2gr | head\nGo back to its S19 alignment row, its GC content, and its hmmsearch scores. This MAG is not a bacterium. An archaeon among bacteria is a natural outgroup:\nsingularity exec containers/newick_utils_1.6.sif nw_reroot results/tree/mags.fasttree.nwk MAG_12 &gt; results/tree/mags.rooted.nwk\nsingularity exec containers/newick_utils_1.6.sif nw_display results/tree/mags.rooted.nwk\nQuestions 11. Which groups of MAGs have strong support (≥ 0.95)? Which branches are poorly supported, and where in the tree are they — near the tips or deep? 12. Propose how many phyla are present, based only on the tree.",
+    "crumbs": [
+      "Projects",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)</span>"
+    ]
+  },
+  {
+    "objectID": "03-projects/project-02.html#step-10-reveal-the-names",
+    "href": "03-projects/project-02.html#step-10-reveal-the-names",
+    "title": "20  Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)",
+    "section": "20.13 Step 10 — Reveal the names",
+    "text": "20.13 Step 10 — Reveal the names\ncolumn -t -s $'\\t' answers/mag_metadata.tsv | less -S\nsingularity exec containers/newick_utils_1.6.sif nw_rename results/tree/mags.rooted.nwk answers/leaf_names.tsv | singularity exec containers/newick_utils_1.6.sif nw_display -w 110 -\nQuestions 13. Does every well-supported clade correspond to one phylum? List the clades and their phyla. 14. Porphyromonas gingivalis, Tannerella forsythia and Treponema denticola form the “red complex” of periodontal disease. Are they a clade? What does that tell you about the difference between an ecological group and a phylogenetic group? 15. Was your GC-content guess from Question 2 right? Find one pair of MAGs with similar GC that are unrelated, and one related pair with different GC. 16. The relationships between phyla have low support. Give two reasons why 2,485 amino-acid positions from 13 genomes cannot resolve them. 17. MAG_14 was labelled by its submitter but could not enter our tree. Suggest two other ways to check its identity from the command line.",
+    "crumbs": [
+      "Projects",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)</span>"
+    ]
+  },
+  {
+    "objectID": "03-projects/project-02.html#challenges",
+    "href": "03-projects/project-02.html#challenges",
+    "title": "20  Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)",
+    "section": "20.14 Challenges",
+    "text": "20.14 Challenges\n\nA. Change the threshold in Step 4 from 8 to 16 markers (complete data only) and rebuild the tree. Does the topology change?\nB. Build 16 single-gene trees in a loop and compare them with the concatenated tree using nw_topology and diff. Which markers disagree, and why is a single short protein a weak marker?\nC. Use the IQ-TREE container from CONTAINERS.md: singularity exec containers/iqtree_2.3.6.sif iqtree2 -s results/aln/concatenated.faa -m MFP -B 1000. Compare the ultrafast bootstrap values with FastTree’s local supports.\nD. Download two reference genomes of your choice from NCBI (for example an Escherichia coli and a Bacillus subtilis), add them to results/genomes/ and rerun everything. This is where your loop-based scripts pay off.\nE. Write the whole analysis as one script and compare it with scripts/run_all.sh.",
+    "crumbs": [
+      "Projects",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)</span>"
+    ]
+  },
+  {
+    "objectID": "03-projects/project-02.html#files-for-the-instructor",
+    "href": "03-projects/project-02.html#files-for-the-instructor",
+    "title": "20  Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)",
+    "section": "20.15 Files for the instructor",
+    "text": "20.15 Files for the instructor\nanswers/ contains the MAG metadata (accession, organism, phylum, BioProject, source, CheckM values), a leaf-renaming table, the expected marker counts and the expected rooted tree. scripts/run_all.sh is the complete solution, and sbatch/ has the same solution as one job file per step. Remove scripts/ and sbatch/ before giving the project to students if you want them to write the pipeline themselves; they need answers/ only from Step 10.\nTested with Prodigal 2.6.3, HMMER 3.4, MAFFT 7.505, trimAl 1.5, FastTree 2.1.11, seqkit 2.3 and newick_utils 1.6. Support values and branch lengths can differ slightly between versions; the supported clades should not.",
+    "crumbs": [
+      "Projects",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)</span>"
+    ]
+  },
+  {
     "objectID": "10-appendices/software-used.html",
     "href": "10-appendices/software-used.html",
     "title": "Ek A — Kullanılan Programlar",
