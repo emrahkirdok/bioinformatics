@@ -200,7 +200,7 @@ wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/mai
 wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/04_mapping_summary.sh -P scripts/
 ```
 
-Job files: `sbatch/02_index_reference.sh`, `sbatch/03_mapping.sh`, `sbatch/04_mapping_summary.sh`
+Job files: `scripts/02_index_reference.sh`, `scripts/03_mapping.sh`, `scripts/04_mapping_summary.sh`
 
 ```bash
 singularity exec containers/bwa_0.7.17.sif bwa index data/reference/CBF_locus.fa
