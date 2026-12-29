@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-04daf51db720d4d8139c5fc7133cbf19.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ea54efd37137131c605d6835cba269c2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -474,7 +474,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/01_trimming.sh <span class="at">-P</span> scripts/</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Plese don’t forget, you need to add <code>#SBATCH -A egitimg24</code> to run the jobs using the lecture quota!</p>
 <p>Submit it like this:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> sbatch/01_trimming.sh</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> scripts/01_trimming.sh</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Always chec the status of the jobs:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">squeue</span> <span class="at">-u</span> <span class="va">$USER</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Always check if you have the log output of the jobs:</p>
@@ -561,7 +561,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-number="19.7" class="anchored" data-anchor-id="step-4-call-variants"><span class="header-section-number">19.7</span> Step 4 — Call variants</h2>
 <p>Download the script like this:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/05_variant_calling.sh <span class="at">-P</span> scripts/</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Job file: <code>sbatch/05_variant_calling.sh</code></p>
+<p>Job file: <code>scripts/05_variant_calling.sh</code></p>
 <p><code>bcftools mpileup</code> summarises the evidence at every position; <code>bcftools call</code> decides where the samples differ from the reference. Giving all four BAM files at once produces one multi-sample VCF.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools mpileup <span class="at">-f</span> data/reference/CBF_locus.fa <span class="at">-a</span> AD,DP <span class="at">-q</span> 20 <span class="at">-Q</span> 20 <span class="dt">\</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    results/bam/<span class="pp">*</span>.sorted.bam <span class="at">-Ou</span> <span class="dt">\</span></span>
@@ -578,7 +578,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="step-5-filter" class="level2" data-number="19.8">
 <h2 data-number="19.8" class="anchored" data-anchor-id="step-5-filter"><span class="header-section-number">19.8</span> Step 5 — Filter</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/06_filtering.sh <span class="at">-P</span> scripts/</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Job file: <code>sbatch/06_filtering.sh</code></p>
+<p>Job file: <code>scripts/06_filtering.sh</code></p>
 <p>Not every call is real. Start by looking at the distribution of the quality values:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools query <span class="at">-f</span> <span class="st">'%POS\t%QUAL\t%INFO/DP[\t%GT:%AD]\n'</span> results/vcf/raw.vcf.gz <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-k2,2g</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-20</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Look at the genotypes of the low-quality calls. <em>A. thaliana</em> is a selfing species, so natural accessions are almost completely homozygous. A heterozygous call (<code>0/1</code>) with a low alternative-allele count is far more likely to be an artefact than a real variant.</p>
