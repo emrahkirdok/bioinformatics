@@ -1,4 +1,4 @@
-# Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)
+# Project 2 
 
 **Applied Bioinformatics — command-line tutorial project**
 Time: about 3 hours. Compute: a cluster with Slurm and Singularity (every step is short).
