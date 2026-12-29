@@ -39,10 +39,31 @@ taxonomy are in `answers/mag_metadata.tsv`. **Do not open that file until Step 1
 
 ## 3. Setup
 
-The tools run from Singularity containers, and the steps run as Slurm jobs on the cluster.
-All commands are run from the project root (the directory that contains this README).
+Let's first create our project folder and downlad the data:
 
-Download the containers with the commands in [CONTAINERS.md](CONTAINERS.md). You do this only once.
+```bash
+cd /arf/scratch/${USER}/Lectures
+mkdir -p Project02
+cd Project02
+```
+
+Then let's download the data:
+
+```bash
+wget https://github.com/emrahkirdok/bioinformatics/raw/refs/heads/main/03-projects/project-02/data.tar.gz
+tar -xzvf data.tar.gz
+```
+
+Now let's check if the data exist:
+
+```bash
+ls data
+```
+
+The tools run from Singularity containers, and the steps run as Slurm jobs on the cluster.
+All commands are run from the project root.
+
+Download the containers with the commands in the previous topics. You do this only once.
 
 Create the output folders:
 
@@ -69,7 +90,7 @@ Short commands that only look at a file can be typed in the terminal. The analys
 submitted as jobs. Each step below names its job file. Submit it like this:
 
 ```bash
-sbatch sbatch/01_prepare_mags.sh
+sbatch scripts/01_prepare_mags.sh
 ```
 
 If the job file is not in your copy of the project, write it yourself: copy the `#SBATCH` lines
@@ -87,7 +108,13 @@ submit the next one, and look at its `.err` file if a result is missing.
 
 ## Step 1 — Get to know the MAGs
 
-Job file: `sbatch/01_prepare_mags.sh`
+Download the job script:
+
+```bash
+wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/01_prepare_mags.sh -P scripts
+```
+
+Job file: `scripts/01_prepare_mags.sh`
 
 ```bash
 for f in data/mags/*.fna.gz; do
@@ -104,7 +131,13 @@ singularity exec containers/seqkit_2.3.1.sif seqkit stats -a -T results/genomes/
 
 ## Step 2 — Predict genes
 
-Job file: `sbatch/02_gene_prediction.sh`
+Download the job script:
+
+```bash
+wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/02_gene_prediction.sh -P scripts
+```
+
+Job file: `scripts/02_gene_prediction.sh`
 
 ```bash
 singularity exec containers/prodigal_2.6.3.sif prodigal -i results/genomes/MAG_01.fna -a results/proteins/MAG_01.faa -p single -q -o /dev/null
@@ -128,7 +161,13 @@ grep -c '>' results/proteins/*.faa
 
 ## Step 3 — Search for the marker proteins
 
-Job file: `sbatch/03_marker_search.sh`
+Download the job script:
+
+```bash
+wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/03_marker_search.sh -P scripts
+```
+
+Job file: `scripts/03_marker_search.sh`
 
 ```bash
 cat data/markers/marker_list.txt
@@ -147,7 +186,13 @@ Columns printed: marker, protein, E-value, bit score. `--cut_ga` uses the curate
 
 ## Step 4 — One best hit per marker per MAG
 
-Job files: `sbatch/04_best_hits.sh`, `sbatch/05_marker_counts.sh`
+
+```bash
+wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/04_best_hits.sh -P scripts
+wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/05_marker_counts.sh -P scripts
+```
+
+Job files: `scripts/04_best_hits.sh`, `scripts/05_marker_counts.sh`
 
 A marker can hit more than one protein in a genome. Look at `Ribosomal_L1` in `MAG_03`:
 
@@ -193,7 +238,11 @@ cat results/mags_kept.txt
 
 ## Step 5 — Collect the sequences, one file per marker
 
-Job file: `sbatch/06_marker_sequences.sh`
+```bash
+wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/06_marker_sequences.sh -P scripts
+```
+
+Job file: `scripts/06_marker_sequences.sh`
 
 For the tree, every sequence must carry the name of its MAG, not of its protein.
 
@@ -215,7 +264,11 @@ grep -c '>' results/markers/*.faa
 
 ## Step 6 — Align and trim
 
-Job file: `sbatch/07_align_and_trim.sh`
+```bash
+wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/07_align_and_trim.sh -P scripts
+```
+
+Job file: `scripts/07_align_and_trim.sh`
 
 ```bash
 for k in $(cat data/markers/marker_list.txt); do
@@ -240,7 +293,11 @@ singularity exec containers/seqkit_2.3.1.sif seqkit fx2tab results/aln/Ribosomal
 
 ## Step 7 — Concatenate into a supermatrix
 
-Job file: `sbatch/08_concatenate.sh`
+```bash
+wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/08_concatenate.sh -P scripts
+```
+
+Job file: `scripts/08_concatenate.sh`
 
 Every MAG gets one long sequence: marker 1 + marker 2 + … + marker 16. When a MAG lacks
 a marker, it gets gaps (`-`) of the right length. First put everything into one long table
@@ -276,7 +333,11 @@ singularity exec containers/seqkit_2.3.1.sif seqkit stats results/aln/concatenat
 
 ## Step 8 — Infer the tree
 
-Job file: `sbatch/09_tree.sh`
+```bash
+wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/09_tree.sh -P scripts
+```
+
+Job file: `scripts/09_tree.sh`
 
 ```bash
 singularity exec containers/fasttree_2.1.11.sif FastTree -lg -gamma results/aln/concatenated.faa > results/tree/mags.fasttree.nwk
