@@ -151,7 +151,7 @@ awk -F'\t' -v OFS='\t' '$3=="gene" {match($9, /Name=[^;]+/); print $4, $5, $7, s
 
 ## Step 2 — Quality control and trimming
 
-Job file: `sbatch/01_trimming.sh` Download it like this and run using sbatch command:
+Job file: `scripts/01_trimming.sh` Download it like this and run using sbatch command:
 
 ```bash
 wget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/01_trimming.sh -P scripts/
