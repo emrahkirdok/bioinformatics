@@ -505,7 +505,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="step-2-quality-control-and-trimming" class="level2" data-number="19.5">
 <h2 data-number="19.5" class="anchored" data-anchor-id="step-2-quality-control-and-trimming"><span class="header-section-number">19.5</span> Step 2 — Quality control and trimming</h2>
-<p>Job file: <code>sbatch/01_trimming.sh</code> Download it like this and run using sbatch command:</p>
+<p>Job file: <code>scripts/01_trimming.sh</code> Download it like this and run using sbatch command:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/01_trimming.sh <span class="at">-P</span> scripts/</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>What does it do?</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/fastp_0.23.4.sif fastp <span class="dt">\</span></span>
