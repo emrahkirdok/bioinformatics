@@ -1129,17 +1129,6 @@
     ]
   },
   {
-    "objectID": "03-projects/project-02.html#files-for-the-instructor",
-    "href": "03-projects/project-02.html#files-for-the-instructor",
-    "title": "20  Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)",
-    "section": "20.15 Files for the instructor",
-    "text": "20.15 Files for the instructor\nanswers/ contains the MAG metadata (accession, organism, phylum, BioProject, source, CheckM values), a leaf-renaming table, the expected marker counts and the expected rooted tree. scripts/run_all.sh is the complete solution, and sbatch/ has the same solution as one job file per step. Remove scripts/ and sbatch/ before giving the project to students if you want them to write the pipeline themselves; they need answers/ only from Step 10.\nTested with Prodigal 2.6.3, HMMER 3.4, MAFFT 7.505, trimAl 1.5, FastTree 2.1.11, seqkit 2.3 and newick_utils 1.6. Support values and branch lengths can differ slightly between versions; the supported clades should not.",
-    "crumbs": [
-      "Projects",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2 — A phylogenomic tree from metagenome-assembled genomes (MAGs)</span>"
-    ]
-  },
-  {
     "objectID": "10-appendices/software-used.html",
     "href": "10-appendices/software-used.html",
     "title": "Ek A — Kullanılan Programlar",

@@ -369,7 +369,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#step-9-root-the-tree" id="toc-step-9-root-the-tree" class="nav-link" data-scroll-target="#step-9-root-the-tree"><span class="header-section-number">20.12</span> Step 9 — Root the tree</a></li>
   <li><a href="#step-10-reveal-the-names" id="toc-step-10-reveal-the-names" class="nav-link" data-scroll-target="#step-10-reveal-the-names"><span class="header-section-number">20.13</span> Step 10 — Reveal the names</a></li>
   <li><a href="#challenges" id="toc-challenges" class="nav-link" data-scroll-target="#challenges"><span class="header-section-number">20.14</span> Challenges</a></li>
-  <li><a href="#files-for-the-instructor" id="toc-files-for-the-instructor" class="nav-link" data-scroll-target="#files-for-the-instructor"><span class="header-section-number">20.15</span> Files for the instructor</a></li>
   </ul>
 </nav>
     </div>
@@ -622,11 +621,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>D.</strong> Download two reference genomes of your choice from NCBI (for example an <em>Escherichia coli</em> and a <em>Bacillus subtilis</em>), add them to <code>results/genomes/</code> and rerun everything. This is where your loop-based scripts pay off.</li>
 <li><strong>E.</strong> Write the whole analysis as one script and compare it with <code>scripts/run_all.sh</code>.</li>
 </ul>
-</section>
-<section id="files-for-the-instructor" class="level2" data-number="20.15">
-<h2 data-number="20.15" class="anchored" data-anchor-id="files-for-the-instructor"><span class="header-section-number">20.15</span> Files for the instructor</h2>
-<p><code>answers/</code> contains the MAG metadata (accession, organism, phylum, BioProject, source, CheckM values), a leaf-renaming table, the expected marker counts and the expected rooted tree. <code>scripts/run_all.sh</code> is the complete solution, and <code>sbatch/</code> has the same solution as one job file per step. Remove <code>scripts/</code> and <code>sbatch/</code> before giving the project to students if you want them to write the pipeline themselves; they need <code>answers/</code> only from Step 10.</p>
-<p>Tested with Prodigal 2.6.3, HMMER 3.4, MAFFT 7.505, trimAl 1.5, FastTree 2.1.11, seqkit 2.3 and newick_utils 1.6. Support values and branch lengths can differ slightly between versions; the supported clades should not.</p>
 
 
 </section>
