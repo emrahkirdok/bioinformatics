@@ -810,322 +810,355 @@
     ]
   },
   {
-    "objectID": "03-projects/project-01.html",
-    "href": "03-projects/project-01.html",
-    "title": "19  Project 1",
+    "objectID": "03-projects/download-data.html",
+    "href": "03-projects/download-data.html",
+    "title": "19  Downloading data",
     "section": "",
-    "text": "19.1 1. The biological question\nProject Name: Variant calling in a plant: the cold-tolerance locus of Arabidopsis thaliana Time: about 2–3 hours. Compute: a cluster with Slurm and Singularity (every step is short).\nArabidopsis thaliana grows from northern Scandinavia to North Africa. Northern accessions survive freezing; many southern accessions do not. A large part of this difference maps to a small region on chromosome 4 that carries three tandemly duplicated transcription factor genes: CBF1, CBF2 and CBF3 (also called DREB1B, DREB1C, DREB1A). CBF proteins switch on the cold-acclimation programme, and natural loss-of-function alleles of CBF2 have been found in accessions from warm climates.\nYou are given short-read sequencing data for four accessions:\nYour task: find the DNA variants in the CBF region, and decide which variant is the most likely cause of the freezing sensitivity of S1 and S2.\nBackground reading:",
+    "text": "19.1 Setting up the containers:\nSo far we have downloaded only tutorial data. But for a practical study we need to download our data. This document focuses on downloading two main data types:\nLet’s move to our scratch folder and create a directory for our project. Don’t forget, the folder that I am showing is just an example, you can download the data whereever you want, you just need to organize the folder system based on your preference:\nAlways check where you are:\nLet’s create our folders:\nDownload containers:\nDon’t forget to adjust folder systems based on your preferences. Like I downloaded the containers in the containers directory. And also I created read folder data/reads. If you created different folders, just adjust them as you wish.",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Project 1</span>"
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Downloading data</span>"
+    ]
+  },
+  {
+    "objectID": "03-projects/download-data.html#setting-up-the-containers",
+    "href": "03-projects/download-data.html#setting-up-the-containers",
+    "title": "19  Downloading data",
+    "section": "",
+    "text": "cd /arf/scratch/${USER}/Lectures\nmkdir Project_Arabidopsis\ncd Project_Arabidopsis\n\npwd\n\nmkdir -p data/reference\nmkdir -p data/reads\nmkdir -p containers\n\nsingularity pull sra-tools.sif docker://quay.io/biocontainers/sra-tools:3.4.1--h4304569_1\nsingularity pull datasets.sif  docker://staphb/ncbi-datasets:18.22.1\n``` \n\n`sra-tools` contains the `fastq-dump` and `fasterq-dump` tools to download raw sequencing reads from the NCBI SRA database.\n\n`ncbi-datasesets` containers contains the tools to download the reference genomes of interest.\n\n## Raw fastq reads\n\n[NCBI Sequence Read Archive](https://www.ncbi.nlm.nih.gov/sra) contains raw sequence reads. Let's search for raw reads for *Arabidopsis thaliana*. The following paper contains 27 different *A. thaliana* genomes: [Igolkina et al 2025](https://www.nature.com/articles/s41588-025-02293-0).\n\nWhere to find the data? Generally these **Data Availabilitty Statements** where accessions for data is included. In this article we have several accessions included, so let's check only one: \n\n- PRJEB73474 (NCBI SRA Bioproject accession)\n- ERP158243 (ENA Project Accession)\n\nThese two are essentially the same, they hold the same data bu in different sites: NCBI SRA is based in United States and ENA (European Nucleitide) based in Europe. But they have different ways to download the data. We will use NCBI SRA way:\n\nHere I made a search in NCBI SRA database for the bioproject accession: PRJEB73474\n\n[https://www.ncbi.nlm.nih.gov/sra/?term=PRJEB73474](https://www.ncbi.nlm.nih.gov/sra/?term=PRJEB73474)\n\nThis database generally have short read sequencing data, but this study also contains long reads (Oxford nanopore, PACBIO_SMRT). So you have to read the paper and find the right sequencing dataset. I just selected the smallest possible short read sequencing fastq dataset. These files can be huge, so check the sized before download:\n\n[https://www.ncbi.nlm.nih.gov/sra/ERX14519442[accn]](https://www.ncbi.nlm.nih.gov/sra/ERX14519442[accn])\n\nOn this page Size column says 3.1 GB.\n\nThe SRA ID for this dataset is ERR15114753. This is the ID that we need to use to download the data.\n\nNow it is time to download. This can be slow, so make sure that you have time to wait. Otherwise create a job script and submit as sbatch job:\n\n```bash\nsingularity exec containers/sra-tools.sif fastq-dump --split-3 --gzip -O data/reads ERR15114753",
+    "crumbs": [
+      "Projects",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Downloading data</span>"
+    ]
+  },
+  {
+    "objectID": "03-projects/download-data.html#downloading-reference-genomes",
+    "href": "03-projects/download-data.html#downloading-reference-genomes",
+    "title": "19  Downloading data",
+    "section": "19.2 Downloading reference genomes",
+    "text": "19.2 Downloading reference genomes\nTo download reference sequences ypou can use NCBI RefSeq and NCBI Genome databases. NCBI Genome is much more organized then RefSeq, but they both point to the same data anyways.\nFor example let’s search Arabidopsis thaliana Col 0 reference genome, which is the most used one. When I searched Arabidopsis thaliana this is the search screen:\nhttps://www.ncbi.nlm.nih.gov/datasets/genome/?taxon=3702\nIn this screen we need to find RefSeq accession first. This accession numbe is generally points to the most complete genome. If this column is empty, then use the GenBank version. For this one we have RefSeq version:\n\nGCF_000001735.4\n\nNow let’s use this ID and download the genome:\nsingularity exec datasets.sif datasets download genome accession GCF_000001735.4 --include genome,gff3 --filename data/reference/tair10.zip\n\nunzip -p data/reference/tair10.zip '*_genomic.fna' &gt; data/reference/tair10.fna\nunzip -p data/reference/tair10.zip '*genomic.gff'  &gt; data/reference/tair10.gff\nFirst command downloads everything to data/reference/tair10.zip file. We download both genome and gff3 annotation files. Then we extract the files using unzip tool.\nWith this comman we have both reference genome fna and annotation gff. So you can use all the codes in Project 01.\nI did not test these commands however they are straight forward and clear so I don’t expect any errors. Try to replicate these commands with your data and feel free to reach me if you have questions or encountered any errors!",
+    "crumbs": [
+      "Projects",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Downloading data</span>"
+    ]
+  },
+  {
+    "objectID": "03-projects/project-01.html",
+    "href": "03-projects/project-01.html",
+    "title": "20  Project 1",
+    "section": "",
+    "text": "20.1 1. The biological question\nProject Name: Variant calling in a plant: the cold-tolerance locus of Arabidopsis thaliana Time: about 2–3 hours. Compute: a cluster with Slurm and Singularity (every step is short).\nArabidopsis thaliana grows from northern Scandinavia to North Africa. Northern accessions survive freezing; many southern accessions do not. A large part of this difference maps to a small region on chromosome 4 that carries three tandemly duplicated transcription factor genes: CBF1, CBF2 and CBF3 (also called DREB1B, DREB1C, DREB1A). CBF proteins switch on the cold-acclimation programme, and natural loss-of-function alleles of CBF2 have been found in accessions from warm climates.\nYou are given short-read sequencing data for four accessions:\nYour task: find the DNA variants in the CBF region, and decide which variant is the most likely cause of the freezing sensitivity of S1 and S2.\nBackground reading:",
+    "crumbs": [
+      "Projects",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 1</span>"
     ]
   },
   {
     "objectID": "03-projects/project-01.html#the-biological-question",
     "href": "03-projects/project-01.html#the-biological-question",
-    "title": "19  Project 1",
+    "title": "20  Project 1",
     "section": "",
     "text": "Sample\nOrigin (fictional)\nFreezing tolerance\n\n\n\n\nN1\nnorthern\ntolerant\n\n\nN2\nnorthern\ntolerant\n\n\nS1\nsouthern\nsensitive\n\n\nS2\nsouthern\nsensitive\n\n\n\n\n\n\nGehan et al. (2015) Plant Journal 84:682–693 — natural variation in the CBF pathway and local adaptation.\nMonroe et al. (2016) Molecular Ecology 25:3632–3644 — repeated evolution of CBF loss-of-function alleles in warm climates.\nOakley et al. (2014) Molecular Ecology 23:4304–4315 — QTL for freezing tolerance and fitness.",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Project 1</span>"
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 1</span>"
     ]
   },
   {
     "objectID": "03-projects/project-01.html#the-data",
     "href": "03-projects/project-01.html#the-data",
-    "title": "19  Project 1",
-    "section": "19.2 2. The data",
-    "text": "19.2 2. The data\ndata/\n├── reference/\n│   ├── CBF_locus.fa      40 kb of the real TAIR10 reference, chromosome 4: 13,000,001–13,040,000\n│   └── CBF_locus.gff3    Ensembl Plants gene annotation for the same region\n└── reads/\n    └── {N1,N2,S1,S2}_R{1,2}.fastq.gz   paired-end Illumina-style reads, 2 x 100 bp\nTwo things to know:\n\nThe reference and the annotation are real (TAIR10 / Ensembl Plants release 63). Coordinates were shifted so the region starts at 1: TAIR10 position = position + 13,000,000.\nThe reads are simulated. The four accessions and their variants were designed for teaching; they are inspired by the published biology but are not real genotypes. The reads include realistic problems: base quality that drops towards the 3’ end, adapter read-through, a few contaminant reads, and reads from a paralogous sequence that is not in the reference.",
+    "title": "20  Project 1",
+    "section": "20.2 2. The data",
+    "text": "20.2 2. The data\ndata/\n├── reference/\n│   ├── CBF_locus.fa      40 kb of the real TAIR10 reference, chromosome 4: 13,000,001–13,040,000\n│   └── CBF_locus.gff3    Ensembl Plants gene annotation for the same region\n└── reads/\n    └── {N1,N2,S1,S2}_R{1,2}.fastq.gz   paired-end Illumina-style reads, 2 x 100 bp\nTwo things to know:\n\nThe reference and the annotation are real (TAIR10 / Ensembl Plants release 63). Coordinates were shifted so the region starts at 1: TAIR10 position = position + 13,000,000.\nThe reads are simulated. The four accessions and their variants were designed for teaching; they are inspired by the published biology but are not real genotypes. The reads include realistic problems: base quality that drops towards the 3’ end, adapter read-through, a few contaminant reads, and reads from a paralogous sequence that is not in the reference.",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Project 1</span>"
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 1</span>"
     ]
   },
   {
     "objectID": "03-projects/project-01.html#setup",
     "href": "03-projects/project-01.html#setup",
-    "title": "19  Project 1",
-    "section": "19.3 3. Setup",
-    "text": "19.3 3. Setup\nThe tools run from Singularity containers, and the steps run as Slurm jobs on the cluster. All commands are run from the project root (the directory that contains this README).\nDownload the containers with the commands in CONTAINERS.md. You do this only once.\nCreate the output folders:\nmkdir -p logs\nmkdir -p scripts\nmkdir -p results/qc results/trimmed results/bam results/vcf \nThe logs folder must exist before you submit a job, because Slurm writes its messages there.\n\n19.3.1 How to run a tool\nEvery tool is started with singularity exec, the container, and then the command:\nsingularity exec containers/seqkit_2.3.1.sif seqkit version\nCommands such as awk, sort and grep are already on the system and do not need a container.\n\n\n19.3.2 How to submit a job\nShort commands that only look at a file can be typed in the terminal. The analysis steps are submitted as jobs. Each step below names its job file.\nLet’s look at the script for the first step:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/01_trimming.sh -P scripts/\nPlese don’t forget, you need to add #SBATCH -A egitimg24 to run the jobs using the lecture quota!\nSubmit it like this:\nsbatch scripts/01_trimming.sh\nAlways chec the status of the jobs:\nsqueue -u $USER\nAlways check if you have the log output of the jobs:\nls logs\nEach step needs the results of the step before it. Wait until a job is finished before you submit the next one and look at its .err file if a result is missing.",
+    "title": "20  Project 1",
+    "section": "20.3 3. Setup",
+    "text": "20.3 3. Setup\nThe tools run from Singularity containers, and the steps run as Slurm jobs on the cluster. All commands are run from the project root (the directory that contains this README).\nDownload the containers with the commands in CONTAINERS.md. You do this only once.\nCreate the output folders:\nmkdir -p logs\nmkdir -p scripts\nmkdir -p results/qc results/trimmed results/bam results/vcf \nThe logs folder must exist before you submit a job, because Slurm writes its messages there.\n\n20.3.1 How to run a tool\nEvery tool is started with singularity exec, the container, and then the command:\nsingularity exec containers/seqkit_2.3.1.sif seqkit version\nCommands such as awk, sort and grep are already on the system and do not need a container.\n\n\n20.3.2 How to submit a job\nShort commands that only look at a file can be typed in the terminal. The analysis steps are submitted as jobs. Each step below names its job file.\nLet’s look at the script for the first step:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/01_trimming.sh -P scripts/\nPlese don’t forget, you need to add #SBATCH -A egitimg24 to run the jobs using the lecture quota!\nSubmit it like this:\nsbatch scripts/01_trimming.sh\nAlways chec the status of the jobs:\nsqueue -u $USER\nAlways check if you have the log output of the jobs:\nls logs\nEach step needs the results of the step before it. Wait until a job is finished before you submit the next one and look at its .err file if a result is missing.",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Project 1</span>"
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 1</span>"
     ]
   },
   {
     "objectID": "03-projects/project-01.html#step-1-look-at-the-data-before-you-touch-it",
     "href": "03-projects/project-01.html#step-1-look-at-the-data-before-you-touch-it",
-    "title": "19  Project 1",
-    "section": "19.4 Step 1 — Look at the data before you touch it",
-    "text": "19.4 Step 1 — Look at the data before you touch it\nls -lh data/reads\nzcat data/reads/N1_R1.fastq.gz | head -8\nA FASTQ record has four lines, so the number of reads is the number of lines divided by 4:\nfor f in data/reads/*_R1.fastq.gz; do\n    echo \"$f $(( $(zcat $f | wc -l) / 4 ))\"\ndone\nseqkit does the same and more:\nsingularity exec containers/seqkit_2.3.1.sif seqkit stats data/reads/*.fastq.gz\nNow the reference and the annotation:\ngrep '&gt;' data/reference/CBF_locus.fa\ngrep -v '&gt;' data/reference/CBF_locus.fa | tr -d '\\n' | wc -c\n\ngrep -v '^#' data/reference/CBF_locus.gff3 | cut -f3 | sort | uniq -c\n\n# a readable gene list: start, end, strand, name\nawk -F'\\t' -v OFS='\\t' '$3==\"gene\" {match($9, /Name=[^;]+/); print $4, $5, $7, substr($9, RSTART+5, RLENGTH-5)}' \\\n    data/reference/CBF_locus.gff3\nQuestions 1. How many read pairs does each sample have? With 2 x 100 bp reads and a 40 kb reference, what coverage do you expect? 2. How many protein-coding genes are in the region? On which strand are the three CBF genes? 3. Note that CBF3 appears under its other name. Which one?",
+    "title": "20  Project 1",
+    "section": "20.4 Step 1 — Look at the data before you touch it",
+    "text": "20.4 Step 1 — Look at the data before you touch it\nls -lh data/reads\nzcat data/reads/N1_R1.fastq.gz | head -8\nA FASTQ record has four lines, so the number of reads is the number of lines divided by 4:\nfor f in data/reads/*_R1.fastq.gz; do\n    echo \"$f $(( $(zcat $f | wc -l) / 4 ))\"\ndone\nseqkit does the same and more:\nsingularity exec containers/seqkit_2.3.1.sif seqkit stats data/reads/*.fastq.gz\nNow the reference and the annotation:\ngrep '&gt;' data/reference/CBF_locus.fa\ngrep -v '&gt;' data/reference/CBF_locus.fa | tr -d '\\n' | wc -c\n\ngrep -v '^#' data/reference/CBF_locus.gff3 | cut -f3 | sort | uniq -c\n\n# a readable gene list: start, end, strand, name\nawk -F'\\t' -v OFS='\\t' '$3==\"gene\" {match($9, /Name=[^;]+/); print $4, $5, $7, substr($9, RSTART+5, RLENGTH-5)}' \\\n    data/reference/CBF_locus.gff3\nQuestions 1. How many read pairs does each sample have? With 2 x 100 bp reads and a 40 kb reference, what coverage do you expect? 2. How many protein-coding genes are in the region? On which strand are the three CBF genes? 3. Note that CBF3 appears under its other name. Which one?",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Project 1</span>"
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 1</span>"
     ]
   },
   {
     "objectID": "03-projects/project-01.html#step-2-quality-control-and-trimming",
     "href": "03-projects/project-01.html#step-2-quality-control-and-trimming",
-    "title": "19  Project 1",
-    "section": "19.5 Step 2 — Quality control and trimming",
-    "text": "19.5 Step 2 — Quality control and trimming\nJob file: scripts/01_trimming.sh Download it like this and run using sbatch command:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/01_trimming.sh -P scripts/\nWhat does it do?\nsingularity exec containers/fastp_0.23.4.sif fastp \\\n    -i data/reads/N1_R1.fastq.gz -I data/reads/N1_R2.fastq.gz \\\n    -o results/trimmed/N1_R1.trim.fastq.gz -O results/trimmed/N1_R2.trim.fastq.gz \\\n    --detect_adapter_for_pe --cut_tail --cut_mean_quality 20 --length_required 50 \\\n    --html results/qc/N1.fastp.html --json results/qc/N1.fastp.json \\\n    2&gt; results/qc/N1.fastp.log\nRead results/qc/N1.fastp.log and open the HTML report in a browser (copy it to your own computer first).\nTyping this four times is error-prone. Use a loop:\nfor s in N1 N2 S1 S2; do\n    singularity exec containers/fastp_0.23.4.sif fastp \\\n        -i data/reads/${s}_R1.fastq.gz -I data/reads/${s}_R2.fastq.gz \\\n        -o results/trimmed/${s}_R1.trim.fastq.gz -O results/trimmed/${s}_R2.trim.fastq.gz \\\n        --detect_adapter_for_pe --cut_tail --cut_mean_quality 20 --length_required 50 \\\n        --html results/qc/${s}.fastp.html --json results/qc/${s}.fastp.json \\\n        2&gt; results/qc/${s}.fastp.log\ndone\n\ngrep -H -E 'adapter trimmed|too short' results/qc/*.log\nQuestions 4. Where in the read is base quality lowest? Why is that typical for Illumina data? 5. How many reads had adapters? Why does adapter sequence appear at the 3’ end of a read at all?",
+    "title": "20  Project 1",
+    "section": "20.5 Step 2 — Quality control and trimming",
+    "text": "20.5 Step 2 — Quality control and trimming\nJob file: scripts/01_trimming.sh Download it like this and run using sbatch command:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/01_trimming.sh -P scripts/\nWhat does it do?\nsingularity exec containers/fastp_0.23.4.sif fastp \\\n    -i data/reads/N1_R1.fastq.gz -I data/reads/N1_R2.fastq.gz \\\n    -o results/trimmed/N1_R1.trim.fastq.gz -O results/trimmed/N1_R2.trim.fastq.gz \\\n    --detect_adapter_for_pe --cut_tail --cut_mean_quality 20 --length_required 50 \\\n    --html results/qc/N1.fastp.html --json results/qc/N1.fastp.json \\\n    2&gt; results/qc/N1.fastp.log\nRead results/qc/N1.fastp.log and open the HTML report in a browser (copy it to your own computer first).\nTyping this four times is error-prone. Use a loop:\nfor s in N1 N2 S1 S2; do\n    singularity exec containers/fastp_0.23.4.sif fastp \\\n        -i data/reads/${s}_R1.fastq.gz -I data/reads/${s}_R2.fastq.gz \\\n        -o results/trimmed/${s}_R1.trim.fastq.gz -O results/trimmed/${s}_R2.trim.fastq.gz \\\n        --detect_adapter_for_pe --cut_tail --cut_mean_quality 20 --length_required 50 \\\n        --html results/qc/${s}.fastp.html --json results/qc/${s}.fastp.json \\\n        2&gt; results/qc/${s}.fastp.log\ndone\n\ngrep -H -E 'adapter trimmed|too short' results/qc/*.log\nQuestions 4. Where in the read is base quality lowest? Why is that typical for Illumina data? 5. How many reads had adapters? Why does adapter sequence appear at the 3’ end of a read at all?",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Project 1</span>"
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 1</span>"
     ]
   },
   {
     "objectID": "03-projects/project-01.html#step-3-index-the-reference-and-map-the-reads",
     "href": "03-projects/project-01.html#step-3-index-the-reference-and-map-the-reads",
-    "title": "19  Project 1",
-    "section": "19.6 Step 3 — Index the reference and map the reads",
-    "text": "19.6 Step 3 — Index the reference and map the reads\nDownload the scripts like this:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/02_index_reference.sh -P scripts/\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/03_mapping.sh -P scripts/\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/04_mapping_summary.sh -P scripts/\nJob files: scripts/02_index_reference.sh, scripts/03_mapping.sh, scripts/04_mapping_summary.sh\nsingularity exec containers/bwa_0.7.17.sif bwa index data/reference/CBF_locus.fa\nsingularity exec containers/samtools_1.19.sif samtools faidx data/reference/CBF_locus.fa\nMap, convert to BAM and sort in one pipe. No intermediate SAM file is written to disk. The -R option adds a read group; the SM tag is how the variant caller will know which reads belong to which sample.\nfor s in N1 N2 S1 S2; do\n    singularity exec containers/bwa_0.7.17.sif bwa mem -R \"@RG\\tID:${s}\\tSM:${s}\\tPL:ILLUMINA\" data/reference/CBF_locus.fa \\\n        results/trimmed/${s}_R1.trim.fastq.gz results/trimmed/${s}_R2.trim.fastq.gz \\\n        2&gt; results/bam/${s}.bwa.log \\\n      | singularity exec containers/samtools_1.19.sif samtools sort -o results/bam/${s}.sorted.bam -\n    singularity exec containers/samtools_1.19.sif samtools index results/bam/${s}.sorted.bam\ndone\nInspect the result:\nsingularity exec containers/samtools_1.19.sif samtools view -H results/bam/N1.sorted.bam          # header\nsingularity exec containers/samtools_1.19.sif samtools view results/bam/N1.sorted.bam | head -3   # first alignments\nsingularity exec containers/samtools_1.19.sif samtools flagstat results/bam/N1.sorted.bam\nsingularity exec containers/samtools_1.19.sif samtools coverage results/bam/N1.sorted.bam\nA compact summary for all samples:\nfor s in N1 N2 S1 S2; do\n    singularity exec containers/samtools_1.19.sif samtools coverage results/bam/${s}.sorted.bam \\\n      | awk -v s=$s 'NR==2 {print s, \"reads=\"$4, \"breadth=\"$6\"%\", \"meandepth=\"$7, \"meanMAPQ=\"$9}'\ndone | column -t\nQuestions 6. What percentage of reads mapped? What could the unmapped reads be? (Hint: extract a few with samtools view -f 4 and think about how you would identify them.) 7. Is the mean depth what you predicted in Question 1? If not, where did the bases go?",
+    "title": "20  Project 1",
+    "section": "20.6 Step 3 — Index the reference and map the reads",
+    "text": "20.6 Step 3 — Index the reference and map the reads\nDownload the scripts like this:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/02_index_reference.sh -P scripts/\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/03_mapping.sh -P scripts/\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/04_mapping_summary.sh -P scripts/\nJob files: scripts/02_index_reference.sh, scripts/03_mapping.sh, scripts/04_mapping_summary.sh\nsingularity exec containers/bwa_0.7.17.sif bwa index data/reference/CBF_locus.fa\nsingularity exec containers/samtools_1.19.sif samtools faidx data/reference/CBF_locus.fa\nMap, convert to BAM and sort in one pipe. No intermediate SAM file is written to disk. The -R option adds a read group; the SM tag is how the variant caller will know which reads belong to which sample.\nfor s in N1 N2 S1 S2; do\n    singularity exec containers/bwa_0.7.17.sif bwa mem -R \"@RG\\tID:${s}\\tSM:${s}\\tPL:ILLUMINA\" data/reference/CBF_locus.fa \\\n        results/trimmed/${s}_R1.trim.fastq.gz results/trimmed/${s}_R2.trim.fastq.gz \\\n        2&gt; results/bam/${s}.bwa.log \\\n      | singularity exec containers/samtools_1.19.sif samtools sort -o results/bam/${s}.sorted.bam -\n    singularity exec containers/samtools_1.19.sif samtools index results/bam/${s}.sorted.bam\ndone\nInspect the result:\nsingularity exec containers/samtools_1.19.sif samtools view -H results/bam/N1.sorted.bam          # header\nsingularity exec containers/samtools_1.19.sif samtools view results/bam/N1.sorted.bam | head -3   # first alignments\nsingularity exec containers/samtools_1.19.sif samtools flagstat results/bam/N1.sorted.bam\nsingularity exec containers/samtools_1.19.sif samtools coverage results/bam/N1.sorted.bam\nA compact summary for all samples:\nfor s in N1 N2 S1 S2; do\n    singularity exec containers/samtools_1.19.sif samtools coverage results/bam/${s}.sorted.bam \\\n      | awk -v s=$s 'NR==2 {print s, \"reads=\"$4, \"breadth=\"$6\"%\", \"meandepth=\"$7, \"meanMAPQ=\"$9}'\ndone | column -t\nQuestions 6. What percentage of reads mapped? What could the unmapped reads be? (Hint: extract a few with samtools view -f 4 and think about how you would identify them.) 7. Is the mean depth what you predicted in Question 1? If not, where did the bases go?",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Project 1</span>"
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 1</span>"
     ]
   },
   {
     "objectID": "03-projects/project-01.html#step-4-call-variants",
     "href": "03-projects/project-01.html#step-4-call-variants",
-    "title": "19  Project 1",
-    "section": "19.7 Step 4 — Call variants",
-    "text": "19.7 Step 4 — Call variants\nDownload the script like this:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/05_variant_calling.sh -P scripts/\nJob file: scripts/05_variant_calling.sh\nbcftools mpileup summarises the evidence at every position; bcftools call decides where the samples differ from the reference. Giving all four BAM files at once produces one multi-sample VCF.\nsingularity exec containers/bcftools_1.19.sif bcftools mpileup -f data/reference/CBF_locus.fa -a AD,DP -q 20 -Q 20 \\\n    results/bam/*.sorted.bam -Ou \\\n  | singularity exec containers/bcftools_1.19.sif bcftools call -mv -Oz -o results/vcf/raw.vcf.gz\nsingularity exec containers/bcftools_1.19.sif bcftools index results/vcf/raw.vcf.gz\nLook at the VCF:\nsingularity exec containers/bcftools_1.19.sif bcftools view -h results/vcf/raw.vcf.gz | tail -5    # end of the header, with the sample names\nsingularity exec containers/bcftools_1.19.sif bcftools view -H results/vcf/raw.vcf.gz | head -5    # first records\nsingularity exec containers/bcftools_1.19.sif bcftools view -H results/vcf/raw.vcf.gz | wc -l\nsingularity exec containers/bcftools_1.19.sif bcftools view -H -v snps   results/vcf/raw.vcf.gz | wc -l\nsingularity exec containers/bcftools_1.19.sif bcftools view -H -v indels results/vcf/raw.vcf.gz | wc -l\nQuestions 8. What do -q 20 and -Q 20 do? What do -m and -v do in bcftools call? 9. How many raw variants are there? How many SNPs and how many indels?",
+    "title": "20  Project 1",
+    "section": "20.7 Step 4 — Call variants",
+    "text": "20.7 Step 4 — Call variants\nDownload the script like this:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/05_variant_calling.sh -P scripts/\nJob file: scripts/05_variant_calling.sh\nbcftools mpileup summarises the evidence at every position; bcftools call decides where the samples differ from the reference. Giving all four BAM files at once produces one multi-sample VCF.\nsingularity exec containers/bcftools_1.19.sif bcftools mpileup -f data/reference/CBF_locus.fa -a AD,DP -q 20 -Q 20 \\\n    results/bam/*.sorted.bam -Ou \\\n  | singularity exec containers/bcftools_1.19.sif bcftools call -mv -Oz -o results/vcf/raw.vcf.gz\nsingularity exec containers/bcftools_1.19.sif bcftools index results/vcf/raw.vcf.gz\nLook at the VCF:\nsingularity exec containers/bcftools_1.19.sif bcftools view -h results/vcf/raw.vcf.gz | tail -5    # end of the header, with the sample names\nsingularity exec containers/bcftools_1.19.sif bcftools view -H results/vcf/raw.vcf.gz | head -5    # first records\nsingularity exec containers/bcftools_1.19.sif bcftools view -H results/vcf/raw.vcf.gz | wc -l\nsingularity exec containers/bcftools_1.19.sif bcftools view -H -v snps   results/vcf/raw.vcf.gz | wc -l\nsingularity exec containers/bcftools_1.19.sif bcftools view -H -v indels results/vcf/raw.vcf.gz | wc -l\nQuestions 8. What do -q 20 and -Q 20 do? What do -m and -v do in bcftools call? 9. How many raw variants are there? How many SNPs and how many indels?",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Project 1</span>"
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 1</span>"
     ]
   },
   {
     "objectID": "03-projects/project-01.html#step-5-filter",
     "href": "03-projects/project-01.html#step-5-filter",
-    "title": "19  Project 1",
-    "section": "19.8 Step 5 — Filter",
-    "text": "19.8 Step 5 — Filter\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/06_filtering.sh -P scripts/\nJob file: scripts/06_filtering.sh\nNot every call is real. Start by looking at the distribution of the quality values:\nsingularity exec containers/bcftools_1.19.sif bcftools query -f '%POS\\t%QUAL\\t%INFO/DP[\\t%GT:%AD]\\n' results/vcf/raw.vcf.gz | sort -k2,2g | head -20\nLook at the genotypes of the low-quality calls. A. thaliana is a selfing species, so natural accessions are almost completely homozygous. A heterozygous call (0/1) with a low alternative-allele count is far more likely to be an artefact than a real variant.\n# 1) flag low-quality sites\nsingularity exec containers/bcftools_1.19.sif bcftools filter -e 'QUAL&lt;30 || INFO/DP&lt;20' -s LowQual -Oz -o results/vcf/flagged.vcf.gz results/vcf/raw.vcf.gz\n\n# 2) keep PASS sites and drop sites where any sample is heterozygous\nsingularity exec containers/bcftools_1.19.sif bcftools view -f PASS -e 'GT=\"het\"' -Oz -o results/vcf/filtered.vcf.gz results/vcf/flagged.vcf.gz\nsingularity exec containers/bcftools_1.19.sif bcftools index results/vcf/filtered.vcf.gz\n\nsingularity exec containers/bcftools_1.19.sif bcftools stats results/vcf/filtered.vcf.gz | grep '^SN'\nQuestions 10. How many variants were removed by each of the two filters? 11. The removed heterozygous calls cluster in three places. Print them and find the three clusters. What kind of sequence could produce clusters of low-frequency mismatches? (Remember that CBF1, CBF2 and CBF3 are themselves duplicates of each other.) 12. One of the removed heterozygous sites looks different from the others. Find it with singularity exec containers/bcftools_1.19.sif bcftools query -f '%POS\\t%QUAL[\\t%GT:%AD]\\n' -i 'GT=\"het\"' results/vcf/flagged.vcf.gz and look at the allele depths. Was it right to remove it? What does this tell you about hard filters?",
+    "title": "20  Project 1",
+    "section": "20.8 Step 5 — Filter",
+    "text": "20.8 Step 5 — Filter\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/06_filtering.sh -P scripts/\nJob file: scripts/06_filtering.sh\nNot every call is real. Start by looking at the distribution of the quality values:\nsingularity exec containers/bcftools_1.19.sif bcftools query -f '%POS\\t%QUAL\\t%INFO/DP[\\t%GT:%AD]\\n' results/vcf/raw.vcf.gz | sort -k2,2g | head -20\nLook at the genotypes of the low-quality calls. A. thaliana is a selfing species, so natural accessions are almost completely homozygous. A heterozygous call (0/1) with a low alternative-allele count is far more likely to be an artefact than a real variant.\n# 1) flag low-quality sites\nsingularity exec containers/bcftools_1.19.sif bcftools filter -e 'QUAL&lt;30 || INFO/DP&lt;20' -s LowQual -Oz -o results/vcf/flagged.vcf.gz results/vcf/raw.vcf.gz\n\n# 2) keep PASS sites and drop sites where any sample is heterozygous\nsingularity exec containers/bcftools_1.19.sif bcftools view -f PASS -e 'GT=\"het\"' -Oz -o results/vcf/filtered.vcf.gz results/vcf/flagged.vcf.gz\nsingularity exec containers/bcftools_1.19.sif bcftools index results/vcf/filtered.vcf.gz\n\nsingularity exec containers/bcftools_1.19.sif bcftools stats results/vcf/filtered.vcf.gz | grep '^SN'\nQuestions 10. How many variants were removed by each of the two filters? 11. The removed heterozygous calls cluster in three places. Print them and find the three clusters. What kind of sequence could produce clusters of low-frequency mismatches? (Remember that CBF1, CBF2 and CBF3 are themselves duplicates of each other.) 12. One of the removed heterozygous sites looks different from the others. Find it with singularity exec containers/bcftools_1.19.sif bcftools query -f '%POS\\t%QUAL[\\t%GT:%AD]\\n' -i 'GT=\"het\"' results/vcf/flagged.vcf.gz and look at the allele depths. Was it right to remove it? What does this tell you about hard filters?",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Project 1</span>"
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 1</span>"
     ]
   },
   {
     "objectID": "03-projects/project-01.html#step-6-from-a-vcf-to-a-table",
     "href": "03-projects/project-01.html#step-6-from-a-vcf-to-a-table",
-    "title": "19  Project 1",
-    "section": "19.9 Step 6 — From a VCF to a table",
-    "text": "19.9 Step 6 — From a VCF to a table\nDownload like this:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/07_genotype_table.sh -P scripts/\nJob file: sbatch/07_genotype_table.sh\n( echo -e \"CHROM\\tPOS\\tREF\\tALT\\tQUAL\\tN1\\tN2\\tS1\\tS2\"\n  singularity exec containers/bcftools_1.19.sif bcftools query -f '%CHROM\\t%POS\\t%REF\\t%ALT\\t%QUAL[\\t%GT]\\n' results/vcf/filtered.vcf.gz\n) &gt; results/vcf/genotypes.tsv\n\ncolumn -t results/vcf/genotypes.tsv | less -S\nHow are the variants shared between accessions?\nsingularity exec containers/bcftools_1.19.sif bcftools query -f '[%GT ]\\n' results/vcf/filtered.vcf.gz | sort | uniq -c | sort -k1,1nr\nQuestion 13. How many variants are private to one accession? How many are shared by all four? What does a variant shared by all four samples tell you about the reference accession (Col-0)?",
+    "title": "20  Project 1",
+    "section": "20.9 Step 6 — From a VCF to a table",
+    "text": "20.9 Step 6 — From a VCF to a table\nDownload like this:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/07_genotype_table.sh -P scripts/\nJob file: sbatch/07_genotype_table.sh\n( echo -e \"CHROM\\tPOS\\tREF\\tALT\\tQUAL\\tN1\\tN2\\tS1\\tS2\"\n  singularity exec containers/bcftools_1.19.sif bcftools query -f '%CHROM\\t%POS\\t%REF\\t%ALT\\t%QUAL[\\t%GT]\\n' results/vcf/filtered.vcf.gz\n) &gt; results/vcf/genotypes.tsv\n\ncolumn -t results/vcf/genotypes.tsv | less -S\nHow are the variants shared between accessions?\nsingularity exec containers/bcftools_1.19.sif bcftools query -f '[%GT ]\\n' results/vcf/filtered.vcf.gz | sort | uniq -c | sort -k1,1nr\nQuestion 13. How many variants are private to one accession? How many are shared by all four? What does a variant shared by all four samples tell you about the reference accession (Col-0)?",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Project 1</span>"
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 1</span>"
     ]
   },
   {
     "objectID": "03-projects/project-01.html#step-7-find-the-variants-that-follow-the-phenotype",
     "href": "03-projects/project-01.html#step-7-find-the-variants-that-follow-the-phenotype",
-    "title": "19  Project 1",
-    "section": "19.10 Step 7 — Find the variants that follow the phenotype",
-    "text": "19.10 Step 7 — Find the variants that follow the phenotype\nDownload like this:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/08_candidates.sh -P scripts/\nJob file: sbatch/08_candidates.sh\nA causal variant for freezing sensitivity must be present in both sensitive accessions and absent from both tolerant ones. Samples are numbered from 0 in the order of the VCF header (N1=0, N2=1, S1=2, S2=3).\nsingularity exec containers/bcftools_1.19.sif bcftools view -i 'GT[0]=\"RR\" && GT[1]=\"RR\" && GT[2]=\"AA\" && GT[3]=\"AA\"' \\\n    -Oz -o results/vcf/candidates.vcf.gz results/vcf/filtered.vcf.gz\nsingularity exec containers/bcftools_1.19.sif bcftools index results/vcf/candidates.vcf.gz\n\nsingularity exec containers/bcftools_1.19.sif bcftools view -H results/vcf/candidates.vcf.gz | cut -f1,2,4,5,6\nThe same can be done with awk on the table from Step 6:\nawk -F'\\t' 'NR==1 || ($6==\"0/0\" && $7==\"0/0\" && $8==\"1/1\" && $9==\"1/1\")' results/vcf/genotypes.tsv",
+    "title": "20  Project 1",
+    "section": "20.10 Step 7 — Find the variants that follow the phenotype",
+    "text": "20.10 Step 7 — Find the variants that follow the phenotype\nDownload like this:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/08_candidates.sh -P scripts/\nJob file: sbatch/08_candidates.sh\nA causal variant for freezing sensitivity must be present in both sensitive accessions and absent from both tolerant ones. Samples are numbered from 0 in the order of the VCF header (N1=0, N2=1, S1=2, S2=3).\nsingularity exec containers/bcftools_1.19.sif bcftools view -i 'GT[0]=\"RR\" && GT[1]=\"RR\" && GT[2]=\"AA\" && GT[3]=\"AA\"' \\\n    -Oz -o results/vcf/candidates.vcf.gz results/vcf/filtered.vcf.gz\nsingularity exec containers/bcftools_1.19.sif bcftools index results/vcf/candidates.vcf.gz\n\nsingularity exec containers/bcftools_1.19.sif bcftools view -H results/vcf/candidates.vcf.gz | cut -f1,2,4,5,6\nThe same can be done with awk on the table from Step 6:\nawk -F'\\t' 'NR==1 || ($6==\"0/0\" && $7==\"0/0\" && $8==\"1/1\" && $9==\"1/1\")' results/vcf/genotypes.tsv",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Project 1</span>"
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 1</span>"
     ]
   },
   {
     "objectID": "03-projects/project-01.html#step-8-predict-the-consequence-of-each-candidate",
     "href": "03-projects/project-01.html#step-8-predict-the-consequence-of-each-candidate",
-    "title": "19  Project 1",
-    "section": "19.11 Step 8 — Predict the consequence of each candidate",
-    "text": "19.11 Step 8 — Predict the consequence of each candidate\nDownload like this:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/09_consequences.sh -P scripts/\nJob file: sbatch/09_consequences.sh\nsingularity exec containers/bcftools_1.19.sif bcftools csq -f data/reference/CBF_locus.fa -g data/reference/CBF_locus.gff3 -p a \\\n    -Oz -o results/vcf/candidates.csq.vcf.gz results/vcf/candidates.vcf.gz\n\nsingularity exec containers/bcftools_1.19.sif bcftools query -f '%POS\\t%REF\\t%ALT\\t%INFO/BCSQ\\n' results/vcf/candidates.csq.vcf.gz \\\n    | tr ',' '\\n' | cut -c1-100\nThe BCSQ field reads consequence|gene|transcript|biotype|strand|amino-acid change|DNA change. A . means the variant is not inside any annotated transcript.\nQuestions 14. Make a table of the candidates: position, gene, consequence. Which one would you test first in the lab, and why? 15. What is the TAIR10 chromosome 4 coordinate of that variant? 16. Describe what happens to the protein. How long is the normal protein, and where does the mutant one end? 17. One candidate lies about 200 bp upstream of CBF3/DREB1A. Can you exclude it as the causal variant with these data? What experiment or additional data would help? 18. Four accessions are a very small sample. Why can’t this analysis prove causality, and how many of the candidates would you expect to remain if you sequenced 100 accessions?",
+    "title": "20  Project 1",
+    "section": "20.11 Step 8 — Predict the consequence of each candidate",
+    "text": "20.11 Step 8 — Predict the consequence of each candidate\nDownload like this:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/09_consequences.sh -P scripts/\nJob file: sbatch/09_consequences.sh\nsingularity exec containers/bcftools_1.19.sif bcftools csq -f data/reference/CBF_locus.fa -g data/reference/CBF_locus.gff3 -p a \\\n    -Oz -o results/vcf/candidates.csq.vcf.gz results/vcf/candidates.vcf.gz\n\nsingularity exec containers/bcftools_1.19.sif bcftools query -f '%POS\\t%REF\\t%ALT\\t%INFO/BCSQ\\n' results/vcf/candidates.csq.vcf.gz \\\n    | tr ',' '\\n' | cut -c1-100\nThe BCSQ field reads consequence|gene|transcript|biotype|strand|amino-acid change|DNA change. A . means the variant is not inside any annotated transcript.\nQuestions 14. Make a table of the candidates: position, gene, consequence. Which one would you test first in the lab, and why? 15. What is the TAIR10 chromosome 4 coordinate of that variant? 16. Describe what happens to the protein. How long is the normal protein, and where does the mutant one end? 17. One candidate lies about 200 bp upstream of CBF3/DREB1A. Can you exclude it as the causal variant with these data? What experiment or additional data would help? 18. Four accessions are a very small sample. Why can’t this analysis prove causality, and how many of the candidates would you expect to remain if you sequenced 100 accessions?",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Project 1</span>"
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 1</span>"
     ]
   },
   {
     "objectID": "03-projects/project-01.html#step-9-always-look-at-the-reads",
     "href": "03-projects/project-01.html#step-9-always-look-at-the-reads",
-    "title": "19  Project 1",
-    "section": "19.12 Step 9 — Always look at the reads",
-    "text": "19.12 Step 9 — Always look at the reads\nNever trust a variant you have not seen. Open the candidate in the text alignment viewer (q to quit, ? for help):\nsingularity exec containers/samtools_1.19.sif samtools tview -p CBF_locus:15900 results/bam/S1.sorted.bam data/reference/CBF_locus.fa\nsingularity exec containers/samtools_1.19.sif samtools tview -p CBF_locus:15900 results/bam/N1.sorted.bam data/reference/CBF_locus.fa\nOr without the interactive viewer:\nsingularity exec containers/samtools_1.19.sif samtools tview -d T -p CBF_locus:15900 results/bam/S1.sorted.bam data/reference/CBF_locus.fa | head -15",
+    "title": "20  Project 1",
+    "section": "20.12 Step 9 — Always look at the reads",
+    "text": "20.12 Step 9 — Always look at the reads\nNever trust a variant you have not seen. Open the candidate in the text alignment viewer (q to quit, ? for help):\nsingularity exec containers/samtools_1.19.sif samtools tview -p CBF_locus:15900 results/bam/S1.sorted.bam data/reference/CBF_locus.fa\nsingularity exec containers/samtools_1.19.sif samtools tview -p CBF_locus:15900 results/bam/N1.sorted.bam data/reference/CBF_locus.fa\nOr without the interactive viewer:\nsingularity exec containers/samtools_1.19.sif samtools tview -d T -p CBF_locus:15900 results/bam/S1.sorted.bam data/reference/CBF_locus.fa | head -15",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Project 1</span>"
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 1</span>"
     ]
   },
   {
     "objectID": "03-projects/project-01.html#challenges",
     "href": "03-projects/project-01.html#challenges",
-    "title": "19  Project 1",
-    "section": "19.13 Challenges",
-    "text": "19.13 Challenges\n\nA. Write the whole analysis as one script, my_pipeline.sh, that takes the sample names from a text file. Compare it with scripts/run_all.sh.\nB. Run bcftools csq on all filtered variants and count the consequence types with cut, sort and uniq -c. Which genes carry missense variants?\nC. Use bcftools consensus to build the CBF2 sequence of S1, and translate it with seqkit translate (the gene is on the minus strand).\nD. Subsample N1 to 25 % of its reads with seqkit sample -p 0.25 -s 11 (use the same seed for R1 and R2) and repeat the calling for that sample. Which variants are lost first?\nE. Repeat Step 5 with QUAL&lt;100. How many true variants do you lose? answers/planted_variants.tsv lists the variants that were put into the data.",
+    "title": "20  Project 1",
+    "section": "20.13 Challenges",
+    "text": "20.13 Challenges\n\nA. Write the whole analysis as one script, my_pipeline.sh, that takes the sample names from a text file. Compare it with scripts/run_all.sh.\nB. Run bcftools csq on all filtered variants and count the consequence types with cut, sort and uniq -c. Which genes carry missense variants?\nC. Use bcftools consensus to build the CBF2 sequence of S1, and translate it with seqkit translate (the gene is on the minus strand).\nD. Subsample N1 to 25 % of its reads with seqkit sample -p 0.25 -s 11 (use the same seed for R1 and R2) and repeat the calling for that sample. Which variants are lost first?\nE. Repeat Step 5 with QUAL&lt;100. How many true variants do you lose? answers/planted_variants.tsv lists the variants that were put into the data.",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Project 1</span>"
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 1</span>"
     ]
   },
   {
     "objectID": "03-projects/project-02.html",
     "href": "03-projects/project-02.html",
-    "title": "20  Project 2",
+    "title": "21  Project 2",
     "section": "",
-    "text": "20.1 1. The biological question\nApplied Bioinformatics — command-line tutorial project Time: about 3 hours. Compute: a cluster with Slurm and Singularity (every step is short).\nA metagenome is sequenced, assembled into contigs, and the contigs are sorted (“binned”) into draft genomes: metagenome-assembled genomes, MAGs. A MAG has no name. The first question is always what is it?, and the most robust answer comes from a phylogenetic tree built from many conserved genes.\nYou are given 14 anonymous MAGs, MAG_01 … MAG_14, all recovered from human oral metagenomes (saliva, dental plaque, dental calculus). You will:\nUsing a concatenated set of ribosomal proteins is the approach of Hug et al. (2016) Nature Microbiology 1:16048, “A new view of the tree of life”; tools such as GTDB-Tk and PhyloPhlAn automate the same idea with larger marker sets. Here you do it by hand, so you see every step.",
+    "text": "21.1 1. The biological question\nApplied Bioinformatics — command-line tutorial project Time: about 3 hours. Compute: a cluster with Slurm and Singularity (every step is short).\nA metagenome is sequenced, assembled into contigs, and the contigs are sorted (“binned”) into draft genomes: metagenome-assembled genomes, MAGs. A MAG has no name. The first question is always what is it?, and the most robust answer comes from a phylogenetic tree built from many conserved genes.\nYou are given 14 anonymous MAGs, MAG_01 … MAG_14, all recovered from human oral metagenomes (saliva, dental plaque, dental calculus). You will:\nUsing a concatenated set of ribosomal proteins is the approach of Hug et al. (2016) Nature Microbiology 1:16048, “A new view of the tree of life”; tools such as GTDB-Tk and PhyloPhlAn automate the same idea with larger marker sets. Here you do it by hand, so you see every step.",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2</span>"
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Project 2</span>"
     ]
   },
   {
     "objectID": "03-projects/project-02.html#the-biological-question",
     "href": "03-projects/project-02.html#the-biological-question",
-    "title": "20  Project 2",
+    "title": "21  Project 2",
     "section": "",
     "text": "predict the genes of every MAG,\nfind 16 universal ribosomal proteins in each of them with profile HMMs,\nalign each protein, trim the alignments and concatenate them,\ninfer a maximum-likelihood tree, root it and read it,\ncompare your tree with the taxonomy that the submitters assigned.",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2</span>"
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Project 2</span>"
     ]
   },
   {
     "objectID": "03-projects/project-02.html#the-data",
     "href": "03-projects/project-02.html#the-data",
-    "title": "20  Project 2",
-    "section": "20.2 2. The data",
-    "text": "20.2 2. The data\ndata/\n├── mags/MAG_01.fna.gz … MAG_14.fna.gz   14 real MAGs downloaded from NCBI GenBank (complete, unmodified)\n└── markers/\n    ├── ribosomal_16.hmm                 16 Pfam profile HMMs of ribosomal proteins\n    └── marker_list.txt                  their names\nThe MAGs are real public assemblies. Their accessions, source studies and assigned taxonomy are in answers/mag_metadata.tsv. Do not open that file until Step 10.",
+    "title": "21  Project 2",
+    "section": "21.2 2. The data",
+    "text": "21.2 2. The data\ndata/\n├── mags/MAG_01.fna.gz … MAG_14.fna.gz   14 real MAGs downloaded from NCBI GenBank (complete, unmodified)\n└── markers/\n    ├── ribosomal_16.hmm                 16 Pfam profile HMMs of ribosomal proteins\n    └── marker_list.txt                  their names\nThe MAGs are real public assemblies. Their accessions, source studies and assigned taxonomy are in answers/mag_metadata.tsv. Do not open that file until Step 10.",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2</span>"
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Project 2</span>"
     ]
   },
   {
     "objectID": "03-projects/project-02.html#setup",
     "href": "03-projects/project-02.html#setup",
-    "title": "20  Project 2",
-    "section": "20.3 3. Setup",
-    "text": "20.3 3. Setup\nLet’s first create our project folder and downlad the data:\ncd /arf/scratch/${USER}/Lectures\nmkdir -p Project02\ncd Project02\nThen let’s download the data:\nwget https://github.com/emrahkirdok/bioinformatics/raw/refs/heads/main/03-projects/project-02/data.tar.gz\ntar -xzvf data.tar.gz\nNow let’s check if the data exist:\nls data\nThe tools run from Singularity containers, and the steps run as Slurm jobs on the cluster. All commands are run from the project root.\nDownload the containers with the commands in the previous topics. You do this only once.\nCreate the output folders:\nmkdir -p logs\nmkdir -p results/genomes results/proteins results/hmm results/markers results/aln results/tree\nThe logs folder must exist before you submit a job, because Slurm writes its messages there.\n\n20.3.1 How to run a tool\nEvery tool is started with singularity exec, the container, and then the command:\nsingularity exec containers/seqkit_2.3.1.sif seqkit version\nCommands such as awk, sort and grep are already on the system and do not need a container.\n\n\n20.3.2 How to submit a job\nShort commands that only look at a file can be typed in the terminal. The analysis steps are submitted as jobs. Each step below names its job file. Submit it like this:\nsbatch scripts/01_prepare_mags.sh\nIf the job file is not in your copy of the project, write it yourself: copy the #SBATCH lines from ../sbatch-example.sh without changing them, and add the commands of the step.\nCheck your jobs, and read the messages when a job is finished:\nsqueue -u $USER\nls logs\nEach step needs the results of the step before it. Wait until a job is finished before you submit the next one, and look at its .err file if a result is missing.",
+    "title": "21  Project 2",
+    "section": "21.3 3. Setup",
+    "text": "21.3 3. Setup\nLet’s first create our project folder and downlad the data:\ncd /arf/scratch/${USER}/Lectures\nmkdir -p Project02\ncd Project02\nThen let’s download the data:\nwget https://github.com/emrahkirdok/bioinformatics/raw/refs/heads/main/03-projects/project-02/data.tar.gz\ntar -xzvf data.tar.gz\nNow let’s check if the data exist:\nls data\nThe tools run from Singularity containers, and the steps run as Slurm jobs on the cluster. All commands are run from the project root.\nDownload the containers with the commands in the previous topics. You do this only once.\nCreate the output folders:\nmkdir -p logs\nmkdir -p results/genomes results/proteins results/hmm results/markers results/aln results/tree\nThe logs folder must exist before you submit a job, because Slurm writes its messages there.\n\n21.3.1 How to run a tool\nEvery tool is started with singularity exec, the container, and then the command:\nsingularity exec containers/seqkit_2.3.1.sif seqkit version\nCommands such as awk, sort and grep are already on the system and do not need a container.\n\n\n21.3.2 How to submit a job\nShort commands that only look at a file can be typed in the terminal. The analysis steps are submitted as jobs. Each step below names its job file. Submit it like this:\nsbatch scripts/01_prepare_mags.sh\nIf the job file is not in your copy of the project, write it yourself: copy the #SBATCH lines from ../sbatch-example.sh without changing them, and add the commands of the step.\nCheck your jobs, and read the messages when a job is finished:\nsqueue -u $USER\nls logs\nEach step needs the results of the step before it. Wait until a job is finished before you submit the next one, and look at its .err file if a result is missing.",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2</span>"
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Project 2</span>"
     ]
   },
   {
     "objectID": "03-projects/project-02.html#step-1-get-to-know-the-mags",
     "href": "03-projects/project-02.html#step-1-get-to-know-the-mags",
-    "title": "20  Project 2",
-    "section": "20.4 Step 1 — Get to know the MAGs",
-    "text": "20.4 Step 1 — Get to know the MAGs\nDownload the job script:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/01_prepare_mags.sh -P scripts\nJob file: scripts/01_prepare_mags.sh\nfor f in data/mags/*.fna.gz; do\n    gunzip -c $f &gt; results/genomes/$(basename $f .gz)\ndone\n\ngrep -c '&gt;' results/genomes/*.fna\nsingularity exec containers/seqkit_2.3.1.sif seqkit stats -a -T results/genomes/*.fna | cut -f1,4,5,13,16 | column -t\nQuestions 1. Which MAG is the most fragmented? Which is the most contiguous? Which statistic tells you? 2. GC content ranges widely. Group the MAGs by GC content. Do you expect MAGs with similar GC to be related? Keep your guess and check it at the end.",
+    "title": "21  Project 2",
+    "section": "21.4 Step 1 — Get to know the MAGs",
+    "text": "21.4 Step 1 — Get to know the MAGs\nDownload the job script:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/01_prepare_mags.sh -P scripts\nJob file: scripts/01_prepare_mags.sh\nfor f in data/mags/*.fna.gz; do\n    gunzip -c $f &gt; results/genomes/$(basename $f .gz)\ndone\n\ngrep -c '&gt;' results/genomes/*.fna\nsingularity exec containers/seqkit_2.3.1.sif seqkit stats -a -T results/genomes/*.fna | cut -f1,4,5,13,16 | column -t\nQuestions 1. Which MAG is the most fragmented? Which is the most contiguous? Which statistic tells you? 2. GC content ranges widely. Group the MAGs by GC content. Do you expect MAGs with similar GC to be related? Keep your guess and check it at the end.",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2</span>"
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Project 2</span>"
     ]
   },
   {
     "objectID": "03-projects/project-02.html#step-2-predict-genes",
     "href": "03-projects/project-02.html#step-2-predict-genes",
-    "title": "20  Project 2",
-    "section": "20.5 Step 2 — Predict genes",
-    "text": "20.5 Step 2 — Predict genes\nDownload the job script:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/02_gene_prediction.sh -P scripts\nJob file: scripts/02_gene_prediction.sh\nsingularity exec containers/prodigal_2.6.3.sif prodigal -i results/genomes/MAG_01.fna -a results/proteins/MAG_01.faa -p single -q -o /dev/null\ngrep -c '&gt;' results/proteins/MAG_01.faa\nhead -2 results/proteins/MAG_01.faa\nThe protein names are contigname_genenumber. Now all of them:\nfor f in results/genomes/*.fna; do\n    m=$(basename $f .fna)\n    singularity exec containers/prodigal_2.6.3.sif prodigal -i $f -a results/proteins/$m.faa -p single -q -o /dev/null\ndone\n\ngrep -c '&gt;' results/proteins/*.faa\nQuestion 3. Roughly how many genes per megabase do you find? Is this what you expect for prokaryotes?",
+    "title": "21  Project 2",
+    "section": "21.5 Step 2 — Predict genes",
+    "text": "21.5 Step 2 — Predict genes\nDownload the job script:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/02_gene_prediction.sh -P scripts\nJob file: scripts/02_gene_prediction.sh\nsingularity exec containers/prodigal_2.6.3.sif prodigal -i results/genomes/MAG_01.fna -a results/proteins/MAG_01.faa -p single -q -o /dev/null\ngrep -c '&gt;' results/proteins/MAG_01.faa\nhead -2 results/proteins/MAG_01.faa\nThe protein names are contigname_genenumber. Now all of them:\nfor f in results/genomes/*.fna; do\n    m=$(basename $f .fna)\n    singularity exec containers/prodigal_2.6.3.sif prodigal -i $f -a results/proteins/$m.faa -p single -q -o /dev/null\ndone\n\ngrep -c '&gt;' results/proteins/*.faa\nQuestion 3. Roughly how many genes per megabase do you find? Is this what you expect for prokaryotes?",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2</span>"
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Project 2</span>"
     ]
   },
   {
     "objectID": "03-projects/project-02.html#step-3-search-for-the-marker-proteins",
     "href": "03-projects/project-02.html#step-3-search-for-the-marker-proteins",
-    "title": "20  Project 2",
-    "section": "20.6 Step 3 — Search for the marker proteins",
-    "text": "20.6 Step 3 — Search for the marker proteins\nDownload the job script:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/03_marker_search.sh -P scripts\nJob file: scripts/03_marker_search.sh\ncat data/markers/marker_list.txt\ngrep -E '^(NAME|ACC|LENG|GA)' data/markers/ribosomal_16.hmm | head -8\n\nfor f in results/proteins/*.faa; do\n    m=$(basename $f .faa)\n    singularity exec containers/hmmer_3.4.sif hmmsearch --cut_ga --tblout results/hmm/$m.tbl data/markers/ribosomal_16.hmm $f &gt; /dev/null\ndone\n\ngrep -v '^#' results/hmm/MAG_01.tbl | awk '{print $3, $1, $5, $6}' | column -t\nColumns printed: marker, protein, E-value, bit score. --cut_ga uses the curated “gathering” threshold stored in each Pfam model instead of an arbitrary E-value.",
+    "title": "21  Project 2",
+    "section": "21.6 Step 3 — Search for the marker proteins",
+    "text": "21.6 Step 3 — Search for the marker proteins\nDownload the job script:\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/03_marker_search.sh -P scripts\nJob file: scripts/03_marker_search.sh\ncat data/markers/marker_list.txt\ngrep -E '^(NAME|ACC|LENG|GA)' data/markers/ribosomal_16.hmm | head -8\n\nfor f in results/proteins/*.faa; do\n    m=$(basename $f .faa)\n    singularity exec containers/hmmer_3.4.sif hmmsearch --cut_ga --tblout results/hmm/$m.tbl data/markers/ribosomal_16.hmm $f &gt; /dev/null\ndone\n\ngrep -v '^#' results/hmm/MAG_01.tbl | awk '{print $3, $1, $5, $6}' | column -t\nColumns printed: marker, protein, E-value, bit score. --cut_ga uses the curated “gathering” threshold stored in each Pfam model instead of an arbitrary E-value.",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2</span>"
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Project 2</span>"
     ]
   },
   {
     "objectID": "03-projects/project-02.html#step-4-one-best-hit-per-marker-per-mag",
     "href": "03-projects/project-02.html#step-4-one-best-hit-per-marker-per-mag",
-    "title": "20  Project 2",
-    "section": "20.7 Step 4 — One best hit per marker per MAG",
-    "text": "20.7 Step 4 — One best hit per marker per MAG\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/04_best_hits.sh -P scripts\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/05_marker_counts.sh -P scripts\nJob files: scripts/04_best_hits.sh, scripts/05_marker_counts.sh\nA marker can hit more than one protein in a genome. Look at Ribosomal_L1 in MAG_03:\ngrep -v '^#' results/hmm/MAG_03.tbl | awk '$3==\"Ribosomal_L1\" {print $1, $5, $6}'\nWe keep only the best-scoring protein. The trick: sort by MAG, marker and descending score, then keep the first line of each (MAG, marker) pair.\nfor t in results/hmm/*.tbl; do\n    m=$(basename $t .tbl)\n    grep -v '^#' $t | awk -v m=$m '{print m\"\\t\"$3\"\\t\"$1\"\\t\"$6}'\ndone | sort -k1,1 -k2,2 -k4,4gr | awk '!seen[$1,$2]++' &gt; results/best_hits.tsv\n\nhead results/best_hits.tsv\nCount the markers per MAG:\n( echo -e \"MAG\\tn_markers\"\n  for f in results/genomes/*.fna; do\n      m=$(basename $f .fna)\n      echo -e \"$m\\t$(awk -v m=$m '$1==m' results/best_hits.tsv | wc -l)\"\n  done ) &gt; results/marker_counts.tsv\n\ncat results/marker_counts.tsv\nQuestions 4. Which markers are missing from which MAGs? (Hint: cut -f2 results/best_hits.tsv | sort | uniq -c.) 5. One MAG has no marker at all, although it has more than 1,600 predicted genes. Look at its assembly statistics from Step 1. Why are ribosomal protein genes (and rRNA genes) so often missing from MAGs? What does this mean for a tree-based classification of that MAG? 6. Explain what awk '!seen[$1,$2]++' does.\nMAGs with too few markers cannot be placed reliably. Keep those with at least 8:\nawk 'NR&gt;1 && $2&gt;=8 {print $1}' results/marker_counts.tsv &gt; results/mags_kept.txt\ncat results/mags_kept.txt",
+    "title": "21  Project 2",
+    "section": "21.7 Step 4 — One best hit per marker per MAG",
+    "text": "21.7 Step 4 — One best hit per marker per MAG\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/04_best_hits.sh -P scripts\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/05_marker_counts.sh -P scripts\nJob files: scripts/04_best_hits.sh, scripts/05_marker_counts.sh\nA marker can hit more than one protein in a genome. Look at Ribosomal_L1 in MAG_03:\ngrep -v '^#' results/hmm/MAG_03.tbl | awk '$3==\"Ribosomal_L1\" {print $1, $5, $6}'\nWe keep only the best-scoring protein. The trick: sort by MAG, marker and descending score, then keep the first line of each (MAG, marker) pair.\nfor t in results/hmm/*.tbl; do\n    m=$(basename $t .tbl)\n    grep -v '^#' $t | awk -v m=$m '{print m\"\\t\"$3\"\\t\"$1\"\\t\"$6}'\ndone | sort -k1,1 -k2,2 -k4,4gr | awk '!seen[$1,$2]++' &gt; results/best_hits.tsv\n\nhead results/best_hits.tsv\nCount the markers per MAG:\n( echo -e \"MAG\\tn_markers\"\n  for f in results/genomes/*.fna; do\n      m=$(basename $f .fna)\n      echo -e \"$m\\t$(awk -v m=$m '$1==m' results/best_hits.tsv | wc -l)\"\n  done ) &gt; results/marker_counts.tsv\n\ncat results/marker_counts.tsv\nQuestions 4. Which markers are missing from which MAGs? (Hint: cut -f2 results/best_hits.tsv | sort | uniq -c.) 5. One MAG has no marker at all, although it has more than 1,600 predicted genes. Look at its assembly statistics from Step 1. Why are ribosomal protein genes (and rRNA genes) so often missing from MAGs? What does this mean for a tree-based classification of that MAG? 6. Explain what awk '!seen[$1,$2]++' does.\nMAGs with too few markers cannot be placed reliably. Keep those with at least 8:\nawk 'NR&gt;1 && $2&gt;=8 {print $1}' results/marker_counts.tsv &gt; results/mags_kept.txt\ncat results/mags_kept.txt",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2</span>"
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Project 2</span>"
     ]
   },
   {
     "objectID": "03-projects/project-02.html#step-5-collect-the-sequences-one-file-per-marker",
     "href": "03-projects/project-02.html#step-5-collect-the-sequences-one-file-per-marker",
-    "title": "20  Project 2",
-    "section": "20.8 Step 5 — Collect the sequences, one file per marker",
-    "text": "20.8 Step 5 — Collect the sequences, one file per marker\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/06_marker_sequences.sh -P scripts\nJob file: scripts/06_marker_sequences.sh\nFor the tree, every sequence must carry the name of its MAG, not of its protein.\nfor k in $(cat data/markers/marker_list.txt); do\n    : &gt; results/markers/$k.faa                  # create / empty the file\n    for m in $(cat results/mags_kept.txt); do\n        p=$(awk -v m=$m -v k=$k '$1==m && $2==k {print $3}' results/best_hits.tsv)\n        if [ -n \"$p\" ]; then\n            singularity exec containers/seqkit_2.3.1.sif seqkit grep -p \"$p\" results/proteins/$m.faa \\\n              | singularity exec containers/seqkit_2.3.1.sif seqkit replace -p '.+' -r \"$m\" \\\n              | sed 's/\\*$//' &gt;&gt; results/markers/$k.faa\n        fi\n    done\ndone\n\ngrep -c '&gt;' results/markers/*.faa",
+    "title": "21  Project 2",
+    "section": "21.8 Step 5 — Collect the sequences, one file per marker",
+    "text": "21.8 Step 5 — Collect the sequences, one file per marker\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/06_marker_sequences.sh -P scripts\nJob file: scripts/06_marker_sequences.sh\nFor the tree, every sequence must carry the name of its MAG, not of its protein.\nfor k in $(cat data/markers/marker_list.txt); do\n    : &gt; results/markers/$k.faa                  # create / empty the file\n    for m in $(cat results/mags_kept.txt); do\n        p=$(awk -v m=$m -v k=$k '$1==m && $2==k {print $3}' results/best_hits.tsv)\n        if [ -n \"$p\" ]; then\n            singularity exec containers/seqkit_2.3.1.sif seqkit grep -p \"$p\" results/proteins/$m.faa \\\n              | singularity exec containers/seqkit_2.3.1.sif seqkit replace -p '.+' -r \"$m\" \\\n              | sed 's/\\*$//' &gt;&gt; results/markers/$k.faa\n        fi\n    done\ndone\n\ngrep -c '&gt;' results/markers/*.faa",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2</span>"
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Project 2</span>"
     ]
   },
   {
     "objectID": "03-projects/project-02.html#step-6-align-and-trim",
     "href": "03-projects/project-02.html#step-6-align-and-trim",
-    "title": "20  Project 2",
-    "section": "20.9 Step 6 — Align and trim",
-    "text": "20.9 Step 6 — Align and trim\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/07_align_and_trim.sh -P scripts\nJob file: scripts/07_align_and_trim.sh\nfor k in $(cat data/markers/marker_list.txt); do\n    singularity exec containers/mafft_7.505.sif mafft --auto --quiet results/markers/$k.faa &gt; results/aln/$k.aln.faa\n    singularity exec containers/trimal_1.5.0.sif trimal -in results/aln/$k.aln.faa -out results/aln/$k.trim.faa -gappyout\n    sed -i 's/ .*//' results/aln/$k.trim.faa     # trimal adds the length to the header; remove it\ndone\n\nsingularity exec containers/seqkit_2.3.1.sif seqkit stats results/aln/*.aln.faa | column -t\nsingularity exec containers/seqkit_2.3.1.sif seqkit stats results/aln/*.trim.faa | column -t\nLook at one alignment in the terminal:\nsingularity exec containers/seqkit_2.3.1.sif seqkit fx2tab results/aln/Ribosomal_S19.trim.faa | cut -f1,2 | cut -c1-110\nQuestions 7. How many columns did trimming remove from each alignment? Why remove columns at all? 8. Which MAG looks most different from the others in the S19 alignment?",
+    "title": "21  Project 2",
+    "section": "21.9 Step 6 — Align and trim",
+    "text": "21.9 Step 6 — Align and trim\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/07_align_and_trim.sh -P scripts\nJob file: scripts/07_align_and_trim.sh\nfor k in $(cat data/markers/marker_list.txt); do\n    singularity exec containers/mafft_7.505.sif mafft --auto --quiet results/markers/$k.faa &gt; results/aln/$k.aln.faa\n    singularity exec containers/trimal_1.5.0.sif trimal -in results/aln/$k.aln.faa -out results/aln/$k.trim.faa -gappyout\n    sed -i 's/ .*//' results/aln/$k.trim.faa     # trimal adds the length to the header; remove it\ndone\n\nsingularity exec containers/seqkit_2.3.1.sif seqkit stats results/aln/*.aln.faa | column -t\nsingularity exec containers/seqkit_2.3.1.sif seqkit stats results/aln/*.trim.faa | column -t\nLook at one alignment in the terminal:\nsingularity exec containers/seqkit_2.3.1.sif seqkit fx2tab results/aln/Ribosomal_S19.trim.faa | cut -f1,2 | cut -c1-110\nQuestions 7. How many columns did trimming remove from each alignment? Why remove columns at all? 8. Which MAG looks most different from the others in the S19 alignment?",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2</span>"
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Project 2</span>"
     ]
   },
   {
     "objectID": "03-projects/project-02.html#step-7-concatenate-into-a-supermatrix",
     "href": "03-projects/project-02.html#step-7-concatenate-into-a-supermatrix",
-    "title": "20  Project 2",
-    "section": "20.10 Step 7 — Concatenate into a supermatrix",
-    "text": "20.10 Step 7 — Concatenate into a supermatrix\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/08_concatenate.sh -P scripts\nJob file: scripts/08_concatenate.sh\nEvery MAG gets one long sequence: marker 1 + marker 2 + … + marker 16. When a MAG lacks a marker, it gets gaps (-) of the right length. First put everything into one long table (marker, MAG, aligned sequence), then let awk build the matrix.\nfor k in $(cat data/markers/marker_list.txt); do\n    singularity exec containers/seqkit_2.3.1.sif seqkit fx2tab results/aln/$k.trim.faa | awk -v k=$k '{print k\"\\t\"$1\"\\t\"$2}'\ndone &gt; results/aln/all_markers.tsv\n\nawk -F'\\t' '\n    NR==FNR { mags[++n]=$1; next }                       # 1st file: list of MAGs\n    { seq[$1,$2]=$3; len[$1]=length($3)                  # 2nd file: the long table\n      if (!($1 in seen)) { seen[$1]; order[++nk]=$1 } }\n    END {\n      for (i=1; i&lt;=n; i++) {\n        s=\"\"\n        for (j=1; j&lt;=nk; j++) {\n          k=order[j]\n          if ((k,mags[i]) in seq) s = s seq[k,mags[i]]\n          else { g=sprintf(\"%*s\", len[k], \"\"); gsub(/ /,\"-\",g); s = s g }\n        }\n        print \"&gt;\" mags[i] \"\\n\" s\n      }\n    }' results/mags_kept.txt results/aln/all_markers.tsv &gt; results/aln/concatenated.faa\n\nsingularity exec containers/seqkit_2.3.1.sif seqkit stats results/aln/concatenated.faa\nQuestions 9. How long is the supermatrix? Check that it equals the sum of the 16 trimmed alignment lengths, using one command line. 10. What fraction of each MAG’s row is gaps? (Hint: seqkit fx2tab -n -B - reports the percentage of a given character.)",
+    "title": "21  Project 2",
+    "section": "21.10 Step 7 — Concatenate into a supermatrix",
+    "text": "21.10 Step 7 — Concatenate into a supermatrix\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/08_concatenate.sh -P scripts\nJob file: scripts/08_concatenate.sh\nEvery MAG gets one long sequence: marker 1 + marker 2 + … + marker 16. When a MAG lacks a marker, it gets gaps (-) of the right length. First put everything into one long table (marker, MAG, aligned sequence), then let awk build the matrix.\nfor k in $(cat data/markers/marker_list.txt); do\n    singularity exec containers/seqkit_2.3.1.sif seqkit fx2tab results/aln/$k.trim.faa | awk -v k=$k '{print k\"\\t\"$1\"\\t\"$2}'\ndone &gt; results/aln/all_markers.tsv\n\nawk -F'\\t' '\n    NR==FNR { mags[++n]=$1; next }                       # 1st file: list of MAGs\n    { seq[$1,$2]=$3; len[$1]=length($3)                  # 2nd file: the long table\n      if (!($1 in seen)) { seen[$1]; order[++nk]=$1 } }\n    END {\n      for (i=1; i&lt;=n; i++) {\n        s=\"\"\n        for (j=1; j&lt;=nk; j++) {\n          k=order[j]\n          if ((k,mags[i]) in seq) s = s seq[k,mags[i]]\n          else { g=sprintf(\"%*s\", len[k], \"\"); gsub(/ /,\"-\",g); s = s g }\n        }\n        print \"&gt;\" mags[i] \"\\n\" s\n      }\n    }' results/mags_kept.txt results/aln/all_markers.tsv &gt; results/aln/concatenated.faa\n\nsingularity exec containers/seqkit_2.3.1.sif seqkit stats results/aln/concatenated.faa\nQuestions 9. How long is the supermatrix? Check that it equals the sum of the 16 trimmed alignment lengths, using one command line. 10. What fraction of each MAG’s row is gaps? (Hint: seqkit fx2tab -n -B - reports the percentage of a given character.)",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2</span>"
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Project 2</span>"
     ]
   },
   {
     "objectID": "03-projects/project-02.html#step-8-infer-the-tree",
     "href": "03-projects/project-02.html#step-8-infer-the-tree",
-    "title": "20  Project 2",
-    "section": "20.11 Step 8 — Infer the tree",
-    "text": "20.11 Step 8 — Infer the tree\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/09_tree.sh -P scripts\nJob file: scripts/09_tree.sh\nsingularity exec containers/fasttree_2.1.11.sif FastTree -lg -gamma results/aln/concatenated.faa &gt; results/tree/mags.fasttree.nwk\ncat results/tree/mags.fasttree.nwk\nsingularity exec containers/newick_utils_1.6.sif nw_display results/tree/mags.fasttree.nwk\nThe Newick file is the tree; the numbers after the closing brackets are local support values (0–1), the numbers after the colons are branch lengths in substitutions per site. (nw_display shows underscores as spaces.)",
+    "title": "21  Project 2",
+    "section": "21.11 Step 8 — Infer the tree",
+    "text": "21.11 Step 8 — Infer the tree\nwget https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/09_tree.sh -P scripts\nJob file: scripts/09_tree.sh\nsingularity exec containers/fasttree_2.1.11.sif FastTree -lg -gamma results/aln/concatenated.faa &gt; results/tree/mags.fasttree.nwk\ncat results/tree/mags.fasttree.nwk\nsingularity exec containers/newick_utils_1.6.sif nw_display results/tree/mags.fasttree.nwk\nThe Newick file is the tree; the numbers after the closing brackets are local support values (0–1), the numbers after the colons are branch lengths in substitutions per site. (nw_display shows underscores as spaces.)",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2</span>"
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Project 2</span>"
     ]
   },
   {
     "objectID": "03-projects/project-02.html#step-9-root-the-tree",
     "href": "03-projects/project-02.html#step-9-root-the-tree",
-    "title": "20  Project 2",
-    "section": "20.12 Step 9 — Root the tree",
-    "text": "20.12 Step 9 — Root the tree\nThe job of Step 8, sbatch/09_tree.sh, also roots the tree. The commands below show how it is done.\nFastTree’s output is unrooted; the drawing just starts somewhere. One leaf sits on a very long branch, far from everything else. Find it:\nsingularity exec containers/newick_utils_1.6.sif nw_distance -n -m p results/tree/mags.fasttree.nwk | sort -k2,2gr | head\nGo back to its S19 alignment row, its GC content, and its hmmsearch scores. This MAG is not a bacterium. An archaeon among bacteria is a natural outgroup:\nsingularity exec containers/newick_utils_1.6.sif nw_reroot results/tree/mags.fasttree.nwk MAG_12 &gt; results/tree/mags.rooted.nwk\nsingularity exec containers/newick_utils_1.6.sif nw_display results/tree/mags.rooted.nwk\nQuestions 11. Which groups of MAGs have strong support (≥ 0.95)? Which branches are poorly supported, and where in the tree are they — near the tips or deep? 12. Propose how many phyla are present, based only on the tree.",
+    "title": "21  Project 2",
+    "section": "21.12 Step 9 — Root the tree",
+    "text": "21.12 Step 9 — Root the tree\nThe job of Step 8, sbatch/09_tree.sh, also roots the tree. The commands below show how it is done.\nFastTree’s output is unrooted; the drawing just starts somewhere. One leaf sits on a very long branch, far from everything else. Find it:\nsingularity exec containers/newick_utils_1.6.sif nw_distance -n -m p results/tree/mags.fasttree.nwk | sort -k2,2gr | head\nGo back to its S19 alignment row, its GC content, and its hmmsearch scores. This MAG is not a bacterium. An archaeon among bacteria is a natural outgroup:\nsingularity exec containers/newick_utils_1.6.sif nw_reroot results/tree/mags.fasttree.nwk MAG_12 &gt; results/tree/mags.rooted.nwk\nsingularity exec containers/newick_utils_1.6.sif nw_display results/tree/mags.rooted.nwk\nQuestions 11. Which groups of MAGs have strong support (≥ 0.95)? Which branches are poorly supported, and where in the tree are they — near the tips or deep? 12. Propose how many phyla are present, based only on the tree.",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2</span>"
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Project 2</span>"
     ]
   },
   {
     "objectID": "03-projects/project-02.html#step-10-reveal-the-names",
     "href": "03-projects/project-02.html#step-10-reveal-the-names",
-    "title": "20  Project 2",
-    "section": "20.13 Step 10 — Reveal the names",
-    "text": "20.13 Step 10 — Reveal the names\ncolumn -t -s $'\\t' answers/mag_metadata.tsv | less -S\nsingularity exec containers/newick_utils_1.6.sif nw_rename results/tree/mags.rooted.nwk answers/leaf_names.tsv | singularity exec containers/newick_utils_1.6.sif nw_display -w 110 -\nQuestions 13. Does every well-supported clade correspond to one phylum? List the clades and their phyla. 14. Porphyromonas gingivalis, Tannerella forsythia and Treponema denticola form the “red complex” of periodontal disease. Are they a clade? What does that tell you about the difference between an ecological group and a phylogenetic group? 15. Was your GC-content guess from Question 2 right? Find one pair of MAGs with similar GC that are unrelated, and one related pair with different GC. 16. The relationships between phyla have low support. Give two reasons why 2,485 amino-acid positions from 13 genomes cannot resolve them. 17. MAG_14 was labelled by its submitter but could not enter our tree. Suggest two other ways to check its identity from the command line.",
+    "title": "21  Project 2",
+    "section": "21.13 Step 10 — Reveal the names",
+    "text": "21.13 Step 10 — Reveal the names\ncolumn -t -s $'\\t' answers/mag_metadata.tsv | less -S\nsingularity exec containers/newick_utils_1.6.sif nw_rename results/tree/mags.rooted.nwk answers/leaf_names.tsv | singularity exec containers/newick_utils_1.6.sif nw_display -w 110 -\nQuestions 13. Does every well-supported clade correspond to one phylum? List the clades and their phyla. 14. Porphyromonas gingivalis, Tannerella forsythia and Treponema denticola form the “red complex” of periodontal disease. Are they a clade? What does that tell you about the difference between an ecological group and a phylogenetic group? 15. Was your GC-content guess from Question 2 right? Find one pair of MAGs with similar GC that are unrelated, and one related pair with different GC. 16. The relationships between phyla have low support. Give two reasons why 2,485 amino-acid positions from 13 genomes cannot resolve them. 17. MAG_14 was labelled by its submitter but could not enter our tree. Suggest two other ways to check its identity from the command line.",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2</span>"
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Project 2</span>"
     ]
   },
   {
     "objectID": "03-projects/project-02.html#challenges",
     "href": "03-projects/project-02.html#challenges",
-    "title": "20  Project 2",
-    "section": "20.14 Challenges",
-    "text": "20.14 Challenges\n\nA. Change the threshold in Step 4 from 8 to 16 markers (complete data only) and rebuild the tree. Does the topology change?\nB. Build 16 single-gene trees in a loop and compare them with the concatenated tree using nw_topology and diff. Which markers disagree, and why is a single short protein a weak marker?\nC. Use the IQ-TREE container from CONTAINERS.md: singularity exec containers/iqtree_2.3.6.sif iqtree2 -s results/aln/concatenated.faa -m MFP -B 1000. Compare the ultrafast bootstrap values with FastTree’s local supports.\nD. Download two reference genomes of your choice from NCBI (for example an Escherichia coli and a Bacillus subtilis), add them to results/genomes/ and rerun everything. This is where your loop-based scripts pay off.\nE. Write the whole analysis as one script and compare it with scripts/run_all.sh.",
+    "title": "21  Project 2",
+    "section": "21.14 Challenges",
+    "text": "21.14 Challenges\n\nA. Change the threshold in Step 4 from 8 to 16 markers (complete data only) and rebuild the tree. Does the topology change?\nB. Build 16 single-gene trees in a loop and compare them with the concatenated tree using nw_topology and diff. Which markers disagree, and why is a single short protein a weak marker?\nC. Use the IQ-TREE container from CONTAINERS.md: singularity exec containers/iqtree_2.3.6.sif iqtree2 -s results/aln/concatenated.faa -m MFP -B 1000. Compare the ultrafast bootstrap values with FastTree’s local supports.\nD. Download two reference genomes of your choice from NCBI (for example an Escherichia coli and a Bacillus subtilis), add them to results/genomes/ and rerun everything. This is where your loop-based scripts pay off.\nE. Write the whole analysis as one script and compare it with scripts/run_all.sh.",
     "crumbs": [
       "Projects",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Project 2</span>"
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Project 2</span>"
     ]
   },
   {

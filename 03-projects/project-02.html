@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>20&nbsp; Project 2 – Biyoinformatik</title>
+<title>21&nbsp; Project 2 – Biyoinformatik</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -124,7 +124,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Kenar çubuğunu değiştir" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Yol"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../03-projects/project-info.html">Projects</a></li><li class="breadcrumb-item"><a href="../03-projects/project-02.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project 2</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Yol"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../03-projects/project-info.html">Projects</a></li><li class="breadcrumb-item"><a href="../03-projects/project-02.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Project 2</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Ara" onclick="window.quartoOpenSearch();">
@@ -309,14 +309,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../03-projects/download-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Downloading data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../03-projects/project-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Project 1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project 1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../03-projects/project-02.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project 2</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Project 2</span></span></a>
   </div>
 </li>
       </ul>
@@ -351,33 +357,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">İçindekiler</h2>
    
   <ul>
-  <li><a href="#the-biological-question" id="toc-the-biological-question" class="nav-link active" data-scroll-target="#the-biological-question"><span class="header-section-number">20.1</span> 1. The biological question</a></li>
-  <li><a href="#the-data" id="toc-the-data" class="nav-link" data-scroll-target="#the-data"><span class="header-section-number">20.2</span> 2. The data</a></li>
-  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup"><span class="header-section-number">20.3</span> 3. Setup</a>
+  <li><a href="#the-biological-question" id="toc-the-biological-question" class="nav-link active" data-scroll-target="#the-biological-question"><span class="header-section-number">21.1</span> 1. The biological question</a></li>
+  <li><a href="#the-data" id="toc-the-data" class="nav-link" data-scroll-target="#the-data"><span class="header-section-number">21.2</span> 2. The data</a></li>
+  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup"><span class="header-section-number">21.3</span> 3. Setup</a>
   <ul class="collapse">
-  <li><a href="#how-to-run-a-tool" id="toc-how-to-run-a-tool" class="nav-link" data-scroll-target="#how-to-run-a-tool"><span class="header-section-number">20.3.1</span> How to run a tool</a></li>
-  <li><a href="#how-to-submit-a-job" id="toc-how-to-submit-a-job" class="nav-link" data-scroll-target="#how-to-submit-a-job"><span class="header-section-number">20.3.2</span> How to submit a job</a></li>
+  <li><a href="#how-to-run-a-tool" id="toc-how-to-run-a-tool" class="nav-link" data-scroll-target="#how-to-run-a-tool"><span class="header-section-number">21.3.1</span> How to run a tool</a></li>
+  <li><a href="#how-to-submit-a-job" id="toc-how-to-submit-a-job" class="nav-link" data-scroll-target="#how-to-submit-a-job"><span class="header-section-number">21.3.2</span> How to submit a job</a></li>
   </ul></li>
-  <li><a href="#step-1-get-to-know-the-mags" id="toc-step-1-get-to-know-the-mags" class="nav-link" data-scroll-target="#step-1-get-to-know-the-mags"><span class="header-section-number">20.4</span> Step 1 — Get to know the MAGs</a></li>
-  <li><a href="#step-2-predict-genes" id="toc-step-2-predict-genes" class="nav-link" data-scroll-target="#step-2-predict-genes"><span class="header-section-number">20.5</span> Step 2 — Predict genes</a></li>
-  <li><a href="#step-3-search-for-the-marker-proteins" id="toc-step-3-search-for-the-marker-proteins" class="nav-link" data-scroll-target="#step-3-search-for-the-marker-proteins"><span class="header-section-number">20.6</span> Step 3 — Search for the marker proteins</a></li>
-  <li><a href="#step-4-one-best-hit-per-marker-per-mag" id="toc-step-4-one-best-hit-per-marker-per-mag" class="nav-link" data-scroll-target="#step-4-one-best-hit-per-marker-per-mag"><span class="header-section-number">20.7</span> Step 4 — One best hit per marker per MAG</a></li>
-  <li><a href="#step-5-collect-the-sequences-one-file-per-marker" id="toc-step-5-collect-the-sequences-one-file-per-marker" class="nav-link" data-scroll-target="#step-5-collect-the-sequences-one-file-per-marker"><span class="header-section-number">20.8</span> Step 5 — Collect the sequences, one file per marker</a></li>
-  <li><a href="#step-6-align-and-trim" id="toc-step-6-align-and-trim" class="nav-link" data-scroll-target="#step-6-align-and-trim"><span class="header-section-number">20.9</span> Step 6 — Align and trim</a></li>
-  <li><a href="#step-7-concatenate-into-a-supermatrix" id="toc-step-7-concatenate-into-a-supermatrix" class="nav-link" data-scroll-target="#step-7-concatenate-into-a-supermatrix"><span class="header-section-number">20.10</span> Step 7 — Concatenate into a supermatrix</a></li>
-  <li><a href="#step-8-infer-the-tree" id="toc-step-8-infer-the-tree" class="nav-link" data-scroll-target="#step-8-infer-the-tree"><span class="header-section-number">20.11</span> Step 8 — Infer the tree</a></li>
-  <li><a href="#step-9-root-the-tree" id="toc-step-9-root-the-tree" class="nav-link" data-scroll-target="#step-9-root-the-tree"><span class="header-section-number">20.12</span> Step 9 — Root the tree</a></li>
-  <li><a href="#step-10-reveal-the-names" id="toc-step-10-reveal-the-names" class="nav-link" data-scroll-target="#step-10-reveal-the-names"><span class="header-section-number">20.13</span> Step 10 — Reveal the names</a></li>
-  <li><a href="#challenges" id="toc-challenges" class="nav-link" data-scroll-target="#challenges"><span class="header-section-number">20.14</span> Challenges</a></li>
+  <li><a href="#step-1-get-to-know-the-mags" id="toc-step-1-get-to-know-the-mags" class="nav-link" data-scroll-target="#step-1-get-to-know-the-mags"><span class="header-section-number">21.4</span> Step 1 — Get to know the MAGs</a></li>
+  <li><a href="#step-2-predict-genes" id="toc-step-2-predict-genes" class="nav-link" data-scroll-target="#step-2-predict-genes"><span class="header-section-number">21.5</span> Step 2 — Predict genes</a></li>
+  <li><a href="#step-3-search-for-the-marker-proteins" id="toc-step-3-search-for-the-marker-proteins" class="nav-link" data-scroll-target="#step-3-search-for-the-marker-proteins"><span class="header-section-number">21.6</span> Step 3 — Search for the marker proteins</a></li>
+  <li><a href="#step-4-one-best-hit-per-marker-per-mag" id="toc-step-4-one-best-hit-per-marker-per-mag" class="nav-link" data-scroll-target="#step-4-one-best-hit-per-marker-per-mag"><span class="header-section-number">21.7</span> Step 4 — One best hit per marker per MAG</a></li>
+  <li><a href="#step-5-collect-the-sequences-one-file-per-marker" id="toc-step-5-collect-the-sequences-one-file-per-marker" class="nav-link" data-scroll-target="#step-5-collect-the-sequences-one-file-per-marker"><span class="header-section-number">21.8</span> Step 5 — Collect the sequences, one file per marker</a></li>
+  <li><a href="#step-6-align-and-trim" id="toc-step-6-align-and-trim" class="nav-link" data-scroll-target="#step-6-align-and-trim"><span class="header-section-number">21.9</span> Step 6 — Align and trim</a></li>
+  <li><a href="#step-7-concatenate-into-a-supermatrix" id="toc-step-7-concatenate-into-a-supermatrix" class="nav-link" data-scroll-target="#step-7-concatenate-into-a-supermatrix"><span class="header-section-number">21.10</span> Step 7 — Concatenate into a supermatrix</a></li>
+  <li><a href="#step-8-infer-the-tree" id="toc-step-8-infer-the-tree" class="nav-link" data-scroll-target="#step-8-infer-the-tree"><span class="header-section-number">21.11</span> Step 8 — Infer the tree</a></li>
+  <li><a href="#step-9-root-the-tree" id="toc-step-9-root-the-tree" class="nav-link" data-scroll-target="#step-9-root-the-tree"><span class="header-section-number">21.12</span> Step 9 — Root the tree</a></li>
+  <li><a href="#step-10-reveal-the-names" id="toc-step-10-reveal-the-names" class="nav-link" data-scroll-target="#step-10-reveal-the-names"><span class="header-section-number">21.13</span> Step 10 — Reveal the names</a></li>
+  <li><a href="#challenges" id="toc-challenges" class="nav-link" data-scroll-target="#challenges"><span class="header-section-number">21.14</span> Challenges</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Yol"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../03-projects/project-info.html">Projects</a></li><li class="breadcrumb-item"><a href="../03-projects/project-02.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project 2</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Yol"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../03-projects/project-info.html">Projects</a></li><li class="breadcrumb-item"><a href="../03-projects/project-02.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Project 2</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project 2</span></h1>
+<h1 class="title"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Project 2</span></h1>
 </div>
 
 
@@ -395,8 +401,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><strong>Applied Bioinformatics — command-line tutorial project</strong> Time: about 3 hours. Compute: a cluster with Slurm and Singularity (every step is short).</p>
-<section id="the-biological-question" class="level2" data-number="20.1">
-<h2 data-number="20.1" class="anchored" data-anchor-id="the-biological-question"><span class="header-section-number">20.1</span> 1. The biological question</h2>
+<section id="the-biological-question" class="level2" data-number="21.1">
+<h2 data-number="21.1" class="anchored" data-anchor-id="the-biological-question"><span class="header-section-number">21.1</span> 1. The biological question</h2>
 <p>A metagenome is sequenced, assembled into contigs, and the contigs are sorted (“binned”) into draft genomes: <strong>metagenome-assembled genomes</strong>, MAGs. A MAG has no name. The first question is always <em>what is it?</em>, and the most robust answer comes from a phylogenetic tree built from many conserved genes.</p>
 <p>You are given 14 anonymous MAGs, <code>MAG_01</code> … <code>MAG_14</code>, all recovered from <strong>human oral metagenomes</strong> (saliva, dental plaque, dental calculus). You will:</p>
 <ol type="1">
@@ -408,8 +414,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 <p>Using a concatenated set of ribosomal proteins is the approach of Hug et al.&nbsp;(2016) <em>Nature Microbiology</em> 1:16048, “A new view of the tree of life”; tools such as GTDB-Tk and PhyloPhlAn automate the same idea with larger marker sets. Here you do it by hand, so you see every step.</p>
 </section>
-<section id="the-data" class="level2" data-number="20.2">
-<h2 data-number="20.2" class="anchored" data-anchor-id="the-data"><span class="header-section-number">20.2</span> 2. The data</h2>
+<section id="the-data" class="level2" data-number="21.2">
+<h2 data-number="21.2" class="anchored" data-anchor-id="the-data"><span class="header-section-number">21.2</span> 2. The data</h2>
 <pre><code>data/
 ├── mags/MAG_01.fna.gz … MAG_14.fna.gz   14 real MAGs downloaded from NCBI GenBank (complete, unmodified)
 └── markers/
@@ -417,8 +423,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     └── marker_list.txt                  their names</code></pre>
 <p>The MAGs are real public assemblies. Their accessions, source studies and assigned taxonomy are in <code>answers/mag_metadata.tsv</code>. <strong>Do not open that file until Step 10.</strong></p>
 </section>
-<section id="setup" class="level2" data-number="20.3">
-<h2 data-number="20.3" class="anchored" data-anchor-id="setup"><span class="header-section-number">20.3</span> 3. Setup</h2>
+<section id="setup" class="level2" data-number="21.3">
+<h2 data-number="21.3" class="anchored" data-anchor-id="setup"><span class="header-section-number">21.3</span> 3. Setup</h2>
 <p>Let’s first create our project folder and downlad the data:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /arf/scratch/<span class="va">${USER}</span>/Lectures</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> Project02</span>
@@ -434,14 +440,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> logs</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> results/genomes results/proteins results/hmm results/markers results/aln results/tree</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The <code>logs</code> folder must exist before you submit a job, because Slurm writes its messages there.</p>
-<section id="how-to-run-a-tool" class="level3" data-number="20.3.1">
-<h3 data-number="20.3.1" class="anchored" data-anchor-id="how-to-run-a-tool"><span class="header-section-number">20.3.1</span> How to run a tool</h3>
+<section id="how-to-run-a-tool" class="level3" data-number="21.3.1">
+<h3 data-number="21.3.1" class="anchored" data-anchor-id="how-to-run-a-tool"><span class="header-section-number">21.3.1</span> How to run a tool</h3>
 <p>Every tool is started with <code>singularity exec</code>, the container, and then the command:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/seqkit_2.3.1.sif seqkit version</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Commands such as <code>awk</code>, <code>sort</code> and <code>grep</code> are already on the system and do not need a container.</p>
 </section>
-<section id="how-to-submit-a-job" class="level3" data-number="20.3.2">
-<h3 data-number="20.3.2" class="anchored" data-anchor-id="how-to-submit-a-job"><span class="header-section-number">20.3.2</span> How to submit a job</h3>
+<section id="how-to-submit-a-job" class="level3" data-number="21.3.2">
+<h3 data-number="21.3.2" class="anchored" data-anchor-id="how-to-submit-a-job"><span class="header-section-number">21.3.2</span> How to submit a job</h3>
 <p>Short commands that only look at a file can be typed in the terminal. The analysis steps are submitted as jobs. Each step below names its job file. Submit it like this:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> scripts/01_prepare_mags.sh</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>If the job file is not in your copy of the project, write it yourself: copy the <code>#SBATCH</code> lines from <code>../sbatch-example.sh</code> without changing them, and add the commands of the step.</p>
@@ -451,8 +457,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Each step needs the results of the step before it. Wait until a job is finished before you submit the next one, and look at its <code>.err</code> file if a result is missing.</p>
 </section>
 </section>
-<section id="step-1-get-to-know-the-mags" class="level2" data-number="20.4">
-<h2 data-number="20.4" class="anchored" data-anchor-id="step-1-get-to-know-the-mags"><span class="header-section-number">20.4</span> Step 1 — Get to know the MAGs</h2>
+<section id="step-1-get-to-know-the-mags" class="level2" data-number="21.4">
+<h2 data-number="21.4" class="anchored" data-anchor-id="step-1-get-to-know-the-mags"><span class="header-section-number">21.4</span> Step 1 — Get to know the MAGs</h2>
 <p>Download the job script:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/01_prepare_mags.sh <span class="at">-P</span> scripts</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Job file: <code>scripts/01_prepare_mags.sh</code></p>
@@ -464,8 +470,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/seqkit_2.3.1.sif seqkit stats <span class="at">-a</span> <span class="at">-T</span> results/genomes/<span class="pp">*</span>.fna <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-f1,4,5,13,16</span> <span class="kw">|</span> <span class="ex">column</span> <span class="at">-t</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Questions</strong> 1. Which MAG is the most fragmented? Which is the most contiguous? Which statistic tells you? 2. GC content ranges widely. Group the MAGs by GC content. Do you expect MAGs with similar GC to be related? Keep your guess and check it at the end.</p>
 </section>
-<section id="step-2-predict-genes" class="level2" data-number="20.5">
-<h2 data-number="20.5" class="anchored" data-anchor-id="step-2-predict-genes"><span class="header-section-number">20.5</span> Step 2 — Predict genes</h2>
+<section id="step-2-predict-genes" class="level2" data-number="21.5">
+<h2 data-number="21.5" class="anchored" data-anchor-id="step-2-predict-genes"><span class="header-section-number">21.5</span> Step 2 — Predict genes</h2>
 <p>Download the job script:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/02_gene_prediction.sh <span class="at">-P</span> scripts</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Job file: <code>scripts/02_gene_prediction.sh</code></p>
@@ -481,8 +487,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">'&gt;'</span> results/proteins/<span class="pp">*</span>.faa</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Question</strong> 3. Roughly how many genes per megabase do you find? Is this what you expect for prokaryotes?</p>
 </section>
-<section id="step-3-search-for-the-marker-proteins" class="level2" data-number="20.6">
-<h2 data-number="20.6" class="anchored" data-anchor-id="step-3-search-for-the-marker-proteins"><span class="header-section-number">20.6</span> Step 3 — Search for the marker proteins</h2>
+<section id="step-3-search-for-the-marker-proteins" class="level2" data-number="21.6">
+<h2 data-number="21.6" class="anchored" data-anchor-id="step-3-search-for-the-marker-proteins"><span class="header-section-number">21.6</span> Step 3 — Search for the marker proteins</h2>
 <p>Download the job script:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/03_marker_search.sh <span class="at">-P</span> scripts</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Job file: <code>scripts/03_marker_search.sh</code></p>
@@ -497,8 +503,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-v</span> <span class="st">'^#'</span> results/hmm/MAG_01.tbl <span class="kw">|</span> <span class="fu">awk</span> <span class="st">'{print $3, $1, $5, $6}'</span> <span class="kw">|</span> <span class="ex">column</span> <span class="at">-t</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Columns printed: marker, protein, E-value, bit score. <code>--cut_ga</code> uses the curated “gathering” threshold stored in each Pfam model instead of an arbitrary E-value.</p>
 </section>
-<section id="step-4-one-best-hit-per-marker-per-mag" class="level2" data-number="20.7">
-<h2 data-number="20.7" class="anchored" data-anchor-id="step-4-one-best-hit-per-marker-per-mag"><span class="header-section-number">20.7</span> Step 4 — One best hit per marker per MAG</h2>
+<section id="step-4-one-best-hit-per-marker-per-mag" class="level2" data-number="21.7">
+<h2 data-number="21.7" class="anchored" data-anchor-id="step-4-one-best-hit-per-marker-per-mag"><span class="header-section-number">21.7</span> Step 4 — One best hit per marker per MAG</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/04_best_hits.sh <span class="at">-P</span> scripts</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/05_marker_counts.sh <span class="at">-P</span> scripts</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Job files: <code>scripts/04_best_hits.sh</code>, <code>scripts/05_marker_counts.sh</code></p>
@@ -524,8 +530,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="st">'NR&gt;1 &amp;&amp; $2&gt;=8 {print $1}'</span> results/marker_counts.tsv <span class="op">&gt;</span> results/mags_kept.txt</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/mags_kept.txt</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="step-5-collect-the-sequences-one-file-per-marker" class="level2" data-number="20.8">
-<h2 data-number="20.8" class="anchored" data-anchor-id="step-5-collect-the-sequences-one-file-per-marker"><span class="header-section-number">20.8</span> Step 5 — Collect the sequences, one file per marker</h2>
+<section id="step-5-collect-the-sequences-one-file-per-marker" class="level2" data-number="21.8">
+<h2 data-number="21.8" class="anchored" data-anchor-id="step-5-collect-the-sequences-one-file-per-marker"><span class="header-section-number">21.8</span> Step 5 — Collect the sequences, one file per marker</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/06_marker_sequences.sh <span class="at">-P</span> scripts</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Job file: <code>scripts/06_marker_sequences.sh</code></p>
 <p>For the tree, every sequence must carry the name of its MAG, not of its protein.</p>
@@ -543,8 +549,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">'&gt;'</span> results/markers/<span class="pp">*</span>.faa</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="step-6-align-and-trim" class="level2" data-number="20.9">
-<h2 data-number="20.9" class="anchored" data-anchor-id="step-6-align-and-trim"><span class="header-section-number">20.9</span> Step 6 — Align and trim</h2>
+<section id="step-6-align-and-trim" class="level2" data-number="21.9">
+<h2 data-number="21.9" class="anchored" data-anchor-id="step-6-align-and-trim"><span class="header-section-number">21.9</span> Step 6 — Align and trim</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/07_align_and_trim.sh <span class="at">-P</span> scripts</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Job file: <code>scripts/07_align_and_trim.sh</code></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="va">$(</span><span class="fu">cat</span> data/markers/marker_list.txt<span class="va">)</span><span class="kw">;</span> <span class="cf">do</span></span>
@@ -559,8 +565,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/seqkit_2.3.1.sif seqkit fx2tab results/aln/Ribosomal_S19.trim.faa <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-f1,2</span> <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-c1-110</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Questions</strong> 7. How many columns did trimming remove from each alignment? Why remove columns at all? 8. Which MAG looks most different from the others in the S19 alignment?</p>
 </section>
-<section id="step-7-concatenate-into-a-supermatrix" class="level2" data-number="20.10">
-<h2 data-number="20.10" class="anchored" data-anchor-id="step-7-concatenate-into-a-supermatrix"><span class="header-section-number">20.10</span> Step 7 — Concatenate into a supermatrix</h2>
+<section id="step-7-concatenate-into-a-supermatrix" class="level2" data-number="21.10">
+<h2 data-number="21.10" class="anchored" data-anchor-id="step-7-concatenate-into-a-supermatrix"><span class="header-section-number">21.10</span> Step 7 — Concatenate into a supermatrix</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/08_concatenate.sh <span class="at">-P</span> scripts</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Job file: <code>scripts/08_concatenate.sh</code></p>
 <p>Every MAG gets one long sequence: marker 1 + marker 2 + … + marker 16. When a MAG lacks a marker, it gets gaps (<code>-</code>) of the right length. First put everything into one long table (marker, MAG, aligned sequence), then let <code>awk</code> build the matrix.</p>
@@ -587,8 +593,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/seqkit_2.3.1.sif seqkit stats results/aln/concatenated.faa</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Questions</strong> 9. How long is the supermatrix? Check that it equals the sum of the 16 trimmed alignment lengths, using one command line. 10. What fraction of each MAG’s row is gaps? (Hint: <code>seqkit fx2tab -n -B -</code> reports the percentage of a given character.)</p>
 </section>
-<section id="step-8-infer-the-tree" class="level2" data-number="20.11">
-<h2 data-number="20.11" class="anchored" data-anchor-id="step-8-infer-the-tree"><span class="header-section-number">20.11</span> Step 8 — Infer the tree</h2>
+<section id="step-8-infer-the-tree" class="level2" data-number="21.11">
+<h2 data-number="21.11" class="anchored" data-anchor-id="step-8-infer-the-tree"><span class="header-section-number">21.11</span> Step 8 — Infer the tree</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-02/scripts/09_tree.sh <span class="at">-P</span> scripts</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Job file: <code>scripts/09_tree.sh</code></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/fasttree_2.1.11.sif FastTree <span class="at">-lg</span> <span class="at">-gamma</span> results/aln/concatenated.faa <span class="op">&gt;</span> results/tree/mags.fasttree.nwk</span>
@@ -596,8 +602,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/newick_utils_1.6.sif nw_display results/tree/mags.fasttree.nwk</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The Newick file is the tree; the numbers after the closing brackets are local support values (0–1), the numbers after the colons are branch lengths in substitutions per site. (<code>nw_display</code> shows underscores as spaces.)</p>
 </section>
-<section id="step-9-root-the-tree" class="level2" data-number="20.12">
-<h2 data-number="20.12" class="anchored" data-anchor-id="step-9-root-the-tree"><span class="header-section-number">20.12</span> Step 9 — Root the tree</h2>
+<section id="step-9-root-the-tree" class="level2" data-number="21.12">
+<h2 data-number="21.12" class="anchored" data-anchor-id="step-9-root-the-tree"><span class="header-section-number">21.12</span> Step 9 — Root the tree</h2>
 <p>The job of Step 8, <code>sbatch/09_tree.sh</code>, also roots the tree. The commands below show how it is done.</p>
 <p>FastTree’s output is unrooted; the drawing just starts somewhere. One leaf sits on a very long branch, far from everything else. Find it:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/newick_utils_1.6.sif nw_distance <span class="at">-n</span> <span class="at">-m</span> p results/tree/mags.fasttree.nwk <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-k2,2gr</span> <span class="kw">|</span> <span class="fu">head</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
@@ -606,14 +612,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/newick_utils_1.6.sif nw_display results/tree/mags.rooted.nwk</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Questions</strong> 11. Which groups of MAGs have strong support (≥ 0.95)? Which branches are poorly supported, and where in the tree are they — near the tips or deep? 12. Propose how many phyla are present, based only on the tree.</p>
 </section>
-<section id="step-10-reveal-the-names" class="level2" data-number="20.13">
-<h2 data-number="20.13" class="anchored" data-anchor-id="step-10-reveal-the-names"><span class="header-section-number">20.13</span> Step 10 — Reveal the names</h2>
+<section id="step-10-reveal-the-names" class="level2" data-number="21.13">
+<h2 data-number="21.13" class="anchored" data-anchor-id="step-10-reveal-the-names"><span class="header-section-number">21.13</span> Step 10 — Reveal the names</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="ex">column</span> <span class="at">-t</span> <span class="at">-s</span> <span class="st">$'</span><span class="dt">\t</span><span class="st">'</span> answers/mag_metadata.tsv <span class="kw">|</span> <span class="fu">less</span> <span class="at">-S</span></span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/newick_utils_1.6.sif nw_rename results/tree/mags.rooted.nwk answers/leaf_names.tsv <span class="kw">|</span> <span class="ex">singularity</span> exec containers/newick_utils_1.6.sif nw_display <span class="at">-w</span> 110 <span class="at">-</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Questions</strong> 13. Does every well-supported clade correspond to one phylum? List the clades and their phyla. 14. <em>Porphyromonas gingivalis</em>, <em>Tannerella forsythia</em> and <em>Treponema denticola</em> form the “red complex” of periodontal disease. Are they a clade? What does that tell you about the difference between an ecological group and a phylogenetic group? 15. Was your GC-content guess from Question 2 right? Find one pair of MAGs with similar GC that are unrelated, and one related pair with different GC. 16. The relationships <em>between</em> phyla have low support. Give two reasons why 2,485 amino-acid positions from 13 genomes cannot resolve them. 17. <code>MAG_14</code> was labelled by its submitter but could not enter our tree. Suggest two other ways to check its identity from the command line.</p>
 </section>
-<section id="challenges" class="level2" data-number="20.14">
-<h2 data-number="20.14" class="anchored" data-anchor-id="challenges"><span class="header-section-number">20.14</span> Challenges</h2>
+<section id="challenges" class="level2" data-number="21.14">
+<h2 data-number="21.14" class="anchored" data-anchor-id="challenges"><span class="header-section-number">21.14</span> Challenges</h2>
 <ul>
 <li><strong>A.</strong> Change the threshold in Step 4 from 8 to 16 markers (complete data only) and rebuild the tree. Does the topology change?</li>
 <li><strong>B.</strong> Build 16 single-gene trees in a loop and compare them with the concatenated tree using <code>nw_topology</code> and <code>diff</code>. Which markers disagree, and why is a single short protein a weak marker?</li>
@@ -1105,7 +1111,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <nav class="page-navigation" aria-label="Sayfa">
   <div class="nav-page nav-page-previous">
       <a href="../03-projects/project-01.html" class="pagination-link" aria-label="Project 1">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Project 1</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project 1</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

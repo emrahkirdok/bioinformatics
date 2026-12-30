@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>19&nbsp; Project 1 – Biyoinformatik</title>
+<title>20&nbsp; Project 1 – Biyoinformatik</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -72,7 +72,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../03-projects/project-02.html" rel="next">
-<link href="../03-projects/set-up-containers.html" rel="prev">
+<link href="../03-projects/download-data.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -124,7 +124,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Kenar çubuğunu değiştir" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Yol"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../03-projects/project-info.html">Projects</a></li><li class="breadcrumb-item"><a href="../03-projects/project-01.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Project 1</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Yol"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../03-projects/project-info.html">Projects</a></li><li class="breadcrumb-item"><a href="../03-projects/project-01.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project 1</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Ara" onclick="window.quartoOpenSearch();">
@@ -309,14 +309,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../03-projects/download-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Downloading data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../03-projects/project-01.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Project 1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project 1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../03-projects/project-02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project 2</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Project 2</span></span></a>
   </div>
 </li>
       </ul>
@@ -351,32 +357,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">İçindekiler</h2>
    
   <ul>
-  <li><a href="#the-biological-question" id="toc-the-biological-question" class="nav-link active" data-scroll-target="#the-biological-question"><span class="header-section-number">19.1</span> 1. The biological question</a></li>
-  <li><a href="#the-data" id="toc-the-data" class="nav-link" data-scroll-target="#the-data"><span class="header-section-number">19.2</span> 2. The data</a></li>
-  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup"><span class="header-section-number">19.3</span> 3. Setup</a>
+  <li><a href="#the-biological-question" id="toc-the-biological-question" class="nav-link active" data-scroll-target="#the-biological-question"><span class="header-section-number">20.1</span> 1. The biological question</a></li>
+  <li><a href="#the-data" id="toc-the-data" class="nav-link" data-scroll-target="#the-data"><span class="header-section-number">20.2</span> 2. The data</a></li>
+  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup"><span class="header-section-number">20.3</span> 3. Setup</a>
   <ul class="collapse">
-  <li><a href="#how-to-run-a-tool" id="toc-how-to-run-a-tool" class="nav-link" data-scroll-target="#how-to-run-a-tool"><span class="header-section-number">19.3.1</span> How to run a tool</a></li>
-  <li><a href="#how-to-submit-a-job" id="toc-how-to-submit-a-job" class="nav-link" data-scroll-target="#how-to-submit-a-job"><span class="header-section-number">19.3.2</span> How to submit a job</a></li>
+  <li><a href="#how-to-run-a-tool" id="toc-how-to-run-a-tool" class="nav-link" data-scroll-target="#how-to-run-a-tool"><span class="header-section-number">20.3.1</span> How to run a tool</a></li>
+  <li><a href="#how-to-submit-a-job" id="toc-how-to-submit-a-job" class="nav-link" data-scroll-target="#how-to-submit-a-job"><span class="header-section-number">20.3.2</span> How to submit a job</a></li>
   </ul></li>
-  <li><a href="#step-1-look-at-the-data-before-you-touch-it" id="toc-step-1-look-at-the-data-before-you-touch-it" class="nav-link" data-scroll-target="#step-1-look-at-the-data-before-you-touch-it"><span class="header-section-number">19.4</span> Step 1 — Look at the data before you touch it</a></li>
-  <li><a href="#step-2-quality-control-and-trimming" id="toc-step-2-quality-control-and-trimming" class="nav-link" data-scroll-target="#step-2-quality-control-and-trimming"><span class="header-section-number">19.5</span> Step 2 — Quality control and trimming</a></li>
-  <li><a href="#step-3-index-the-reference-and-map-the-reads" id="toc-step-3-index-the-reference-and-map-the-reads" class="nav-link" data-scroll-target="#step-3-index-the-reference-and-map-the-reads"><span class="header-section-number">19.6</span> Step 3 — Index the reference and map the reads</a></li>
-  <li><a href="#step-4-call-variants" id="toc-step-4-call-variants" class="nav-link" data-scroll-target="#step-4-call-variants"><span class="header-section-number">19.7</span> Step 4 — Call variants</a></li>
-  <li><a href="#step-5-filter" id="toc-step-5-filter" class="nav-link" data-scroll-target="#step-5-filter"><span class="header-section-number">19.8</span> Step 5 — Filter</a></li>
-  <li><a href="#step-6-from-a-vcf-to-a-table" id="toc-step-6-from-a-vcf-to-a-table" class="nav-link" data-scroll-target="#step-6-from-a-vcf-to-a-table"><span class="header-section-number">19.9</span> Step 6 — From a VCF to a table</a></li>
-  <li><a href="#step-7-find-the-variants-that-follow-the-phenotype" id="toc-step-7-find-the-variants-that-follow-the-phenotype" class="nav-link" data-scroll-target="#step-7-find-the-variants-that-follow-the-phenotype"><span class="header-section-number">19.10</span> Step 7 — Find the variants that follow the phenotype</a></li>
-  <li><a href="#step-8-predict-the-consequence-of-each-candidate" id="toc-step-8-predict-the-consequence-of-each-candidate" class="nav-link" data-scroll-target="#step-8-predict-the-consequence-of-each-candidate"><span class="header-section-number">19.11</span> Step 8 — Predict the consequence of each candidate</a></li>
-  <li><a href="#step-9-always-look-at-the-reads" id="toc-step-9-always-look-at-the-reads" class="nav-link" data-scroll-target="#step-9-always-look-at-the-reads"><span class="header-section-number">19.12</span> Step 9 — Always look at the reads</a></li>
-  <li><a href="#challenges" id="toc-challenges" class="nav-link" data-scroll-target="#challenges"><span class="header-section-number">19.13</span> Challenges</a></li>
+  <li><a href="#step-1-look-at-the-data-before-you-touch-it" id="toc-step-1-look-at-the-data-before-you-touch-it" class="nav-link" data-scroll-target="#step-1-look-at-the-data-before-you-touch-it"><span class="header-section-number">20.4</span> Step 1 — Look at the data before you touch it</a></li>
+  <li><a href="#step-2-quality-control-and-trimming" id="toc-step-2-quality-control-and-trimming" class="nav-link" data-scroll-target="#step-2-quality-control-and-trimming"><span class="header-section-number">20.5</span> Step 2 — Quality control and trimming</a></li>
+  <li><a href="#step-3-index-the-reference-and-map-the-reads" id="toc-step-3-index-the-reference-and-map-the-reads" class="nav-link" data-scroll-target="#step-3-index-the-reference-and-map-the-reads"><span class="header-section-number">20.6</span> Step 3 — Index the reference and map the reads</a></li>
+  <li><a href="#step-4-call-variants" id="toc-step-4-call-variants" class="nav-link" data-scroll-target="#step-4-call-variants"><span class="header-section-number">20.7</span> Step 4 — Call variants</a></li>
+  <li><a href="#step-5-filter" id="toc-step-5-filter" class="nav-link" data-scroll-target="#step-5-filter"><span class="header-section-number">20.8</span> Step 5 — Filter</a></li>
+  <li><a href="#step-6-from-a-vcf-to-a-table" id="toc-step-6-from-a-vcf-to-a-table" class="nav-link" data-scroll-target="#step-6-from-a-vcf-to-a-table"><span class="header-section-number">20.9</span> Step 6 — From a VCF to a table</a></li>
+  <li><a href="#step-7-find-the-variants-that-follow-the-phenotype" id="toc-step-7-find-the-variants-that-follow-the-phenotype" class="nav-link" data-scroll-target="#step-7-find-the-variants-that-follow-the-phenotype"><span class="header-section-number">20.10</span> Step 7 — Find the variants that follow the phenotype</a></li>
+  <li><a href="#step-8-predict-the-consequence-of-each-candidate" id="toc-step-8-predict-the-consequence-of-each-candidate" class="nav-link" data-scroll-target="#step-8-predict-the-consequence-of-each-candidate"><span class="header-section-number">20.11</span> Step 8 — Predict the consequence of each candidate</a></li>
+  <li><a href="#step-9-always-look-at-the-reads" id="toc-step-9-always-look-at-the-reads" class="nav-link" data-scroll-target="#step-9-always-look-at-the-reads"><span class="header-section-number">20.12</span> Step 9 — Always look at the reads</a></li>
+  <li><a href="#challenges" id="toc-challenges" class="nav-link" data-scroll-target="#challenges"><span class="header-section-number">20.13</span> Challenges</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Yol"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../03-projects/project-info.html">Projects</a></li><li class="breadcrumb-item"><a href="../03-projects/project-01.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Project 1</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Yol"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../03-projects/project-info.html">Projects</a></li><li class="breadcrumb-item"><a href="../03-projects/project-01.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project 1</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Project 1</span></h1>
+<h1 class="title"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project 1</span></h1>
 </div>
 
 
@@ -394,8 +400,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>Project Name: Variant calling in a plant: the cold-tolerance locus of <em>Arabidopsis thaliana</em> Time: about 2–3 hours. Compute: a cluster with Slurm and Singularity (every step is short).</p>
-<section id="the-biological-question" class="level2" data-number="19.1">
-<h2 data-number="19.1" class="anchored" data-anchor-id="the-biological-question"><span class="header-section-number">19.1</span> 1. The biological question</h2>
+<section id="the-biological-question" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="the-biological-question"><span class="header-section-number">20.1</span> 1. The biological question</h2>
 <p><em>Arabidopsis thaliana</em> grows from northern Scandinavia to North Africa. Northern accessions survive freezing; many southern accessions do not. A large part of this difference maps to a small region on chromosome 4 that carries three tandemly duplicated transcription factor genes: <strong>CBF1, CBF2 and CBF3</strong> (also called DREB1B, DREB1C, DREB1A). CBF proteins switch on the cold-acclimation programme, and natural loss-of-function alleles of <em>CBF2</em> have been found in accessions from warm climates.</p>
 <p>You are given short-read sequencing data for four accessions:</p>
 <table class="caption-top table">
@@ -437,8 +443,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Oakley et al.&nbsp;(2014) <em>Molecular Ecology</em> 23:4304–4315 — QTL for freezing tolerance and fitness.</li>
 </ul>
 </section>
-<section id="the-data" class="level2" data-number="19.2">
-<h2 data-number="19.2" class="anchored" data-anchor-id="the-data"><span class="header-section-number">19.2</span> 2. The data</h2>
+<section id="the-data" class="level2" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="the-data"><span class="header-section-number">20.2</span> 2. The data</h2>
 <pre><code>data/
 ├── reference/
 │   ├── CBF_locus.fa      40 kb of the real TAIR10 reference, chromosome 4: 13,000,001–13,040,000
@@ -451,8 +457,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>The reads are <strong>simulated</strong>. The four accessions and their variants were designed for teaching; they are inspired by the published biology but are not real genotypes. The reads include realistic problems: base quality that drops towards the 3’ end, adapter read-through, a few contaminant reads, and reads from a paralogous sequence that is not in the reference.</li>
 </ul>
 </section>
-<section id="setup" class="level2" data-number="19.3">
-<h2 data-number="19.3" class="anchored" data-anchor-id="setup"><span class="header-section-number">19.3</span> 3. Setup</h2>
+<section id="setup" class="level2" data-number="20.3">
+<h2 data-number="20.3" class="anchored" data-anchor-id="setup"><span class="header-section-number">20.3</span> 3. Setup</h2>
 <p>The tools run from Singularity containers, and the steps run as Slurm jobs on the cluster. All commands are run from the project root (the directory that contains this README).</p>
 <p>Download the containers with the commands in <a href="CONTAINERS.md">CONTAINERS.md</a>. You do this only once.</p>
 <p>Create the output folders:</p>
@@ -460,14 +466,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> scripts</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> results/qc results/trimmed results/bam results/vcf </span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The <code>logs</code> folder must exist before you submit a job, because Slurm writes its messages there.</p>
-<section id="how-to-run-a-tool" class="level3" data-number="19.3.1">
-<h3 data-number="19.3.1" class="anchored" data-anchor-id="how-to-run-a-tool"><span class="header-section-number">19.3.1</span> How to run a tool</h3>
+<section id="how-to-run-a-tool" class="level3" data-number="20.3.1">
+<h3 data-number="20.3.1" class="anchored" data-anchor-id="how-to-run-a-tool"><span class="header-section-number">20.3.1</span> How to run a tool</h3>
 <p>Every tool is started with <code>singularity exec</code>, the container, and then the command:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/seqkit_2.3.1.sif seqkit version</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Commands such as <code>awk</code>, <code>sort</code> and <code>grep</code> are already on the system and do not need a container.</p>
 </section>
-<section id="how-to-submit-a-job" class="level3" data-number="19.3.2">
-<h3 data-number="19.3.2" class="anchored" data-anchor-id="how-to-submit-a-job"><span class="header-section-number">19.3.2</span> How to submit a job</h3>
+<section id="how-to-submit-a-job" class="level3" data-number="20.3.2">
+<h3 data-number="20.3.2" class="anchored" data-anchor-id="how-to-submit-a-job"><span class="header-section-number">20.3.2</span> How to submit a job</h3>
 <p>Short commands that only look at a file can be typed in the terminal. The analysis steps are submitted as jobs. Each step below names its job file.</p>
 <p>Let’s look at the script for the first step:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/01_trimming.sh <span class="at">-P</span> scripts/</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
@@ -481,8 +487,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Each step needs the results of the step before it. Wait until a job is finished before you submit the next one and look at its <code>.err</code> file if a result is missing.</p>
 </section>
 </section>
-<section id="step-1-look-at-the-data-before-you-touch-it" class="level2" data-number="19.4">
-<h2 data-number="19.4" class="anchored" data-anchor-id="step-1-look-at-the-data-before-you-touch-it"><span class="header-section-number">19.4</span> Step 1 — Look at the data before you touch it</h2>
+<section id="step-1-look-at-the-data-before-you-touch-it" class="level2" data-number="20.4">
+<h2 data-number="20.4" class="anchored" data-anchor-id="step-1-look-at-the-data-before-you-touch-it"><span class="header-section-number">20.4</span> Step 1 — Look at the data before you touch it</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-lh</span> data/reads</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">zcat</span> data/reads/N1_R1.fastq.gz <span class="kw">|</span> <span class="fu">head</span> <span class="at">-8</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A FASTQ record has four lines, so the number of reads is the number of lines divided by 4:</p>
@@ -502,8 +508,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    data/reference/CBF_locus.gff3</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Questions</strong> 1. How many read pairs does each sample have? With 2 x 100 bp reads and a 40 kb reference, what coverage do you expect? 2. How many protein-coding genes are in the region? On which strand are the three CBF genes? 3. Note that <em>CBF3</em> appears under its other name. Which one?</p>
 </section>
-<section id="step-2-quality-control-and-trimming" class="level2" data-number="19.5">
-<h2 data-number="19.5" class="anchored" data-anchor-id="step-2-quality-control-and-trimming"><span class="header-section-number">19.5</span> Step 2 — Quality control and trimming</h2>
+<section id="step-2-quality-control-and-trimming" class="level2" data-number="20.5">
+<h2 data-number="20.5" class="anchored" data-anchor-id="step-2-quality-control-and-trimming"><span class="header-section-number">20.5</span> Step 2 — Quality control and trimming</h2>
 <p>Job file: <code>scripts/01_trimming.sh</code> Download it like this and run using sbatch command:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/01_trimming.sh <span class="at">-P</span> scripts/</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>What does it do?</p>
@@ -527,8 +533,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-H</span> <span class="at">-E</span> <span class="st">'adapter trimmed|too short'</span> results/qc/<span class="pp">*</span>.log</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Questions</strong> 4. Where in the read is base quality lowest? Why is that typical for Illumina data? 5. How many reads had adapters? Why does adapter sequence appear at the 3’ end of a read at all?</p>
 </section>
-<section id="step-3-index-the-reference-and-map-the-reads" class="level2" data-number="19.6">
-<h2 data-number="19.6" class="anchored" data-anchor-id="step-3-index-the-reference-and-map-the-reads"><span class="header-section-number">19.6</span> Step 3 — Index the reference and map the reads</h2>
+<section id="step-3-index-the-reference-and-map-the-reads" class="level2" data-number="20.6">
+<h2 data-number="20.6" class="anchored" data-anchor-id="step-3-index-the-reference-and-map-the-reads"><span class="header-section-number">20.6</span> Step 3 — Index the reference and map the reads</h2>
 <p>Download the scripts like this:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/02_index_reference.sh <span class="at">-P</span> scripts/</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/03_mapping.sh <span class="at">-P</span> scripts/</span>
@@ -556,8 +562,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span> <span class="kw">|</span> <span class="ex">column</span> <span class="at">-t</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Questions</strong> 6. What percentage of reads mapped? What could the unmapped reads be? (Hint: extract a few with <code>samtools view -f 4</code> and think about how you would identify them.) 7. Is the mean depth what you predicted in Question 1? If not, where did the bases go?</p>
 </section>
-<section id="step-4-call-variants" class="level2" data-number="19.7">
-<h2 data-number="19.7" class="anchored" data-anchor-id="step-4-call-variants"><span class="header-section-number">19.7</span> Step 4 — Call variants</h2>
+<section id="step-4-call-variants" class="level2" data-number="20.7">
+<h2 data-number="20.7" class="anchored" data-anchor-id="step-4-call-variants"><span class="header-section-number">20.7</span> Step 4 — Call variants</h2>
 <p>Download the script like this:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/05_variant_calling.sh <span class="at">-P</span> scripts/</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Job file: <code>scripts/05_variant_calling.sh</code></p>
@@ -574,8 +580,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools view <span class="at">-H</span> <span class="at">-v</span> indels results/vcf/raw.vcf.gz <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Questions</strong> 8. What do <code>-q 20</code> and <code>-Q 20</code> do? What do <code>-m</code> and <code>-v</code> do in <code>bcftools call</code>? 9. How many raw variants are there? How many SNPs and how many indels?</p>
 </section>
-<section id="step-5-filter" class="level2" data-number="19.8">
-<h2 data-number="19.8" class="anchored" data-anchor-id="step-5-filter"><span class="header-section-number">19.8</span> Step 5 — Filter</h2>
+<section id="step-5-filter" class="level2" data-number="20.8">
+<h2 data-number="20.8" class="anchored" data-anchor-id="step-5-filter"><span class="header-section-number">20.8</span> Step 5 — Filter</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/06_filtering.sh <span class="at">-P</span> scripts/</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Job file: <code>scripts/06_filtering.sh</code></p>
 <p>Not every call is real. Start by looking at the distribution of the quality values:</p>
@@ -591,8 +597,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools stats results/vcf/filtered.vcf.gz <span class="kw">|</span> <span class="fu">grep</span> <span class="st">'^SN'</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Questions</strong> 10. How many variants were removed by each of the two filters? 11. The removed heterozygous calls cluster in three places. Print them and find the three clusters. What kind of sequence could produce clusters of low-frequency mismatches? (Remember that CBF1, CBF2 and CBF3 are themselves duplicates of each other.) 12. One of the removed heterozygous sites looks different from the others. Find it with <code>singularity exec containers/bcftools_1.19.sif bcftools query -f '%POS\t%QUAL[\t%GT:%AD]\n' -i 'GT="het"' results/vcf/flagged.vcf.gz</code> and look at the allele depths. Was it right to remove it? What does this tell you about hard filters?</p>
 </section>
-<section id="step-6-from-a-vcf-to-a-table" class="level2" data-number="19.9">
-<h2 data-number="19.9" class="anchored" data-anchor-id="step-6-from-a-vcf-to-a-table"><span class="header-section-number">19.9</span> Step 6 — From a VCF to a table</h2>
+<section id="step-6-from-a-vcf-to-a-table" class="level2" data-number="20.9">
+<h2 data-number="20.9" class="anchored" data-anchor-id="step-6-from-a-vcf-to-a-table"><span class="header-section-number">20.9</span> Step 6 — From a VCF to a table</h2>
 <p>Download like this:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/07_genotype_table.sh <span class="at">-P</span> scripts/</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Job file: <code>sbatch/07_genotype_table.sh</code></p>
@@ -605,8 +611,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/bcftools_1.19.sif bcftools query <span class="at">-f</span> <span class="st">'[%GT ]\n'</span> results/vcf/filtered.vcf.gz <span class="kw">|</span> <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">uniq</span> <span class="at">-c</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-k1,1nr</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Question</strong> 13. How many variants are private to one accession? How many are shared by all four? What does a variant shared by all four samples tell you about the reference accession (Col-0)?</p>
 </section>
-<section id="step-7-find-the-variants-that-follow-the-phenotype" class="level2" data-number="19.10">
-<h2 data-number="19.10" class="anchored" data-anchor-id="step-7-find-the-variants-that-follow-the-phenotype"><span class="header-section-number">19.10</span> Step 7 — Find the variants that follow the phenotype</h2>
+<section id="step-7-find-the-variants-that-follow-the-phenotype" class="level2" data-number="20.10">
+<h2 data-number="20.10" class="anchored" data-anchor-id="step-7-find-the-variants-that-follow-the-phenotype"><span class="header-section-number">20.10</span> Step 7 — Find the variants that follow the phenotype</h2>
 <p>Download like this:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/08_candidates.sh <span class="at">-P</span> scripts/</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Job file: <code>sbatch/08_candidates.sh</code></p>
@@ -619,8 +625,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The same can be done with <code>awk</code> on the table from Step 6:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span><span class="st">'\t'</span> <span class="st">'NR==1 || ($6=="0/0" &amp;&amp; $7=="0/0" &amp;&amp; $8=="1/1" &amp;&amp; $9=="1/1")'</span> results/vcf/genotypes.tsv</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="step-8-predict-the-consequence-of-each-candidate" class="level2" data-number="19.11">
-<h2 data-number="19.11" class="anchored" data-anchor-id="step-8-predict-the-consequence-of-each-candidate"><span class="header-section-number">19.11</span> Step 8 — Predict the consequence of each candidate</h2>
+<section id="step-8-predict-the-consequence-of-each-candidate" class="level2" data-number="20.11">
+<h2 data-number="20.11" class="anchored" data-anchor-id="step-8-predict-the-consequence-of-each-candidate"><span class="header-section-number">20.11</span> Step 8 — Predict the consequence of each candidate</h2>
 <p>Download like this:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/emrahkirdok/bioinformatics/refs/heads/main/03-projects/project-01/scripts/09_consequences.sh <span class="at">-P</span> scripts/</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Job file: <code>sbatch/09_consequences.sh</code></p>
@@ -632,16 +638,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The <code>BCSQ</code> field reads <code>consequence|gene|transcript|biotype|strand|amino-acid change|DNA change</code>. A <code>.</code> means the variant is not inside any annotated transcript.</p>
 <p><strong>Questions</strong> 14. Make a table of the candidates: position, gene, consequence. Which one would you test first in the lab, and why? 15. What is the TAIR10 chromosome 4 coordinate of that variant? 16. Describe what happens to the protein. How long is the normal protein, and where does the mutant one end? 17. One candidate lies about 200 bp upstream of <em>CBF3/DREB1A</em>. Can you exclude it as the causal variant with these data? What experiment or additional data would help? 18. Four accessions are a very small sample. Why can’t this analysis prove causality, and how many of the candidates would you expect to remain if you sequenced 100 accessions?</p>
 </section>
-<section id="step-9-always-look-at-the-reads" class="level2" data-number="19.12">
-<h2 data-number="19.12" class="anchored" data-anchor-id="step-9-always-look-at-the-reads"><span class="header-section-number">19.12</span> Step 9 — Always look at the reads</h2>
+<section id="step-9-always-look-at-the-reads" class="level2" data-number="20.12">
+<h2 data-number="20.12" class="anchored" data-anchor-id="step-9-always-look-at-the-reads"><span class="header-section-number">20.12</span> Step 9 — Always look at the reads</h2>
 <p>Never trust a variant you have not seen. Open the candidate in the text alignment viewer (<code>q</code> to quit, <code>?</code> for help):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/samtools_1.19.sif samtools tview <span class="at">-p</span> CBF_locus:15900 results/bam/S1.sorted.bam data/reference/CBF_locus.fa</span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/samtools_1.19.sif samtools tview <span class="at">-p</span> CBF_locus:15900 results/bam/N1.sorted.bam data/reference/CBF_locus.fa</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Or without the interactive viewer:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/samtools_1.19.sif samtools tview <span class="at">-d</span> T <span class="at">-p</span> CBF_locus:15900 results/bam/S1.sorted.bam data/reference/CBF_locus.fa <span class="kw">|</span> <span class="fu">head</span> <span class="at">-15</span></span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="challenges" class="level2" data-number="19.13">
-<h2 data-number="19.13" class="anchored" data-anchor-id="challenges"><span class="header-section-number">19.13</span> Challenges</h2>
+<section id="challenges" class="level2" data-number="20.13">
+<h2 data-number="20.13" class="anchored" data-anchor-id="challenges"><span class="header-section-number">20.13</span> Challenges</h2>
 <ul>
 <li><strong>A.</strong> Write the whole analysis as one script, <code>my_pipeline.sh</code>, that takes the sample names from a text file. Compare it with <code>scripts/run_all.sh</code>.</li>
 <li><strong>B.</strong> Run <code>bcftools csq</code> on all filtered variants and count the consequence types with <code>cut</code>, <code>sort</code> and <code>uniq -c</code>. Which genes carry missense variants?</li>
@@ -1132,13 +1138,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script>
 <nav class="page-navigation" aria-label="Sayfa">
   <div class="nav-page nav-page-previous">
-      <a href="../03-projects/set-up-containers.html" class="pagination-link" aria-label="Setting up the system">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Setting up the system</span></span>
+      <a href="../03-projects/download-data.html" class="pagination-link" aria-label="Downloading data">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Downloading data</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../03-projects/project-02.html" class="pagination-link" aria-label="Project 2">
-        <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project 2</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Project 2</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
