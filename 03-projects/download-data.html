@@ -358,7 +358,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#setting-up-the-containers" id="toc-setting-up-the-containers" class="nav-link active" data-scroll-target="#setting-up-the-containers"><span class="header-section-number">19.1</span> Setting up the containers:</a></li>
-  <li><a href="#downloading-reference-genomes" id="toc-downloading-reference-genomes" class="nav-link" data-scroll-target="#downloading-reference-genomes"><span class="header-section-number">19.2</span> Downloading reference genomes</a></li>
+  <li><a href="#raw-fastq-reads" id="toc-raw-fastq-reads" class="nav-link" data-scroll-target="#raw-fastq-reads"><span class="header-section-number">19.2</span> Raw fastq reads</a></li>
+  <li><a href="#downloading-reference-genomes" id="toc-downloading-reference-genomes" class="nav-link" data-scroll-target="#downloading-reference-genomes"><span class="header-section-number">19.3</span> Downloading reference genomes</a></li>
   </ul>
 </nav>
     </div>
@@ -403,44 +404,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> containers</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Download containers:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> pull sra-tools.sif docker://quay.io/biocontainers/sra-tools:3.4.1--h4304569_1</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> pull datasets.sif  docker://staphb/ncbi-datasets:18.22.1</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span><span class="ex">&nbsp;</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">`</span>sra-tools<span class="kw">`</span> <span class="ex">contains</span> the <span class="kw">`</span>fastq-dump<span class="kw">`</span> <span class="ex">and</span> <span class="kw">`</span>fasterq-dump<span class="kw">`</span> <span class="ex">tools</span> to download raw sequencing reads from the NCBI SRA database.</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="kw">`</span>ncbi-datasesets<span class="kw">`</span> <span class="ex">containers</span> contains the tools to download the reference genomes of interest.</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">## Raw fastq reads</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="ex">[NCBI</span> Sequence Read Archive]<span class="er">(</span><span class="ex">https://www.ncbi.nlm.nih.gov/sra</span><span class="kw">)</span> <span class="ex">contains</span> raw sequence reads. Let<span class="st">'s search for raw reads for *Arabidopsis thaliana*. The following paper contains 27 different *A. thaliana* genomes: [Igolkina et al 2025](https://www.nature.com/articles/s41588-025-02293-0).</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="st">Where to find the data? Generally these **Data Availabilitty Statements** where accessions for data is included. In this article we have several accessions included, so let'</span>s check only one: </span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="ex">-</span> PRJEB73474 <span class="er">(</span><span class="ex">NCBI</span> SRA Bioproject accession<span class="kw">)</span></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="ex">-</span> ERP158243 <span class="er">(</span><span class="ex">ENA</span> Project Accession<span class="kw">)</span></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="ex">These</span> two are essentially the same, they hold the same data bu in different sites: NCBI SRA is based in United States and ENA <span class="er">(</span><span class="ex">European</span> Nucleitide<span class="kw">)</span> <span class="ex">based</span> in Europe. But they have different ways to download the data. We will use NCBI SRA way:</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="ex">Here</span> I made a search in NCBI SRA database for the bioproject accession: PRJEB73474</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="ex">[https://www.ncbi.nlm.nih.gov/sra/?term=PRJEB73474]</span><span class="er">(</span><span class="ex">https://www.ncbi.nlm.nih.gov/sra/?term=PRJEB73474</span><span class="kw">)</span></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="ex">This</span> database generally have short read sequencing data, but this study also contains long reads <span class="er">(</span><span class="ex">Oxford</span> nanopore, PACBIO_SMRT<span class="kw">)</span><span class="bu">.</span> So you have to read the paper and find the right sequencing dataset. I just selected the smallest possible short read sequencing fastq dataset. These files can be huge, so check the sized before download:</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="ex">[https://www.ncbi.nlm.nih.gov/sra/ERX14519442[accn]]</span><span class="er">(</span><span class="ex">https://www.ncbi.nlm.nih.gov/sra/ERX14519442[accn]</span><span class="kw">)</span></span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="ex">On</span> this page Size column says 3.1 GB.</span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="ex">The</span> SRA ID for this dataset is ERR15114753. This is the ID that we need to use to download the data.</span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="ex">Now</span> it is time to download. This can be slow, so make sure that you have time to wait. Otherwise create a job script and submit as sbatch job:</span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span>bash</span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/sra-tools.sif fastq-dump <span class="at">--split-3</span> <span class="at">--gzip</span> <span class="at">-O</span> data/reads ERR15114753</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> pull datasets.sif  docker://staphb/ncbi-datasets:18.22.1</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Containers: <code>sra-tools</code> contains the <code>fastq-dump</code> and <code>fasterq-dump</code> tools to download raw sequencing reads from the NCBI SRA database.</p>
+<p><code>ncbi-datasesets</code> containers contains the tools to download the reference genomes of interest.</p>
+</section>
+<section id="raw-fastq-reads" class="level2" data-number="19.2">
+<h2 data-number="19.2" class="anchored" data-anchor-id="raw-fastq-reads"><span class="header-section-number">19.2</span> Raw fastq reads</h2>
+<p><a href="https://www.ncbi.nlm.nih.gov/sra">NCBI Sequence Read Archive</a> contains raw sequence reads. Let’s search for raw reads for <em>Arabidopsis thaliana</em>. The following paper contains 27 different <em>A. thaliana</em> genomes: <a href="https://www.nature.com/articles/s41588-025-02293-0">Igolkina et al 2025</a>.</p>
+<p>Where to find the data? Generally these <strong>Data Availabilitty Statements</strong> where accessions for data is included. In this article we have several accessions included, so let’s check only one:</p>
+<ul>
+<li>PRJEB73474 (NCBI SRA Bioproject accession)</li>
+<li>ERP158243 (ENA Project Accession)</li>
+</ul>
+<p>These two are essentially the same, they hold the same data bu in different sites: NCBI SRA is based in United States and ENA (European Nucleitide) based in Europe. But they have different ways to download the data. We will use NCBI SRA way:</p>
+<p>Here I made a search in NCBI SRA database for the bioproject accession: PRJEB73474</p>
+<p><a href="https://www.ncbi.nlm.nih.gov/sra/?term=PRJEB73474">https://www.ncbi.nlm.nih.gov/sra/?term=PRJEB73474</a></p>
+<p>This database generally have short read sequencing data, but this study also contains long reads (Oxford nanopore, PACBIO_SMRT). So you have to read the paper and find the right sequencing dataset. I just selected the smallest possible short read sequencing fastq dataset. These files can be huge, so check the sized before download:</p>
+<p><a href="https://www.ncbi.nlm.nih.gov/sra/ERX14519442%5Baccn%5D">https://www.ncbi.nlm.nih.gov/sra/ERX14519442[accn]</a></p>
+<p>On this page Size column says 3.1 GB.</p>
+<p>The SRA ID for this dataset is ERR15114753. This is the ID that we need to use to download the data.</p>
+<p>Now it is time to download. This can be slow, so make sure that you have time to wait. Otherwise create a job script and submit as sbatch job:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec containers/sra-tools.sif fastq-dump <span class="at">--split-3</span> <span class="at">--gzip</span> <span class="at">-O</span> data/reads ERR15114753</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Don’t forget to adjust folder systems based on your preferences. Like I downloaded the containers in the <code>containers</code> directory. And also I created read folder <code>data/reads</code>. If you created different folders, just adjust them as you wish.</p>
 </section>
-<section id="downloading-reference-genomes" class="level2" data-number="19.2">
-<h2 data-number="19.2" class="anchored" data-anchor-id="downloading-reference-genomes"><span class="header-section-number">19.2</span> Downloading reference genomes</h2>
+<section id="downloading-reference-genomes" class="level2" data-number="19.3">
+<h2 data-number="19.3" class="anchored" data-anchor-id="downloading-reference-genomes"><span class="header-section-number">19.3</span> Downloading reference genomes</h2>
 <p>To download reference sequences ypou can use <a href="https://www.ncbi.nlm.nih.gov/refseq/">NCBI RefSeq</a> and <a href="https://www.ncbi.nlm.nih.gov/datasets/genome/">NCBI Genome</a> databases. NCBI Genome is much more organized then RefSeq, but they both point to the same data anyways.</p>
 <p>For example let’s search Arabidopsis thaliana Col 0 reference genome, which is the most used one. When I searched Arabidopsis thaliana this is the search screen:</p>
 <p><a href="https://www.ncbi.nlm.nih.gov/datasets/genome/?taxon=3702">https://www.ncbi.nlm.nih.gov/datasets/genome/?taxon=3702</a></p>
@@ -449,10 +437,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>GCF_000001735.4</li>
 </ul>
 <p>Now let’s use this ID and download the genome:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec datasets.sif datasets download genome accession GCF_000001735.4 <span class="at">--include</span> genome,gff3 <span class="at">--filename</span> data/reference/tair10.zip</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span> <span class="at">-p</span> data/reference/tair10.zip <span class="st">'*_genomic.fna'</span> <span class="op">&gt;</span> data/reference/tair10.fna</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span> <span class="at">-p</span> data/reference/tair10.zip <span class="st">'*genomic.gff'</span>  <span class="op">&gt;</span> data/reference/tair10.gff</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">singularity</span> exec datasets.sif datasets download genome accession GCF_000001735.4 <span class="at">--include</span> genome,gff3 <span class="at">--filename</span> data/reference/tair10.zip</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span> <span class="at">-p</span> data/reference/tair10.zip <span class="st">'*_genomic.fna'</span> <span class="op">&gt;</span> data/reference/tair10.fna</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span> <span class="at">-p</span> data/reference/tair10.zip <span class="st">'*genomic.gff'</span>  <span class="op">&gt;</span> data/reference/tair10.gff</span></code></pre></div><button title="Panoya Kopyala" class="code-copy-button"><i class="bi"></i></button></div>
 <p>First command downloads everything to <code>data/reference/tair10.zip</code> file. We download both genome and gff3 annotation files. Then we extract the files using <code>unzip</code> tool.</p>
 <p>With this comman we have both reference genome <em>fna</em> and annotation <em>gff</em>. So you can use all the codes in Project 01.</p>
 <p>I did not test these commands however they are straight forward and clear so I don’t expect any errors. Try to replicate these commands with your data and feel free to reach me if you have questions or encountered any errors!</p>
