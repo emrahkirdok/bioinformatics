@@ -55,6 +55,7 @@ book:
       chapters: 
         - 03-projects/project-info.qmd
         - 03-projects/set-up-containers.md
+        - 03-projects/download-data.md
         - 03-projects/project-01.md
         - 03-projects/project-02.md
       
