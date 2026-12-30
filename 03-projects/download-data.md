@@ -34,9 +34,9 @@ Download containers:
 ```bash
 singularity pull sra-tools.sif docker://quay.io/biocontainers/sra-tools:3.4.1--h4304569_1
 singularity pull datasets.sif  docker://staphb/ncbi-datasets:18.22.1
-``` 
+```
 
-`sra-tools` contains the `fastq-dump` and `fasterq-dump` tools to download raw sequencing reads from the NCBI SRA database.
+Containers: `sra-tools` contains the `fastq-dump` and `fasterq-dump` tools to download raw sequencing reads from the NCBI SRA database.
 
 `ncbi-datasesets` containers contains the tools to download the reference genomes of interest.
 
