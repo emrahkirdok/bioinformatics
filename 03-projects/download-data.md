@@ -86,7 +86,7 @@ In this screen we need to find RefSeq accession first. This accession numbe is g
 Now let's use this ID and download the genome:
 
 ```bash
-singularity exec datasets.sif datasets download genome accession GCF_000001735.4 --include genome,gff3 --filename data/reference/tair10.zip
+singularity exec containers/datasets.sif datasets download genome accession GCF_000001735.4 --include genome,gff3 --filename data/reference/tair10.zip
 
 unzip -p data/reference/tair10.zip '*_genomic.fna' > data/reference/tair10.fna
 unzip -p data/reference/tair10.zip '*genomic.gff'  > data/reference/tair10.gff
