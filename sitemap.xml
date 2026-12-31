@@ -2,102 +2,102 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/index.html</loc>
-    <lastmod>2026-12-30T23:58:37.395Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.950Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/CONTRIBUTING.html</loc>
-    <lastmod>2026-12-30T23:58:37.395Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.950Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/00-setup/01-truba.html</loc>
-    <lastmod>2026-12-30T23:58:37.364Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.919Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/00-setup/02-system.html</loc>
-    <lastmod>2026-12-30T23:58:37.364Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.920Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/00-setup/03-command-line.html</loc>
-    <lastmod>2026-12-30T23:58:37.364Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.920Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/00-setup/04-markdown-kullanim.html</loc>
-    <lastmod>2026-12-30T23:58:37.364Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.920Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/01-lectures/01-ynd.html</loc>
-    <lastmod>2026-12-30T23:58:37.368Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.922Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/01-lectures/02-fastq-quality-control.html</loc>
-    <lastmod>2026-12-30T23:58:37.369Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.924Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/01-lectures/04-alignment-variant-calling-01.html</loc>
-    <lastmod>2026-12-30T23:58:37.369Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.924Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/01-lectures/05-alignment-variant-calling-02.html</loc>
-    <lastmod>2026-12-30T23:58:37.369Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.924Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/01-lectures/07-rnaseq.html</loc>
-    <lastmod>2026-12-30T23:58:37.369Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.924Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/01-lectures/09-rnaseq-analysis.html</loc>
-    <lastmod>2026-12-30T23:58:37.369Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.924Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/01-lectures/08-metagenomics.html</loc>
-    <lastmod>2026-12-30T23:58:37.369Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.924Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/01-lectures/06-bash-scripting.html</loc>
-    <lastmod>2026-12-30T23:58:37.369Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.924Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/01-lectures/tutorial-from-the-start.html</loc>
-    <lastmod>2026-12-30T23:58:37.369Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.924Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/02-practice/01-variant-practice.html</loc>
-    <lastmod>2026-12-30T23:58:37.369Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.924Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/02-practice/02-rnaseq-project.html</loc>
-    <lastmod>2026-12-30T23:58:37.369Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.925Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/02-practice/03-metagenomics.html</loc>
-    <lastmod>2026-12-30T23:58:37.369Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.925Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/03-projects/project-info.html</loc>
-    <lastmod>2026-12-30T23:58:37.395Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.950Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/03-projects/set-up-containers.html</loc>
-    <lastmod>2026-12-30T23:58:37.395Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.950Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/03-projects/download-data.html</loc>
-    <lastmod>2026-12-30T23:58:37.376Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.932Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/03-projects/project-01.html</loc>
-    <lastmod>2026-12-30T23:58:37.376Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.932Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/03-projects/project-02.html</loc>
-    <lastmod>2026-12-30T23:58:37.382Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.938Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/references.html</loc>
-    <lastmod>2026-12-30T23:58:37.395Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.950Z</lastmod>
   </url>
   <url>
     <loc>https://emrahkirdok.github.io/bioinformatics/10-appendices/software-used.html</loc>
-    <lastmod>2026-12-30T23:58:37.395Z</lastmod>
+    <lastmod>2026-12-31T05:40:58.950Z</lastmod>
   </url>
 </urlset>
